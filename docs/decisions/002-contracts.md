@@ -17,4 +17,3 @@ Error payloads distinguish malformed input, abstention and unavailable dependenc
 Cost: additional coordination/review; no claim of implemented database isolation.
 Verification: partner review now, contract tests/isolation tests in Phases 1/2/4.
 AI drafted; no human signature or measured numbers supplied.
-

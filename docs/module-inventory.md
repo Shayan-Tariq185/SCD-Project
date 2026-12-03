@@ -1,6 +1,10 @@
 # Planned deployable inventory
 
 Status: IN_PROGRESS; paths/ports are contract proposals, not existing services.
+Phase1 update: six owned scaffolds/Dockerfiles now exist; partner entries remain
+pending. UI container listens8080 as UID101, with Service80; all backends8000.
+Current machine-readable build inventory is config/images.json. See the Phase1
+handoff/runbook for actual tested versus still-unverified behavior.
 Every custom image builds from repository root (`.`) with its own listed
 Dockerfile, shared package installed at build time, multi-stage/non-root,
 `.dockerignore`, pinned dependencies and commit-SHA tag. No Dockerfile is due yet.
@@ -49,4 +53,3 @@ HTTPS plus DNS is allowed; other application units have only necessary internal
 access. Build/training/import egress is a separate documented provisioning route.
 Kubernetes includes ingress, gateway HPA, config, secrets, PVCs, CronJobs, evaluation
 and import Jobs. Resource requests remain unmeasured, never represented as tested.
-

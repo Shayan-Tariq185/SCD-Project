@@ -17,4 +17,3 @@ AI-use and demo-note links:
 - [ ] Actual required checks passed (no hidden skipped gates)
 - [ ] Partner reviewed the real diff; no fabricated approval
 - [ ] Merge commit; keep persistent branches
-

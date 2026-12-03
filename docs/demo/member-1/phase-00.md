@@ -262,3 +262,9 @@ relevant/useful to their searches. Worksheet records this assisted human review;
 queries and matches were coached/proposed by AI beforehand, so independence is
 not claimed. Query6 now asks what to do about a delayed unstable project. Exact
 user wording retained, IDs/URLs/snapshot checked; Mahrukh's rows left untouched.
+
+Gate handoff: PR3 merged into dev, merge short SHA3e43def,21 files. Screenshot
+shows0 checks/No reviews; do not equate merge with partner approval or CI. Read
+docs/progress/phase-00-gate-review.md for verified results/open items. Current
+status AWAITING_USER_VERIFICATION; phase approval has not been received. Keep
+member-1 persistent; no Phase1 code until explicit transition authorization.

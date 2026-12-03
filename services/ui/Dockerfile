@@ -1,0 +1,16 @@
+FROM node:26.13.1-alpine AS build
+WORKDIR /ui
+COPY services/ui/package.json services/ui/package-lock.json ./
+RUN npm ci
+COPY services/ui/ ./
+RUN npm run build
+
+FROM nginxinc/nginx-unprivileged:1.28.0-alpine
+USER root
+COPY --from=build --chown=101:101 /ui/dist/ /usr/share/nginx/html/
+COPY services/ui/nginx.conf /etc/nginx/scd.template
+COPY services/ui/start.sh /scd-start.sh
+RUN chmod 755 /scd-start.sh && rm -f /etc/nginx/conf.d/default.conf && chown 101:101 /etc/nginx/conf.d
+USER 101:101
+EXPOSE 8080
+ENTRYPOINT ["/scd-start.sh"]

@@ -29,4 +29,3 @@ Agreement: Member1 reports Mahrukh agreed to the described evaluation plan
 (2026-12-03). Record as reported verbal agreement; no actual human labels,
 queries, signatures or GitHub review are inferred. Collection/evaluation waits
 for the respective approved phases. No measured quality results exist.
-

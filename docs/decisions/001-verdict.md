@@ -42,4 +42,3 @@ score-only results are provisional. Evidence/risk blockers need actual new facts
 Cost: more tests and audit metadata; no accuracy or stability measured yet.
 Verification: Phase 3 gate/threshold/sensitivity/idempotency tests; Phase 6 human
 calibration on tuning and untouched holdout. AI drafted; human acceptance pending.
-

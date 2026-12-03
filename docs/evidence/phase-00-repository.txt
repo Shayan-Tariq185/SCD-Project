@@ -34,3 +34,9 @@ Source commit short SHA: fc72ff4. Merge commit short SHA: 13d62e8.
 Screenshot shows Checks 0 and No reviews. Record no actual GitHub review or CI
 success for this PR. Mahrukh verbal agreement is separately reported by Member1.
 Issue #1 linked by Closes #1. Keep member-1 branch.
+
+Follow-up PR3 screenshot verified:
+https://github.com/Shayan-Tariq185/SCD-Project/pull/3
+Title: docs(phase0): record access checks and query review
+Merged member-1 -> dev; merge short SHA3e43def.21 changed files,2 commits.
+Screenshot shows0 checks/No reviews. Merge verified; formal review/CI not claimed.

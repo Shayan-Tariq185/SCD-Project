@@ -36,3 +36,9 @@ actual content before verification. Never include credentials/private data.
 One-line captions above are capture targets. Replace with observed descriptions;
 do not retroactively fabricate timestamps or claim provisional settings are final.
 
+
+Phase1: human dependency installs and npm audits observed. Before/after JSON saved
+(UTF16 redirection normalized to UTF8 with identical JSON values). Audit after0.
+Offline code check summaries: docs/progress/phase-01-local-checks.json. No local
+Phase1 image screenshots supplied; build/deploy/image-inspect artifacts pending.
+Capture names/captions: docs/evidence/README.md. Phase1 not verified complete.

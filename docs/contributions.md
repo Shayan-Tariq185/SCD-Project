@@ -14,4 +14,3 @@ Status: IN_PROGRESS. Planned allocation is in `ownership.md`; it is not history.
 
 Reconcile with actual git history and PR links at submission. AI must not sign,
 invent hours or impersonate either member's independent judgment.
-

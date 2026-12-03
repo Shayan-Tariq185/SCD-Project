@@ -28,4 +28,3 @@ before real Actions job names exist are provisional; final E01 requires selectin
 those actual required checks in Phase 1. Deliberate harmless conflict is Phase 6.
 Verification: human remote/access/settings checks and partner PR review; real
 Actions/Jenkins runs later. AI drafted; no repository operation executed here.
-

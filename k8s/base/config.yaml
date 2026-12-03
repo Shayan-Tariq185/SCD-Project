@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scaffold-config
+  labels: {scd.stage: foundation}
+data:
+  SCAFFOLD_MODE: "true"
+  APP_DB_HOST: postgres
+  APP_DB_NAME: scd
+  APP_DB_USER: scd_app
+  REDIS_HOST: redis
+  PROFILE_URL: http://profile:8000
+  VERDICT_URL: http://verdict:8000
+  GATEWAY_UPSTREAM: gateway:8000
+  API_PUBLIC_BASE: /api

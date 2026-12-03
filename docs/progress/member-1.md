@@ -1,14 +1,17 @@
 # Member 1 persistent progress
 
 Updated: 2026-12-03 (Asia/Karachi).
-Current phase: **0**. Status: **AWAITING_USER_VERIFICATION**.
-No phase approval or transition has been received. Mahrukh is Member 2 per user;
+Current phase: **1**. Status: **AWAITING_USER_VERIFICATION**.
+User explicitly authorized Phase1 while Mahrukh starts tomorrow, keeping her
+dependencies and earlier evidence gaps pending. This overrides the earlier exact
+phrase-only transition process; no full Phase0 verification is fabricated.
+Mahrukh is Member 2 per user;
 remote has no commits/branches per user, not independently verified.
 
 | Phase | Status | Actual result / next dependency |
 |---|---|---|
-| 0 | AWAITING_USER_VERIFICATION | Authorized planning package written; see checklist/evidence gaps below |
-| 1 | NOT_STARTED | Requires explicit Phase0 approval after verification |
+| 0 | APPROVED | User-authorized transition with named evidence/partner gaps carried forward; not all checks verified |
+| 1 | AWAITING_USER_VERIFICATION | Scaffold/offline checks pass; real image/Compose/K8s/partner Actions/PR verification pending |
 | 2 | NOT_STARTED | No application implementation |
 | 3 | NOT_STARTED | No verdict engine/tests yet |
 | 4 | NOT_STARTED | No integrated workflows |
@@ -206,3 +209,25 @@ confirmation of AI-proposed matches, not independent blind judgment or independe
 authored query certification. Partner rows untouched. Phase0 evidence/doc updates
 since merged PR#2 remain to be saved through human Git/PR workflow; no Phase1
 approval inferred from relevance confirmation.
+
+Gate review: user screenshot verifies PR#3 merged member-1 -> dev,
+https://github.com/Shayan-Tariq185/SCD-Project/pull/3 , merge short SHA3e43def,
+21 changed files. Screenshot shows0 checks/No reviews; no formal approval/CI
+claimed. Phase0 gate review saved at phase-00-gate-review.md. Remaining limits:
+partner-owned setup/queries, genuine human review evidence, independent-human
+query authorship requirement and local screenshot artifacts. Status remains
+AWAITING_USER_VERIFICATION; no Phase1 implementation or approval inferred.
+
+Phase1 implementation checkpoint: six owned scaffolds, canonical Pydantic/schema
+export, FastAPI error/probe/requestID infrastructure, dev-only profile persistence
+and pure transport fixture, React UI/runtime proxy, per-service Dockerfiles,
+exact installed dependency locks, scoped Compose, staged thin K8s and human scripts
+are implemented.19 backend tests including in-process ASGI+SQLite roundtrip,3 UI
+tests, ruff, mypy31 files, UI production build, offline wheel and script syntax
+checks pass. Human npm audit before4 findings/after0; dependency fixes tested.
+Check record: phase-01-local-checks.json. No image/Compose/K8s/CI command run by
+assistant, no actual Postgres/Redis/browser roundtrip, no final resource/ingress/
+HPA proof. Mahrukh Actions/images and reviewed Phase1 PR pending.
+Current status AWAITING_USER_VERIFICATION. Next human step: review/stage/commit
+Phase1 work on member-1, then local private .env and scoped owned-image builds;
+follow phase-1-runbook one block at a time. Do not proceed to Phase2.

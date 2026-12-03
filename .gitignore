@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*kubeconfig*
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+coverage/
+tmp/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+artifacts/weights/
+# Keep small manifests, labelled evaluation records and real evidence reviewable.
+

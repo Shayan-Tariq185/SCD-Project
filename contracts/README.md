@@ -1,0 +1,14 @@
+# Shared schema skeleton
+
+`schema.json` is JSON Schema draft 2020-12, contract version `0.1.0-draft`.
+It defines records once under `$defs`; select a record by local `$ref`.
+It is a Phase 0 review skeleton, not a runtime package or complete OpenAPI document.
+Business rules across records (exactly six unique dimensions, reference integrity,
+budget transactions, weight sums and ownership) need Phase 1+ validation/tests.
+Do not mistake JSON parsing/reference checks for full contract validation.
+
+Examples use hypothetical data and are not collected evidence. The skeleton keeps
+unknown stage/funding nullable, abstention separate from a score, and optional
+aggregate score/confidence nullable for early-gate results. No rule engine lives here.
+Mahrukh must acknowledge the handoff before integration interfaces change.
+

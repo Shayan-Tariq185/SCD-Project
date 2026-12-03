@@ -1,0 +1,22 @@
+Human screenshot reviewed in chat, 2026-12-03 Asia/Karachi.
+Repository: https://github.com/Shayan-Tariq185/SCD-Project
+Child local clone: Project/SCD-Project
+User verified browser Quick setup before clone; clone reported empty repository.
+Seed root commit: fa3bafa (short SHA shown; full SHA not supplied).
+Message: chore(repo): bootstrap project
+Files: README.md and .gitignore only, 2 files / 41 insertions.
+Push: new remote branch main -> main, tracking origin/main, successful.
+Screenshot inspected in chat; no local screenshot file supplied.
+Pending: enforceable main/dev protection, dev/member-1/member-2 creation,
+partner access/review and final required check names after Phase1 workflow.
+
+Follow-up: human screenshot confirms new dev push and origin/dev tracking.
+User reports main/dev protection and member-1 branch/push done. Assistant read
+child .git/HEAD directly: refs/heads/member-1. No Git command executed by assistant.
+Protection screenshots still pending, member-1 push only human-reported,
+Mahrukh access/member-2/review pending. No implementation PR or checks exist yet.
+
+Current decision: user explicitly directs main protected/dev unprotected. Main
+rule-list screenshot inspected; detailed settings confirmed by user, not visually
+verified. Member-1 remote push now verified in supplied pasted output. No dev
+protection evidence requested under this override. Issue/partner review pending.

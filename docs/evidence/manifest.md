@@ -1,0 +1,38 @@
+# Evidence manifest
+
+Status: IN_PROGRESS. **Setup screenshots were inspected in chat; no local screenshot files have been supplied.** Planned
+filenames below are not files and are not proof. PDF page renders under ignored
+tmp are source-reading aids, not product evidence. Humans fill timestamps in
+Asia/Karachi, real SHA/run/PR IDs and captions after capture; assistant inspects
+actual content before verification. Never include credentials/private data.
+
+| ID | Requirement / planned filename | Owner | Timestamp / SHA or run | Actual result |
+|---|---|---|---|---|
+| P00-tools | phase-00-m1-tools.png, phase-00-m2-tools.png | Both | PENDING | Not captured |
+| P00-repo | phase-00-repository.txt | M1 | 2026-12-03 / fa3bafa (short SHA) | Human screenshot confirms seed push; summary saved; local screenshot file pending |
+| P00-hosted | phase-00-hosted.json, phase-00-hosted.png | M2 | PENDING | No API request |
+| P00-gpu | phase-00-gpu.png | M2 | PENDING | No GPU probe |
+| E01 setup | E01-main-provisional.png | M1 | 2026-12-03 / fa3bafa | Main rule listed in chat screenshot, detailed settings user-confirmed. Dev intentionally unprotected by user override; no dev screenshot required |
+| E01 final | E01-main.png | Both | PENDING | Actual main required checks after Phase1 workflow; dev unprotected by user decision |
+| E02 | E02-member-pr.png, E02-release-pr.png | Both | PENDING | Required checks/partner review; final release Phase7 |
+| E03 | E03-conflict.png, E03-resolution.png | Both | PENDING | Real harmless conflict/resolution PR |
+| E04-E05 | E04-actions-green.png, E05-actions-failure.png | M2 | PENDING | Real gate cause and green fix |
+| E06-E07 | E06-jenkins-green.png, E07-jenkins-failure.png | M1 | PENDING | Real stages/stopped promotion or rollback |
+| E08 | E08-pods-jobs.png | M1 | PENDING | All pods ready, jobs shown separately |
+| E09-E10 | E09-rollout.png, E10-rollback.png | M1 | PENDING | Real SHA revisions and restored smoke |
+| E11 | E11-egress.png | Both | PENDING | Same external destination blocked/allowed |
+| E12 | E12-profile.png | M1 | PENDING | Saved profile survives reload/login |
+| E13 | E13-discover.png | M1 | PENDING | Real ranked ideas with verdicts |
+| E14 | E14-verdict.png | M1 | PENDING | Complete card, gates/scores/citations |
+| E15 | E15-challenge.png | M1 | PENDING | Supported/unsupported claim outcome |
+| E16 | E16-version2.png | M1 | PENDING | Rescored immutable version2/history |
+| E17 | E17-insufficient.png | M1 | PENDING | Honest missing-evidence explanation |
+| E18-E20 | E18-trace.png, E19-dashboard.png, E20-drift.png | M2 | PENDING | Correlated run/metrics/post-ingestion drift |
+| E21-E22 | E21-retrieval.png, E22-model-comparison.png | M2 | PENDING | Measured retrieval and base/tuned/hosted results |
+| E23 | E23-training.png | Both | PENDING | Real GPU/settings/loss/checkpoint |
+| E24 | E24-resources-hpa.png | M1 | PENDING | Actual measured resources/HPA |
+| E25 | E25-verdict-matrices.png | Both | PENDING | Actual before/after human calibration |
+
+One-line captions above are capture targets. Replace with observed descriptions;
+do not retroactively fabricate timestamps or claim provisional settings are final.
+

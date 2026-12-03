@@ -1,0 +1,30 @@
+Phase 0 bounded offline audit; 2026-12-03 Asia/Karachi
+Scope: documents/schema structure only; no runtime/API/infrastructure verification.
+PASS: JSON parses; 20 definitions; 21 local refs resolve; required keys declared.
+PASS: hypothetical Profile/Event required-field presence and 80-hour example arithmetic.
+NOT RUN: complete JSON Schema validation, invalid-payload rejection, semantic/API/transaction tests (Phase 1+).
+PASS: required files/four ADRs present; 28 local Markdown links resolve.
+PASS: matrix contains U1-U10 and module requirement coverage (manual source mapping still needs partner review).
+PASS: query worksheet has 20 BLANK human slots; no human queries claimed.
+Source guide: 786 lines; SHA256 8dcb1c7eac7b66c695b9a76bebc3b8c95814ade57709739adcebaf8760587375
+Source Project (2).pdf: 6 pages, all text-bearing; SHA256 2cce1937b4613e27e33eb1a1ca071334a48dd2395b882248f822a31a544d53ba
+Source Project_Guide (1).pdf: 8 pages, all text-bearing; SHA256 2c4fc015ef7ef44716886e253f73a63eb673b65bd83345aa3d13e01a4f16ffc7
+PASS: PowerShell parser separately returned no syntax errors for preflight-hosted.ps1 (script NOT executed).
+PENDING: both environments, remote/access/protection, partner review/PR, hosted/GPU probes, real cards and handwritten queries.
+
+Actual command record (from the original planning workspace):
+- Get-Content -Encoding UTF8 SCD_Member_1_Master_Guide.md (read in bounded line ranges through line 786).
+- Get-ChildItem -Force; rg --files (initial workspace/source inventory and AGENTS searches).
+- py -0p (returned No installed Pythons found; not a successful environment check).
+- & 'C:/Users/PC/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' tmp/pdfs/read_sources.py
+  Used installed pdfplumber and pypdfium2; extracted all source pages and rendered each PNG.
+- Same bundled python executable, tmp/pdfs/contact.py; local view_image of both contact sheets.
+- Same bundled python executable, tmp/build_phase0_schema.py (wrote review skeleton only).
+- PowerShell System.Management.Automation.Language.Parser.ParseFile on scripts/preflight-hosted.ps1:
+  no parse errors; script was NOT invoked.
+- Same bundled python executable, tmp/audit_phase0.py:
+  first failed on its own absent report link, then passed after report file creation.
+Temporary reader/generator/audit scripts and renders remain under ignored tmp/;
+they are internal document aids, not project runtime dependencies or tests.
+Initial missing CLI/library and quoting probes failed before installed reader was found.
+One premature read-only Git status check failed; no Git mutation or later Git command ran.

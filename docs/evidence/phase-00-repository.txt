@@ -20,3 +20,17 @@ Current decision: user explicitly directs main protected/dev unprotected. Main
 rule-list screenshot inspected; detailed settings confirmed by user, not visually
 verified. Member-1 remote push now verified in supplied pasted output. No dev
 protection evidence requested under this override. Issue/partner review pending.
+
+Later screenshot verifies issue #1: M1: agree Phase 0 architecture and contracts.
+User reports planning work committed/pushed and PR merged into dev. No merged PR
+URL, number or merge SHA supplied yet. Mahrukh's permission to merge was reported;
+substantive contract acknowledgment and actual PR review not independently verified.
+
+Merged PR screenshot supplied:
+https://github.com/Shayan-Tariq185/SCD-Project/pull/2
+Title: docs(phase0): define architecture and shared contracts
+Merged into dev from member-1 by Shayan-Tariq185; 32 changed files.
+Source commit short SHA: fc72ff4. Merge commit short SHA: 13d62e8.
+Screenshot shows Checks 0 and No reviews. Record no actual GitHub review or CI
+success for this PR. Mahrukh verbal agreement is separately reported by Member1.
+Issue #1 linked by Closes #1. Keep member-1 branch.

@@ -9,16 +9,16 @@ Overall: AWAITING_USER_VERIFICATION. No transition approval received.
 | Module/image/job/API/data inventory | module-inventory.md, handoff, ownership.md | Coverage review vs D/G | All inventoried as proposals; Mahrukh review pending | IN_PROGRESS |
 | Architecture/requirements/owner matrix | architecture.md, requirements-matrix.md | Map D/G/M requirements to owners/checks | Written; future checks NOT_STARTED | VERIFIED_AWAITING_APPROVAL |
 | Contract schema + frozen semantics | contracts/schema.json, ADR001/002, handoff | JSON/ref/required audit; actual partner agreement | Skeleton written; runtime validation deferred Phase1; partner pending | AWAITING_USER_VERIFICATION |
-| Both environments/tools known | environment.md | Actual human outputs | PATH discovery only; missing checks recorded | AWAITING_USER_VERIFICATION |
-| Accessible repository/bootstrap/branches | phase-0-runbook.md, ADR004 | Actual remote refs/URLs/branch list | User says empty; no remote verification | AWAITING_USER_VERIFICATION |
+| Both environments/tools known | environment.md | Actual human outputs | Member1 tools/engine verified. Per user, Mahrukh owns her independent setup verification/troubleshooting; do not block Member1's independent tasks on collecting her logs | AWAITING_USER_VERIFICATION |
+| Accessible repository/bootstrap/branches | phase-0-runbook.md, ADR004 | Actual remote refs/URLs/branch list | Seed fa3bafa/main/dev/member-1 push verified; issue #1 exists; user reports Phase0 PR merged into dev; member-2/access confirmation pending | AWAITING_USER_VERIFICATION |
 | Main protection; dev user override | evidence/manifest.md, ADR004 | Main settings evidence; explicit user decision | Main rule listed/settings user-confirmed; dev deliberately unprotected (2026-12-03 override), not original-guide compliance; final main checks Phase1 | AWAITING_USER_VERIFICATION |
-| Hosted and free GPU preflight | environment.md, scripts/preflight-hosted.ps1 | Sanitized human results or explicit blocker | Untested-access blockers; human script syntax only | AWAITING_USER_VERIFICATION |
-| 10 real-card queries per human | handoffs/retrieval-query-worksheet.csv | Read sample cards/query authors/card IDs | No real samples; no human query claimed | AWAITING_USER_VERIFICATION |
-| Human label plan agreed | human-labeling-plan.md | Both acknowledge grouped split/independent labels | Proposed only | AWAITING_USER_VERIFICATION |
+| Hosted and free GPU preflight | environment.md, scripts/preflight-hosted.ps1 | Sanitized human results or explicit blocker | Hosted request PASSED (6 tokens/11285ms); GPU allocation PASSED (Tesla T4/15360MiB). Both screenshots inspected, safe metadata saved; no runtime integration/training claimed | VERIFIED_AWAITING_APPROVAL |
+| 10 real-card queries per human | handoffs/retrieval-query-worksheet.csv | Read sample cards/query authors/card IDs | Ten user-submitted Member1 queries captured after AI scenarios/example drafts, provenance explicit; IDs/snapshot integrity passed. Human relevance confirmation and independent-human query requirement not certified; Mahrukh owns her10 | AWAITING_USER_VERIFICATION |
+| Human label plan agreed | human-labeling-plan.md | Both acknowledge grouped split/independent labels | Member1 reports Mahrukh agreed to the described plan; no labels/results inferred | VERIFIED_AWAITING_APPROVAL |
 | Issue/PR templates, AI log, unsigned contributions | .github, ai-usage-log.md, contributions.md | File inspection | Prepared; no review/signature invented | VERIFIED_AWAITING_APPROVAL |
 | 3+ ADRs incl conflicts/git | decisions/001-004 | Explicit source reconciliation | Four drafts, awaiting acceptance | AWAITING_USER_VERIFICATION |
 | Required simple teaching note | demo/member-1/phase-00.md | Nine sections + viva + spoken demo | Prepared | VERIFIED_AWAITING_APPROVAL |
-| Contract PR/partner acknowledgment | handoff receipt | Real issue/PR/review/merge links | None supplied | AWAITING_USER_VERIFICATION |
+| Contract PR/partner acknowledgment | handoff receipt | Real issue/PR/review/merge links | PR#2 merge into dev verified, merge short SHA13d62e8, issue#1 linked. 0 checks/No reviews visible; Mahrukh verbal agreement separately user-reported, no formal review claimed | VERIFIED_AWAITING_APPROVAL |
 | Phase approval | member-1.md | User exact transition after verification | Not requested as a substitute for missing evidence | NOT_STARTED |
 
 Remain in Phase 0 to inspect evidence and fix issues. Phase 1 services, package

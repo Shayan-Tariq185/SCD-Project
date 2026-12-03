@@ -1,0 +1,12 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "status": "success",
+  "tokens_in": 4,
+  "tokens_out": 2,
+  "tokens_total": 6,
+  "elapsed_ms": 11285,
+  "purpose": "Phase 0 human provisioning preflight; not M5 runtime evidence",
+  "evidence_source": "Transcribed from user-supplied terminal screenshot; not assistant-executed",
+  "observed_date_local": "2026-12-03",
+  "timezone": "Asia/Karachi"
+}

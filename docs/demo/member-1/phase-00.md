@@ -218,3 +218,47 @@ unprotected. This overrides the master guide, not the teacher requirement for
 protected main. Continue member-to-dev PRs/reviews; enforcement on dev is procedural.
 Do not present unprotected dev as protected or request dev protection screenshots.
 Main rule exists in supplied screenshot; detailed options confirmed by user.
+
+Integration follow-up: issue #1 verified from screenshot. User reports planning
+PR merged into dev after Mahrukh permitted merging. Merge is not the phase gate:
+PR link/actual contract agreement, Mahrukh environment, real-card queries and
+labeling-plan agreement remain pending. Hosted/GPU preflights remain untested
+access blockers. No Phase1 approval or implementation has occurred.
+
+Hosted preflight follow-up: Member1 ran the hidden-key provisioning script with
+gemini-3.5-flash-lite on the verified Free tier. Screenshot shows success,
+4 input and 2 output tokens (6 total), 11285ms. Safe JSON was transcribed into
+docs/evidence/phase-00-hosted.json; screenshots inspected in chat. This proves
+one hosted request works, not scorer quality or runtime routing through M5.
+No assistant inference call or training occurred. GPU allocation check is next.
+
+GPU follow-up: after a connection delay, Colab executed the probe and returned
+Tesla T4, 15360MiB. Screenshot inspected in chat; safe metadata transcribed to
+docs/evidence/phase-00-gpu.json. This proves GPU allocation now, not completed
+training or guaranteed later allocation. Both Phase0 access preflights passed.
+
+Sample collector walkthrough: scripts/phase0_samples.py accepts no external
+URLs/keys, reads fixed official HN/GitHub/Stack Exchange endpoints, normalizes
+HTML text, retains source IDs/URLs/attribution/license metadata and writes public
+previews plus snapshot hash. At most8 requests/15 records; no model/database.
+Errors save partial results and stop; existing snapshots are preserved. Syntax
+checked offline only, not API tested. This is not production M5/1500-card
+ingestion. Read docs/handoffs/phase-00-query-instructions.md; humans write queries.
+
+Sample collector human-run result: all three APIs returned5 records each;
+assistant inspected saved previews/snapshot after the run. Snapshot begins
+c3123faf. HN title-only previews support limited claims; questions remain problem
+evidence; unknown licenses stay unknown. Human-written query/relevance judgments
+are pending. This supersedes the collector's earlier untested/pending note above.
+
+Query follow-up: ten user search strings saved verbatim, with actual card IDs,
+URLs/snapshot. AI provided scenarios and example drafts beforehand; worksheet
+provenance states this, not independent-human authorship. AI proposed relevance
+judgments (query6 partial); human confirmation pending. Offline integrity checks
+passed; Mahrukh's ten rows remain blank. No retrieval-quality test was run.
+
+Subsequent human review: Member1 explicitly confirmed all ten mapped records
+relevant/useful to their searches. Worksheet records this assisted human review;
+queries and matches were coached/proposed by AI beforehand, so independence is
+not claimed. Query6 now asks what to do about a delayed unstable project. Exact
+user wording retained, IDs/URLs/snapshot checked; Mahrukh's rows left untouched.

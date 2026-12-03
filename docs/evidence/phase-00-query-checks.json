@@ -1,0 +1,19 @@
+{
+  "check": "offline worksheet integrity, not retrieval quality or independent human authorship",
+  "status": "PASS",
+  "member1_submissions": 10,
+  "partner_slots_blank": 10,
+  "checks": [
+    "exact user wording preserved",
+    "ten distinct queries",
+    "all referenced IDs exist in collected snapshot",
+    "URLs match cards",
+    "snapshot IDs match",
+    "AI-guidance provenance explicit"
+  ],
+  "pending": [
+    "Independent-human query authorship is not certified: AI scenarios/example drafts preceded user submissions. Partner query work tracked separately."
+  ],
+  "query6_revision": "User replaced wording; topical match subsequently confirmed by human.",
+  "human_relevance_confirmation": "All ten confirmed by Member1 in chat on 2026-12-03; assisted review, not blind independent labels"
+}

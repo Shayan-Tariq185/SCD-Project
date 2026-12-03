@@ -25,6 +25,8 @@ No calibration idea/variant enters scorer training. Tune weights/thresholds/floo
 only on tuning set, report before/after confusion matrices and harmful false-GO
 on holdout. Labels must be actual human judgment, never AI-generated signatures.
 
-Agreement requested now: M1 PENDING; Mahrukh PENDING. Collection/evaluation waits
+Agreement: Member1 reports Mahrukh agreed to the described evaluation plan
+(2026-12-03). Record as reported verbal agreement; no actual human labels,
+queries, signatures or GitHub review are inferred. Collection/evaluation waits
 for the respective approved phases. No measured quality results exist.
 

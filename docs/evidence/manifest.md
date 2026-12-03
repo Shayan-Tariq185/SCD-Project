@@ -10,11 +10,11 @@ actual content before verification. Never include credentials/private data.
 |---|---|---|---|---|
 | P00-tools | phase-00-m1-tools.png, phase-00-m2-tools.png | Both | PENDING | Not captured |
 | P00-repo | phase-00-repository.txt | M1 | 2026-12-03 / fa3bafa (short SHA) | Human screenshot confirms seed push; summary saved; local screenshot file pending |
-| P00-hosted | phase-00-hosted.json, phase-00-hosted.png | M2 | PENDING | No API request |
-| P00-gpu | phase-00-gpu.png | M2 | PENDING | No GPU probe |
+| P00-hosted | phase-00-hosted.json, phase-00-hosted-quota.md; phase-00-hosted.png pending | M2 leads; M1 ran preflight | 2026-12-03 / provisioning, no app run | Human screenshot verifies gemini-3.5-flash-lite success, 4 input/2 output tokens, 11285ms; safe JSON transcribed. Quota screenshot inspected; local image pending |
+| P00-gpu | phase-00-gpu.json; phase-00-gpu.png pending | M2 leads; M1 supplied probe | 2026-12-03 / allocation only | Chat screenshot: executed nvidia-smi returns Tesla T4, 15360MiB. Metadata transcribed; local image pending, no training |
 | E01 setup | E01-main-provisional.png | M1 | 2026-12-03 / fa3bafa | Main rule listed in chat screenshot, detailed settings user-confirmed. Dev intentionally unprotected by user override; no dev screenshot required |
 | E01 final | E01-main.png | Both | PENDING | Actual main required checks after Phase1 workflow; dev unprotected by user decision |
-| E02 | E02-member-pr.png, E02-release-pr.png | Both | PENDING | Required checks/partner review; final release Phase7 |
+| E02 | E02-member-pr.png, E02-release-pr.png | Both | PR#2 / 13d62e8 short SHA | Chat screenshot verifies member-1 -> dev merged; 0 checks/No reviews, so not final checks/review evidence. Local image pending; release PR Phase7 |
 | E03 | E03-conflict.png, E03-resolution.png | Both | PENDING | Real harmless conflict/resolution PR |
 | E04-E05 | E04-actions-green.png, E05-actions-failure.png | M2 | PENDING | Real gate cause and green fix |
 | E06-E07 | E06-jenkins-green.png, E07-jenkins-failure.png | M1 | PENDING | Real stages/stopped promotion or rollback |

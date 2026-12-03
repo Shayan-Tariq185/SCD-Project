@@ -106,8 +106,10 @@ clarification_required, result, error and heartbeat.
 
 ## Review receipt (humans fill)
 
-Member 1 reviewed: PENDING. Mahrukh reviewed: PENDING.
-Agreed schema version/commit: PENDING. Requested changes: PENDING.
+Member 1 reports Mahrukh agreed to the explained contract semantics and evaluation
+plan (2026-12-03). This records reported verbal agreement, not a fabricated GitHub
+approval or proof of field-by-field schema review. No requested changes reported.
+Agreed exact schema commit: not supplied; draft remains 0.1.0-draft.
 Hosted/GPU outputs: PENDING. Member 2 service/image/data handoff: PENDING.
 No partner acknowledgment, review, merge or signature is inferred from file creation.
 

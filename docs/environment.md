@@ -21,11 +21,11 @@ Member 1 supplied human-run tool-check output; summary is in
 | Minikube | Subsequent human screenshot: Windows Minikube v1.39.0; exit guard returned without error | Client version verified; no cluster started or tested. User also has a separate WSL installation |
 | WSL | Local inspection initially denied by sandbox; approved probe found Python3, no PDF CLI/pip | Not a substitute for Windows project setup |
 | Document reader | Bundled Python + pdfplumber/pdfium read 6+8 pages | Read-only document work succeeded |
-| Member 2 environment | Mahrukh, username/tools/resources unknown | Sanitized outputs pending |
+| Member 2 environment | Mahrukh owns her setup/troubleshooting; Member1 directed that she handle it independently | Partner-owned pending verification; do not ask Member1 to collect her tool logs. Do not claim her environment tested |
 | Repo collaboration/protection | dev push verified in screenshot; local child HEAD is member-1; member-1 push verified from supplied output; main rule listed in screenshot and detailed settings confirmed by user; dev intentionally unprotected | Main detailed settings remain human-confirmed, not visually inspected; partner access/review pending; main CI checks added in Phase1 |
-| Hosted model/free quota | Docs reviewed, no account/model/quota tested | Explicit access blocker; no model ID frozen |
-| Free GPU | No runtime probe supplied | Explicit access blocker; Colab/Kaggle result pending |
-| Sample cards/queries | No actual cards downloaded | Both humans must inspect real samples then write 10+ queries each |
+| Hosted model/free quota | Free tier quota observed; human preflight screenshot: gemini-3.5-flash-lite success, 4 input/2 output/6 total tokens, 11285 ms | Provisioning access verified; evidence/phase-00-hosted.json transcribed from screenshot. M5 runtime integration and rubric/model comparison remain later checks |
+| Free GPU | Subsequent executed notebook screenshot: Tesla T4, 15360 MiB; Colab connected to T4 (Python3) | GPU allocation access verified; metadata transcribed to evidence/phase-00-gpu.json. No training or guarantee of later allocation |
+| Sample cards/queries | Real15-record preview inspected; ten Member1 strings received and mapped to actual IDs | AI scenarios/example drafts preceded submission, provenance recorded; integrity checks passed, relevance confirmation/independent-human authorship not certified. Mahrukh rows blank |
 
 Assistant ran one read-only `git status --short` before reading the guide's ban;
 it failed because this is not a Git repository. No Git changes occurred. All

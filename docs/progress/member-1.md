@@ -105,3 +105,104 @@ rule-list screenshot inspected; its detailed settings are confirmed by user, not
 visually verified. Member-1 push verified in pasted output; 32 Phase0 files staged
 (3991 insertions). Updated docs must be restaged before committing. No issue number
 supplied yet. Current phase remains 0, AWAITING_USER_VERIFICATION.
+
+Latest follow-up: user screenshot confirms task issue #1. User reports planning
+commit/push and PR merged into dev after Mahrukh permitted merging. PR number,
+merge SHA and actual review/contract acknowledgment have not been supplied; do
+not infer substantive review from permission to merge. Phase0 remains
+AWAITING_USER_VERIFICATION: Mahrukh environment/access/contract agreement,
+real-card handwritten queries and labeling-plan agreement are still pending;
+hosted/GPU access remains explicitly untested. User asks whether Phase1 is next;
+no explicit phase-transition approval or waiver of remaining Phase0 work given.
+
+Agreement update: Member1 reports Mahrukh accepted the explained shared contract
+semantics and evaluation plan. Recorded reported verbal agreement in the handoff
+and labeling plan, without inventing GitHub approval or exact schema-commit review.
+Next guided task: inspect free hosted-model API project/quota in AI Studio before
+one human-run provisioning request. GPU, partner environment and real-card queries
+remain pending; no Phase1 transition authorized.
+
+Hosted access follow-up: user supplied AI Studio Projects/API Keys screenshots.
+Default Gemini Project displays Free tier and one masked existing API key. Record
+project/key availability only; no model selected, quota verified or API request
+executed. Next: inspect project rate limits then one bounded human-run preflight.
+
+Expanded quota screenshots now supplied: Gemini3.5 Flash Lite shows 15 RPM,
+250000 input TPM, 500 RPD. Official docs confirm API ID gemini-3.5-flash-lite.
+Selected as provisioning candidate; no API request or rubric-quality evaluation
+run. Quota observation saved in evidence/phase-00-hosted-quota.md. Next human
+step: existing preflight-hosted.ps1 with this ID, FREE confirmation and hidden key.
+
+Hosted provisioning VERIFIED from human terminal screenshot: gemini-3.5-flash-lite
+status success, tokens_in4/tokens_out2/total6, elapsed11285ms. Safe metadata
+transcribed to evidence/phase-00-hosted.json; no key stored or exposed. This is
+not M5 runtime evidence or measured scoring quality. Next: human free-GPU
+allocation probe; no training or model download authorized for assistant.
+
+GPU probe attempt: Colab T4 selected; user reports Connecting to T4 for about
+five minutes, screenshot shows no executed cell/output. GPU access remains
+unverified; do not infer allocation or quota exhaustion. Next troubleshooting:
+save notebook, refresh once/reconnect; inspect any explicit error before retrying
+or using the permitted free backup. No model packages/data were installed.
+
+GPU allocation VERIFIED: subsequent user screenshot shows executed notebook cell
+returning Tesla T4, 15360MiB, Colab T4 (Python3) connected. Transcribed metadata
+to evidence/phase-00-gpu.json. Hosted API and GPU Phase0 preflights now passed;
+no training, fine-tuned artifact or future guaranteed availability claimed.
+Remaining Phase0 checks include Mahrukh environment/access/member-2 branch,
+real source samples and ten handwritten retrieval queries per human, plus PR
+link/evidence follow-up. No Phase1 transition approval received.
+
+PR evidence now VERIFIED from screenshot: PR#2,
+https://github.com/Shayan-Tariq185/SCD-Project/pull/2 , member-1 -> dev,
+source short SHA fc72ff4, merge short SHA 13d62e8. Screenshot shows 0 checks and
+No reviews; do not claim GitHub approval/CI. Issue#1 linked. Verbal partner
+agreement remains separately recorded.
+User directs Mahrukh to handle her own environment/issues. Track as partner-owned
+pending dependency; stop asking Member1 to collect her logs or fix her laptop.
+Member1-owned remaining Phase0 work: real sample inspection and ten handwritten
+retrieval queries (Mahrukh independently owns her ten). No Phase1 work started.
+
+Prepared human-only scripts/phase0_samples.py and query instructions. Up to8
+sequential official API requests, <=5 items/platform, no package/key/model/DB,
+bounded timeouts/payloads, stable IDs/attribution. Existing/partial snapshots
+preserved. Assistant syntax-check only; no sample collection. Windows launcher
+still finds no Python in assistant environment despite user's verified Python;
+bundled local Python used for offline compile. User runs their Python3.12.
+
+Human sample collector succeeded:5 HN/5 GitHub/5 StackExchange, quota remaining299,
+snapshot c3123faf856e0955bc3898be8ee22fb2c04bfaa4f9b3eda50f25d669d4147e65.
+Assistant inspected local readable records and snapshot ID. HN previews title-only;
+some licenses unknown; no score/independence/production-ingestion claim. Review
+saved at evidence/phase-00-sample-review.md. Next: Member1 reads and writes10
+queries in their own words with relevant IDs, then assistant transcribes metadata.
+
+Human query1 received verbatim in chat: "how to divide the work equally". Saved
+against se_softwareengineering_263589 with snapshot/URL metadata. Relevance is
+PARTIAL per assistant explanation: card is parallel task decomposition, not an
+explicit equal-workload method. Human relevance confirmation/real name pending.
+1/10 Member1 queries captured; nine slots blank. Teaching example query was
+AI-written and not counted; the earlier generic bug question was not counted.
+
+Latest user supplied10 search strings. Saved exact wording as current Member1
+rows1-10, replacing earlier query1 with their newer wording; relevant real card
+IDs/URLs/snapshot attached. Integrity checks passed (ten distinct strings, real
+IDs, matching URLs/snapshot, ten Mahrukh rows blank). Provenance explicitly says
+AI scenarios and prior AI example drafts were shown before user submission;
+these are NOT certified independently authored queries. Relevance labels/reasons
+are AI-proposed, awaiting human confirmation, notably query6 partial match.
+Record: evidence/phase-00-query-checks.json. No retrieval system/evaluation ran.
+
+Query6 revised by user to "software project behind schedule unstable what to do".
+Saved verbatim; matches se_softwareengineering_197650 directly in topic, removing
+the unsupported feature-cutting part. Ten distinct queries/source mappings still
+pass integrity checks. AI-guided provenance and human relevance review status
+remain explicit; no change to phase approval or partner work.
+
+User confirms all ten linked records are useful/relevant to their searches.
+Recorded HUMAN_CONFIRMED_RELEVANT for Member1 rows1-10; preserved exact query
+wording, real IDs/URLs/snapshot and AI-assisted provenance. This is human
+confirmation of AI-proposed matches, not independent blind judgment or independently
+authored query certification. Partner rows untouched. Phase0 evidence/doc updates
+since merged PR#2 remain to be saved through human Git/PR workflow; no Phase1
+approval inferred from relevance confirmation.

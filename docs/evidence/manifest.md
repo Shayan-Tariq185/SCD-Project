@@ -42,3 +42,9 @@ Phase1: human dependency installs and npm audits observed. Before/after JSON sav
 Offline code check summaries: docs/progress/phase-01-local-checks.json. No local
 Phase1 image screenshots supplied; build/deploy/image-inspect artifacts pending.
 Capture names/captions: docs/evidence/README.md. Phase1 not verified complete.
+
+Phase1 Compose: terminal/browser screenshots inspected; migrationExited0, five
+backend/infra containers healthy, UI starting at capture, real smoke+browser80-hour
+fixture passed on tag1686f82d4e50. Metadata in phase-01-compose.json. Planned local
+image filenames: phase-01-compose-health.png and phase-01-compose-ui.png. Image
+files not yet supplied on disk. Restart/UID/K8s checks remain pending.

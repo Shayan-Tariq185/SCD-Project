@@ -184,3 +184,20 @@ remain unchanged and explicitly AI-assisted; this phase doesn't reclassify them.
 
 Gate: Phase1 AWAITING_USER_VERIFICATION. Offline results pass; live thin Compose/
 K8s and partner workflow/PR checks pending. Stop before Phase2 until user approval.
+
+Compose follow-up: human ran startup/ps/smoke and browser test. Screenshots show
+tag1686f82d4e50, migrationExited0, Postgres/Redis/profile/verdict/gateway healthy;
+UI health still starting at that instant, but browser displayed actual fixture80
+hours and request ID. This is now a verified real thin roundtrip, not merely an
+offline mock. Safe metadata: docs/evidence/phase-01-compose.json. Persistence
+after restart, all owned-image UIDs and K8s remain pending; no production verdict
+or whole-stack acceptance claimed. Save both chat images locally as compose-ui/
+compose-health screenshots in the evidence directory.
+
+Persistence/non-root follow-up: human read phase1-demo before restart and again
+after restarting profile with no intervening POST. Same saved values/version1
+returned. Subsequent ps shows all thin containershealthy, migrationExited0. All
+six image configurations inspected: UI101:101; gateway/profile/verdict/
+orchestrator/ideation10001:10001. This verifies the Compose persistence and image
+user checks, not full workflows/scans. Tested application tag1686f82d4e50; next
+scope is a separate thin Minikube deployment after stopping Compose.

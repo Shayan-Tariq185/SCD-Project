@@ -231,3 +231,20 @@ HPA proof. Mahrukh Actions/images and reviewed Phase1 PR pending.
 Current status AWAITING_USER_VERIFICATION. Next human step: review/stage/commit
 Phase1 work on member-1, then local private .env and scoped owned-image builds;
 follow phase-1-runbook one block at a time. Do not proceed to Phase2.
+
+Compose runtime evidence received: source image tag1686f82d4e50, app migration
+Exited0; Postgres/Redis/profile/verdict/gateway healthy. UI was health:starting in
+ps but actual browser roundtrip passed with labelled80-hour insufficient-evidence
+fixture. Terminal smoke also passed; safe metadata transcribed to evidence/
+phase-01-compose.json. Restart persistence/image UID inspect and full UI healthy
+status pending, followed by thin K8s acceptance.6-image build completion was
+reported by user, but no full build-summary/UID artifact supplied yet.
+
+Subsequent human screenshot verifies restart persistence: GET stored profile,
+restart profile, GET again (before any POST), same profile/version1/10h/4weeks/
+2members. All six thin services now healthy; migration remainsExited0. Image
+inspect confirms all six owned images tagged1686f82d4e50 exist and use UI101:101,
+other five10001:10001. Compose path/persistence/non-root requirements verified;
+K8s/ingress/metrics/partner CI/review still pending. Evidence-only doc changes
+should be committed before render-k8s's clean-source check; retain the actual
+tested application image tag1686f82d4e50 (no app source change in this follow-up).

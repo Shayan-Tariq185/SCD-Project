@@ -201,3 +201,33 @@ six image configurations inspected: UI101:101; gateway/profile/verdict/
 orchestrator/ideation10001:10001. This verifies the Compose persistence and image
 user checks, not full workflows/scans. Tested application tag1686f82d4e50; next
 scope is a separate thin Minikube deployment after stopping Compose.
+
+Kubernetes follow-up2026-12-04: scd nodeReady on1.37 with Calico, metrics-server
+and nginx controller healthy. Docker reported8CPU/~7.6GiB available, so user
+started the thin cluster at4CPU/6144MiB instead of the infeasible8192MiB initial
+proposal. Human loaded images, rendered/dry-run validated, created Secret through
+hidden prompts, then applied foundation -> waited -> migration -> waited -> app.
+MigrationComplete1/1; six thin podsReady/no restarts; PostgresPVC2GiBound.
+This verifies staged deployment and meaningful readiness. Initial HPA unknown
+and ingressADDRESS blank remain open; UI/smoke and resource/route tests are next.
+K8s metadata is in docs/evidence/phase-01-k8s.json; no assistant infra operation ran.
+
+K8s browser/smoke follow-up: human port-forwarded svc/ui8080:80; real browser
+button and smoke script both returned the explicit80-hour fixture. HPA reading
+became8%/70% with1replica; kubectl top listed all six pods (185Mi total application
+pod memory in that snapshot, excluding cluster/system services). These are live
+thin observations, not full-workload resource tuning or a scale-out demonstration.
+Ingress routing still needs its own check; direct UI forward does not prove it.
+
+Ingress follow-up: human ran minikube tunnel forscd, then stopped the old direct
+UI8080 forward. Smoke BaseUrlhttp://127.0.0.1 and browser at that address both
+returned the development fixture80h. This verifies the real local ingress path
+through nginx->UI->gateway, not merely a direct UI Service forward. Local Windows
+tunnel must remain running for that access; no public-hosted endpoint claim.
+
+Final persistence result: human read phase1-demo, restarted Postgres StatefulSet,
+waited for its new pod, then reread before any new POST. Same version1 profile
+returned; new podReady and same2GiPVC/volume Bound. The PVC kept database data
+independently of the replaced pod. Owned Phase1 thin runtime checks now pass.
+Partner CI/review/integration and local screenshot artifacts remain pending;
+prepare the real Phase1 issue/PR rather than claim whole-phase/full-system green.

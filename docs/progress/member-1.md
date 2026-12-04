@@ -248,3 +248,35 @@ other five10001:10001. Compose path/persistence/non-root requirements verified;
 K8s/ingress/metrics/partner CI/review still pending. Evidence-only doc changes
 should be committed before render-k8s's clean-source check; retain the actual
 tested application image tag1686f82d4e50 (no app source change in this follow-up).
+
+K8s checkpoint2026-12-04: human resumed scd (Kubernetes1.37), Calico/metrics/
+ingress controller healthy, loaded actual image tag1686f82d4e50, rendered and
+server-dry-run validated, created Secret privately. FoundationReady/PVC2GiBound;
+migration migrate-app-1686f82d4e50-20261204203734 Complete1/1 (6s); all6 thin pods
+Ready0restarts. Initial HPA unknown/70% and ingressADDRESS blank are pending,
+not passed. Safe metadata in evidence/phase-01-k8s.json. Next: port-forward UI,
+actual browser/smoke and metrics check. No Phase2 approval; partner work pending.
+
+K8s UI port-forward/browser/smoke now PASS from human screenshots: fixture80h,
+terminal request5c581cb7c52c417ea938c63c5cc6dfc7. HPA now8%/70%,1 replica;
+live pod CPU/RAM readings saved in phase-01-k8s.json (thin snapshot only, no
+scale-out/full-load claim). Next runtime checks: actual ingress-controller route
+and Postgres pod restart/PVC persistence. Existing10 queries unchanged. Partner
+CI/actual Phase1 PR review and local screenshot files remain pending.
+
+Ingress route VERIFIED2026-12-04: human minikube scd tunnel succeeded; VSCode
+terminal stopped direct UI port-forward, smoke with BaseUrlhttp://127.0.0.1
+returned80-hour fixture, browser at127.0.0.1 (no8080) also displayed it. This
+proves local ingress routing, not public hosting. Last runtime check is saved
+profile/PVC persistence across controlled Postgres StatefulSet pod restart.
+Partner review/Actions and Phase1 PR/local image artifacts remain pending.
+
+Final owned thin-runtime check passed: profile read before/after Postgres
+StatefulSet pod restart unchanged (version1,10h,4weeks,2people), no intervening
+POST. New postgres podReady, same2GiPVC/volume remainsBound. Phase1 owned code,
+offline tests, image users, Compose and Kubernetes thin roundtrip, ingress,
+initial metrics and persistence verified. This is not full-product/scale-out/
+M5-egress acceptance. Pending Phase1 gate: actual reviewed scaffold PR/partner
+Actions/handoff and local screenshot files (none found under docs/evidence).
+Next: save runtime screenshots, commit evidence docs and create Phase1 task issue
+and member-1->dev PR. No Phase2 work or approval inferred from passing checks.

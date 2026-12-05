@@ -71,3 +71,25 @@ migrations. Dependency versions unchanged. Ten existing query strings unchanged.
 Replay evidence/scores/proposals are synthetic and never labelled human gold or
 real model accuracy. Actual partner live protocol/budgets/artifact/traces and
 human app runtime remain pending. Phase5 not started.
+
+## Human Compose verification, 2026-12-05
+
+Commit e38a4b0 was pushed on member-1; human fetch/merge reported already up to
+date with origin/dev. Six owned images use tag e38a4b0e9e06. Compose migration
+exited0 and all owned services plus PostgreSQL/Redis were healthy in supplied
+screenshots. Actual workflow HTTP smoke passed after an orchestrator restart:
+persisted clarification, ownership/CSRF, duplicate-start idempotency, approval
+resume, zero-spend decline and rescored version2. Baseline70.5; mode=replay;
+model_calls=0. Safe raw evidence: docs/evidence/phase-04-workflow-compose.json,
+UTC2026-12-05T16:55:11.7616600Z. This is synthetic replay, not live acceptance.
+Browser/SSE, Kubernetes and real partner integration remain pending.
+
+
+Browser challenge checkpoint2026-12-05: supplied screenshots show completed
+Coursework Deadline Planner challenge, workflow revision10,1simulated request,
+0held/$0, unchanged70.5GO/BORDERLINE and objection text. Expected replay critic
+has no supported objections; real M12 accuracy remains pending. An earlier
+attempt on the discovery run correctly returned409 rather than revising it.
+Metadata updated in phase-04-browser.json. All guided Compose browser interactions
+have now been observed; independent SSE wire/reconnect, Kubernetes and live
+partner acceptance remain open. Screenshots remain separately local.

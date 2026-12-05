@@ -2,8 +2,7 @@
 
 Updated: 2026-12-05 (Asia/Karachi).
 Current phase: **4**. Status: **LOCAL_CHECKS_PASSED_AWAITING_RUNTIME_AND_LIVE_INTEGRATION**.
-User explicitly approved Phase4 after the supplied PR9 merged screenshot. A later
-local branch-sync output has not been supplied. Main protected, dev intentionally
+User explicitly approved Phase4 after the supplied PR9 merged screenshot. Human fetch/merge reported already up to date; source e38a4b0 was pushed. Main protected, dev intentionally
 unprotected; agreed deferred partner batch review remains pending. Existing ten
 AI-assisted query strings unchanged. Screenshots remain in the separate local
 folder until final copy. No Phase5 approval.
@@ -14,7 +13,7 @@ folder until final copy. No Phase5 approval.
 | 1 | APPROVED_WITH_GAPS | Owned thin runtime verified; PR5 merged; partner CI/review pending |
 | 2 | APPROVED_WITH_GAPS | Accounts/persistence/Compose/K8s/browser and Linux mypy39; PR7 merged |
 | 3 | APPROVED_WITH_GAPS | M11/calibration tools;88tests, mypy49, Compose/K8s synthetic engine checks; PR9 merged |
-| 4 | LOCAL_CHECKS_PASSED_AWAITING_RUNTIME_AND_LIVE_INTEGRATION | M3/M8 and UI;107backend/19UI tests, lint, build, human mypy56; actual app runtime and partner evidence/model/traces pending |
+| 4 | LOCAL_CHECKS_PASSED_AWAITING_RUNTIME_AND_LIVE_INTEGRATION | M3/M8 and UI;107backend/19UI tests, lint, build, human mypy56; Compose migration/health/HTTP/restart replay passed; browser/K8s and partner evidence/model/traces pending |
 | 5 | NOT_STARTED | Jenkins/full platform integration needs separate approval |
 | 6 | NOT_STARTED | Genuine joint evaluation/calibration/holdout acceptance |
 | 7 | NOT_STARTED | Final report/demo/release |

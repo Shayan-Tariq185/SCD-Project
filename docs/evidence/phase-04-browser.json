@@ -1,0 +1,74 @@
+{
+  "phase": 4,
+  "date": "2026-12-05",
+  "source": "Human browser screenshots supplied in conversation",
+  "image_tag": "e38a4b0e9e06",
+  "mode": "replay",
+  "live_acceptance": false,
+  "screenshots": "User stores separately; no repository screenshot files claimed",
+  "observed": {
+    "approval": {
+      "state": "WAITING_APPROVAL",
+      "requests_used": 0,
+      "held": 0,
+      "cap": 0,
+      "cost_usd": 0
+    },
+    "validation": {
+      "state": "COMPLETED",
+      "workflow_revision": 30,
+      "score": 70.5,
+      "verdict": "GO",
+      "stability": "BORDERLINE",
+      "requests_used": 6,
+      "held": 0,
+      "cost_usd": 0,
+      "six_dimensions": true,
+      "synthetic_quotes_visible": true,
+      "ordered_activity_visible": true
+    },
+    "scope_revision": {
+      "state": "COMPLETED",
+      "workflow_revision": 22,
+      "requests_used": 6,
+      "score": 70.5,
+      "original_and_revised_idea_versions_visible_after_refresh": true,
+      "revised_scope_text_visible": true
+    },
+    "comparison": {
+      "six_dimensions_side_by_side": true,
+      "scores_equal_as_expected_for_replay": true
+    },
+    "discovery": {
+      "state": "COMPLETED",
+      "workflow_revision": 34,
+      "candidate": "Synthetic deadline planner",
+      "score": 70.5,
+      "verdict": "GO",
+      "stability": "BORDERLINE",
+      "requests_used": 10,
+      "held": 0,
+      "cap": 24,
+      "cost_usd": 0
+    },
+    "challenge": {
+      "state": "COMPLETED",
+      "workflow_revision": 10,
+      "candidate": "Coursework Deadline Planner",
+      "score": 70.5,
+      "verdict": "GO",
+      "stability": "BORDERLINE",
+      "requests_used": 1,
+      "held": 0,
+      "cap": 24,
+      "cost_usd": 0,
+      "objection_text_visible": true,
+      "interpretation": "Expected unchanged score from replay critic with no supported objections; not real critic accuracy"
+    }
+  },
+  "not_yet_verified": [
+    "Kubernetes Phase4 workflow",
+    "Independent SSE wire/reconnect check; UI also polls",
+    "Live partner integration/model/evidence/receipts/traces"
+  ]
+}

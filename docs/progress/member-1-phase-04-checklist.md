@@ -15,8 +15,10 @@ Status2026-12-05: LOCAL_CHECKS_PASSED_AWAITING_RUNTIME_AND_LIVE_INTEGRATION.
 - [x] Offline107backend/19UI tests, Ruff, UI production build, PowerShell syntax; offline PostgreSQL DDL.
 - [x] Human Linux mypy56 passed after4annotation fixes.
 - [x] Nine-section demo notes, runbook and proposed partner handoff.
-- [ ] Human source commit/tag/image build and app migration output.
-- [ ] Actual Compose workflow HTTP/restart/browser and SSE proxy verification.
+- [x] Human source e38a4b0, images e38a4b0e9e06, migrationExited0 and healthy owned services.
+- [x] Actual Compose workflow HTTP and orchestrator-restart smoke passed (synthetic replay).
+- [x] Guided Compose browser validation/approval/activity/evidence/revision/history/comparison/Discover/challenge observed.
+- [ ] Independent reverse-proxy SSE wire/reconnect verification (UI also polls).
 - [ ] Actual Kubernetes migration/rollout/workflow/restart/browser/policy verification.
 - [ ] Real M5 claim-before-spend and provider token/page ceilings accepted/tested by partner.
 - [ ] Real M6/M7/M9/M10/M12/M13 outputs, artifact/model IDs and trace correlation; U1-U10.

@@ -111,7 +111,7 @@ M11 rules, budget execution, actual SSE, retrieval and model calls are later pha
    can produce a different valid answer after evidence or scoring changes. TTL
    alone cannot prevent an old answer being reused as a current one.
 
-## 8. Suggested 60–90 second demo
+## 8. Suggested 60Ã¢â‚¬â€œ90 second demo
 
 "This is Fieldnote. I create an account and save a profile. Hours mean per person,
 per week. After a refresh and another login, the profile should still be here.
@@ -132,3 +132,20 @@ Follow the human runbook and save E12 for the real profile, not a fixture.
 Record actual outputs, failures and image SHA; review the Phase 2 PR with Mahrukh.
 Stop after Phase 2. Phase 3's deterministic verdict engine/calibration requires
 new explicit transition approval. Do not count preview scores as engine results.
+
+Human Compose checkpoint 2026-12-05: six images built at 2983d4366257;
+Compose config passed, migrate-app Exited(0), all six thin services healthy.
+Account smoke passed auth/ownership, CSRF, profile version2 and logout. Human
+restart screenshot shows profile restarted and healthy; subsequent smoke read
+retained profile and conversation with no intervening save. Actual safe result
+is docs/evidence/phase-02-http.json (2026-12-05T11:49:02.1816927Z).
+No model calls. Browser refresh/re-login E12, Phase2 K8s, Python type-check,
+partner CI/review and Phase2 PR still pending. No Phase3 approval.
+
+Browser history follow-up 2026-12-05: user screenshot shows saved idea v2,
+original and reduced-scope descriptions and a CLARIFYING draft. Both history
+labels incorrectly displayed Version1. UI used immutable snapshot storage version
+instead of idea_version; corrected App/API types and added regression test.
+16 UI tests, TypeScript and production build pass. Backend/data unchanged;
+existing saved snapshots need no edits or migration. Updated UI image/browser
+verification pending. Conversation restoration not visible in this screenshot.

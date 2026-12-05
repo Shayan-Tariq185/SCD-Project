@@ -33,3 +33,20 @@ review is inferred from user-reported verbal agreement or a merged PR.
 Next: docs/phase-2-runbook.md in short steps; send the first failure/output.
 Only mark the current phase fully verified after its actual evidence is reviewed,
 or explicitly record user-authorized exceptions. Stop before Phase 3.
+
+Human Compose checkpoint 2026-12-05: six images built at 2983d4366257;
+Compose config passed, migrate-app Exited(0), all six thin services healthy.
+Account smoke passed auth/ownership, CSRF, profile version2 and logout. Human
+restart screenshot shows profile restarted and healthy; subsequent smoke read
+retained profile and conversation with no intervening save. Actual safe result
+is docs/evidence/phase-02-http.json (2026-12-05T11:49:02.1816927Z).
+No model calls. Browser refresh/re-login E12, Phase2 K8s, Python type-check,
+partner CI/review and Phase2 PR still pending. No Phase3 approval.
+
+Browser history follow-up 2026-12-05: user screenshot shows saved idea v2,
+original and reduced-scope descriptions and a CLARIFYING draft. Both history
+labels incorrectly displayed Version1. UI used immutable snapshot storage version
+instead of idea_version; corrected App/API types and added regression test.
+16 UI tests, TypeScript and production build pass. Backend/data unchanged;
+existing saved snapshots need no edits or migration. Updated UI image/browser
+verification pending. Conversation restoration not visible in this screenshot.

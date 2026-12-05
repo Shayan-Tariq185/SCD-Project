@@ -52,6 +52,21 @@ it('shows an empty history and keeps real drafts separate from examples', async 
   fireEvent.click(screen.getByRole('button', {name: 'Discover'}));
   expect(screen.getByText(/Retrieval and agent execution are pending/)).toBeInTheDocument();
 });
+
+it('labels immutable snapshots using idea_version rather than their storage record version', async () => {
+  const idea = {id: 'idea-a', version: 2, title: 'Planner', description: 'Smaller scope'};
+  const snapshots = [1,2].map(n => ({...idea, id: `idea-a:${n}`, version: 1,
+    idea_id: 'idea-a', idea_version: n, description: n === 1 ? 'Original scope' : 'Smaller scope'}));
+  vi.stubGlobal('fetch', vi.fn(async (path: string) => ({ok: true, status: 200,
+    json: async () => path.endsWith('/ideas/idea-a/versions') ? {items: snapshots}
+      : path.endsWith('/ideas') ? {items: [idea]} : replies(path)})));
+  render(<App/>);
+  fireEvent.click(await screen.findByRole('button', {name: 'History'}));
+  fireEvent.click(screen.getByRole('button', {name: 'View versions'}));
+  const history = await screen.findByRole('region', {name: 'Idea versions'});
+  expect(within(history).getByText('Version 1: Planner — Original scope')).toBeInTheDocument();
+  expect(within(history).getByText('Version 2: Planner — Smaller scope')).toBeInTheDocument();
+});
 it.each([['0', 'GO', 'STABLE'], ['1', 'PIVOT', 'BORDERLINE'], ['2', 'NO-GO', 'STABLE'], ['3', 'INSUFFICIENT_EVIDENCE', 'BORDERLINE']])('renders example %s with six dimensions and source links', (index, label, stability) => {
   render(<Preview/>);
   fireEvent.change(screen.getByLabelText('Example decision'), {target: {value: index}});

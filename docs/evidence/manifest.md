@@ -56,3 +56,12 @@ and actual restart targets phase-02-http.json, phase-02-http.png and
 phase-02-profile-restart.png remain NOT_RUN/PENDING. phase-02-ui-examples.png is
 DEVELOPMENT_ONLY, not final E13?E17 evidence. No image timestamps/run IDs or
 Phase2 image tag invented. Add actual source SHA and capture time after execution.
+
+Human Compose checkpoint 2026-12-05: six images built at 2983d4366257;
+Compose config passed, migrate-app Exited(0), all six thin services healthy.
+Account smoke passed auth/ownership, CSRF, profile version2 and logout. Human
+restart screenshot shows profile restarted and healthy; subsequent smoke read
+retained profile and conversation with no intervening save. Actual safe result
+is docs/evidence/phase-02-http.json (2026-12-05T11:49:02.1816927Z).
+No model calls. Browser refresh/re-login E12, Phase2 K8s, Python type-check,
+partner CI/review and Phase2 PR still pending. No Phase3 approval.

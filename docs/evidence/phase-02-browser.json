@@ -1,0 +1,16 @@
+{
+  "phase": 2,
+  "date": "2026-12-05",
+  "source": "User-supplied browser screenshot after requested refresh/relogin check",
+  "observed": {
+    "signed_in_notice": true,
+    "saved_profile_version": 2,
+    "hours_per_person_per_week": 10,
+    "weeks_available": 4,
+    "team_size": 2,
+    "total_capacity_hours": 80
+  },
+  "limit": "Screenshot establishes visible restored profile; intermediate refresh/logout/login actions are not independently recorded. Local image file not confirmed.",
+  "idea_history_and_conversation_browser": "IDEA_V2_AND_BOTH_DESCRIPTIONS_OBSERVED_HISTORY_LABEL_BUG_FIXED_IN_SOURCE; CONVERSATION_NOT_YET_SHOWN",
+  "kubernetes_phase2": "PENDING"
+}

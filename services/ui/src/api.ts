@@ -11,6 +11,7 @@ export type Profile = { user_id: string; version: number; skills: string[]; inte
   hours_per_week: number; weeks_available: number; team_size: number;
   compute: 'laptop' | 'free_gpu' | 'paid'; goal: 'startup' | 'portfolio' | 'course_project' };
 export type Idea = { id: string; version: number; title: string; description: string };
+export type IdeaSnapshot = Idea & { idea_id: string; idea_version: number };
 export type Run = { id: string; version: number; state: string; message: string; execution_available: false };
 export class ApiError extends Error { constructor(message: string, public status: number) { super(message); } }
 export function rememberSession(value: Session | null) { csrf = value?.csrf_token ?? ''; }
@@ -25,6 +26,11 @@ export function validIdea(value: unknown): value is Idea {
   const idea = value as Idea;
   return typeof idea.id === 'string' && Number.isInteger(idea.version) && idea.version > 0 &&
     typeof idea.title === 'string' && typeof idea.description === 'string';
+}
+export function validIdeaSnapshot(value: unknown): value is IdeaSnapshot {
+  if (!validIdea(value)) return false;
+  const snapshot = value as IdeaSnapshot;
+  return typeof snapshot.idea_id === 'string' && Number.isInteger(snapshot.idea_version) && snapshot.idea_version > 0;
 }
 export function validRun(value: unknown): value is Run {
   if (!value || typeof value !== 'object') return false;

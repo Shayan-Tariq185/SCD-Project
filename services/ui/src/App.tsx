@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { api, ApiError, Idea, Profile, rememberSession, Run, Session, validProfile, validSession, validIdea, validRun } from './api';
+import { api, ApiError, Idea, IdeaSnapshot, Profile, rememberSession, Run, Session, validProfile, validSession, validIdea, validIdeaSnapshot, validRun } from './api';
 import Preview from './Preview';
 import PendingWork from './PendingWork';
 
@@ -18,7 +18,7 @@ export default function App() {
   const [profile, setProfile] = useState<Profile>(initial);
   const [ideas, setIdeas] = useState<Idea[]>([]);
   const [runs, setRuns] = useState<Run[]>([]);
-  const [versions, setVersions] = useState<Idea[]>([]);
+  const [versions, setVersions] = useState<IdeaSnapshot[]>([]);
   const [preview, setPreview] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -118,8 +118,8 @@ export default function App() {
         {editing && <button disabled={busy || profile.version === 0} onClick={() => void perform(async () => {const run = await api<Run>('/runs', 'POST', {idea_id: editing.id, mode: tab.toLowerCase()}); if (!validRun(run)) throw new Error('Saved run response is invalid.'); await load(); setNotice(run.message);})}>Save pending run</button>}
         <p className="empty">No live results yet. Use the screen examples below to inspect the future decision views.</p></section>}
       {tab === 'History' && <section className="workbench"><h2>Your saved work</h2>{ideas.length === 0 && <p>No saved ideas yet. Start with Discover or Validate.</p>}
-        {ideas.map(idea => <article key={idea.id}><h3>{idea.title} · v{idea.version}</h3><p>{idea.description}</p><div className="actions"><button className="secondary" onClick={() => {setEditing(idea); setTitle(idea.title); setDescription(idea.description); setTab('Validate');}}>Edit idea</button><button className="secondary" onClick={() => void perform(async () => {const result = await api<{items: Idea[]}>(`/ideas/${idea.id}/versions`); if (!Array.isArray(result.items) || !result.items.every(validIdea)) throw new Error('Version history response is invalid.'); setVersions(result.items);})}>View versions</button></div></article>)}
-        {versions.length > 0 && <section aria-label="Idea versions"><h3>Version history</h3>{versions.map(v => <p key={v.id}>Version {v.version}: {v.title} — {v.description}</p>)}</section>}
+        {ideas.map(idea => <article key={idea.id}><h3>{idea.title} · v{idea.version}</h3><p>{idea.description}</p><div className="actions"><button className="secondary" onClick={() => {setEditing(idea); setTitle(idea.title); setDescription(idea.description); setTab('Validate');}}>Edit idea</button><button className="secondary" onClick={() => void perform(async () => {const result = await api<{items: IdeaSnapshot[]}>(`/ideas/${idea.id}/versions`); if (!Array.isArray(result.items) || !result.items.every(validIdeaSnapshot)) throw new Error('Version history response is invalid.'); setVersions(result.items);})}>View versions</button></div></article>)}
+        {versions.length > 0 && <section aria-label="Idea versions"><h3>Version history</h3>{versions.map(v => <p key={v.id}>Version {v.idea_version}: {v.title} — {v.description}</p>)}</section>}
         <h3>Pending runs</h3>{runs.length === 0 ? <p>No runs saved.</p> : runs.map(run => <p key={run.id}>{run.state}: {run.message} <small>{run.id}</small></p>)}</section>}
       {tab === 'History' && <PendingWork runs={runs}/>}
     </>}

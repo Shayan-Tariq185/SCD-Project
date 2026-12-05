@@ -111,7 +111,7 @@ M11 rules, budget execution, actual SSE, retrieval and model calls are later pha
    can produce a different valid answer after evidence or scoring changes. TTL
    alone cannot prevent an old answer being reused as a current one.
 
-## 8. Suggested 60ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“90 second demo
+## 8. Suggested 60ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ90 second demo
 
 "This is Fieldnote. I create an account and save a profile. Hours mean per person,
 per week. After a refresh and another login, the profile should still be here.
@@ -179,3 +179,13 @@ now been observed. This does not verify full retrieval/verdict cache producers,
 real agent budget execution, Python type check or partner CI/review. Phase2
 issue/PR and explicit gate disposition still pending; no Phase3 started.
 See phase-02-gate-review.md. Screenshots remain externally saved per user.
+
+Type-check resolution2026-12-05: human rebuilt infra/typecheck/Dockerfile and
+ran the pinned Linux checker with no network/read-only root. Actual output:
+Success: no issues found in39sourcefiles. Python type gate now PASS_LINUX_DOCKER;
+Windows Application Control block remains historical and no security setting
+was changed. One genuine annotation error was corrected without suppression;
+17 account tests and lint rerun passed. Source fix/tooling/evidence still need
+human commit/push into open PR7. Earlier 'mypy pending' entries are superseded
+by this observed result. Partner batch reviews/live cache producers remain
+pending; screenshot copying deferred per user; no Phase3 authorization.

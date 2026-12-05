@@ -3,7 +3,7 @@ import time
 from uuid import uuid4
 
 from sqlalchemy import JSON, Float, ForeignKey, Integer, String, delete, select, update
-from sqlalchemy.engine import Engine
+from sqlalchemy.engine import Engine, ScalarResult
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from .repository import Base
@@ -141,9 +141,9 @@ class AccountsRepository:
             row = session.scalar(select(table).where(table.id == key, table.owner_id == owner))
             return {**row.payload, "id": row.id, "version": row.version} if row else None
 
-    def list(self, table, owner: str) -> list[dict]:
+    def list(self, table: type[DocumentRecord], owner: str) -> list[dict]:
         with Session(self.engine) as session:
-            rows = session.scalars(select(table).where(table.owner_id == owner)
+            rows: ScalarResult[DocumentRecord] = session.scalars(select(table).where(table.owner_id == owner)
                                    .order_by(table.id).limit(200))
             return [{**row.payload, "id": row.id, "version": row.version} for row in rows]
 

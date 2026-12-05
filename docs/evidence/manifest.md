@@ -101,3 +101,13 @@ now been observed. This does not verify full retrieval/verdict cache producers,
 real agent budget execution, Python type check or partner CI/review. Phase2
 issue/PR and explicit gate disposition still pending; no Phase3 started.
 See phase-02-gate-review.md. Screenshots remain externally saved per user.
+
+Type-check resolution2026-12-05: human rebuilt infra/typecheck/Dockerfile and
+ran the pinned Linux checker with no network/read-only root. Actual output:
+Success: no issues found in39sourcefiles. Python type gate now PASS_LINUX_DOCKER;
+Windows Application Control block remains historical and no security setting
+was changed. One genuine annotation error was corrected without suppression;
+17 account tests and lint rerun passed. Source fix/tooling/evidence still need
+human commit/push into open PR7. Earlier 'mypy pending' entries are superseded
+by this observed result. Partner batch reviews/live cache producers remain
+pending; screenshot copying deferred per user; no Phase3 authorization.

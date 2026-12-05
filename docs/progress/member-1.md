@@ -345,3 +345,40 @@ now been observed. This does not verify full retrieval/verdict cache producers,
 real agent budget execution, Python type check or partner CI/review. Phase2
 issue/PR and explicit gate disposition still pending; no Phase3 started.
 See phase-02-gate-review.md. Screenshots remain externally saved per user.
+
+Type-check remedy proposed2026-12-05: infra/typecheck/Dockerfile runs the pinned
+mypy1.18.2/dependencies on Linux rather than loading the blocked Windows binary.
+Static COPY/config checks pass; human Docker build/run not yet performed.
+No Windows security change or fabricated pass. Python type checking remains
+pending until the actual runner exits successfully and reported code issues
+are corrected. This is a development helper, not a deployed module or partner CI.
+
+Review-requirement clarification: teacher Description page1 section1.3 requires
+both members to review each other's PRs; Setup Guide page3 section4.2 explicitly
+requires one other-member review on protected main. Applying mandatory review
+to every dev phase PR comes from the stricter master guide workflow. User's
+intentional unprotected-dev setting remains unchanged; no formal review is
+claimed for previously merged PRs. PR7 (member-1->dev) observed open,4 commits,
+no conflicts; task issue6. No Phase3 approval.
+
+Linux mypy follow-up2026-12-05: human built the pinned Docker runner and ran
+it offline/read-only. It checked39sourcefiles and found1 genuine missing rows
+annotation in AccountsRepository.list. Typed the document table and ScalarResult
+without ignoring diagnostics or altering queries. Human rebuild/recheck pending;
+do not mark type checks green yet. Windows security remains unchanged.
+
+User reports Mahrukh agrees to delayed batch reviews. Intermediate dev merges
+may proceed with review pending under this explicit timing deviation from the
+master guide. Each later review still needs a truthful record; agreement is not
+code approval. Protected final dev->main still requires prior partner review.
+No Phase3 approval inferred from this workflow agreement.
+
+Type-check resolution2026-12-05: human rebuilt infra/typecheck/Dockerfile and
+ran the pinned Linux checker with no network/read-only root. Actual output:
+Success: no issues found in39sourcefiles. Python type gate now PASS_LINUX_DOCKER;
+Windows Application Control block remains historical and no security setting
+was changed. One genuine annotation error was corrected without suppression;
+17 account tests and lint rerun passed. Source fix/tooling/evidence still need
+human commit/push into open PR7. Earlier 'mypy pending' entries are superseded
+by this observed result. Partner batch reviews/live cache producers remain
+pending; screenshot copying deferred per user; no Phase3 authorization.

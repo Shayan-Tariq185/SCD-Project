@@ -35,10 +35,26 @@
   },
   "workload_document_json_parse": "PASS_NOT_SERVER_VALIDATION",
   "mypy": {
-    "status": "BLOCKED_NOT_VERIFIED",
+    "status": "PASS_LINUX_DOCKER",
     "reason": "Windows Application Control blocked compiled mypy.constants import",
     "human_terminal_retry": "SAME_BLOCK_CONFIRMED_BY_USER_SCREENSHOT_2026-12-05",
-    "security_bypass_or_install_attempted": false
+    "security_bypass_or_install_attempted": false,
+    "alternative": "infra/typecheck/Dockerfile: pinned Linux runner built and successfully human-run",
+    "linux_first_run": {
+      "runner_build": "PASS_HUMAN_DOCKER_OUTPUT",
+      "checked_source_files": 39,
+      "status": "FAILED_ONE_TYPE_ERROR",
+      "diagnostic": "accounts_repository.py:146 Need type annotation for rows [var-annotated]"
+    },
+    "fix": "Typed DocumentRecord table and ScalarResult[DocumentRecord]; Linux rerun passed",
+    "linux_final_run": {
+      "status": "PASS",
+      "checked_source_files": 39,
+      "message": "Success: no issues found in 39 source files",
+      "source": "Human Docker rebuild/run screenshot",
+      "windows_security_changed": false
+    },
+    "windows_status": "BLOCKED_BY_APPLICATION_CONTROL_PRESERVED"
   },
   "known_warning": "Starlette test client deprecates its httpx integration; not suppressed, no dependency change",
   "human_runtime": {
@@ -59,5 +75,9 @@
     "status": "OFFLINE_PASS_AND_CORRECTED_BROWSER_SCREENSHOT",
     "cause": "Snapshot record version is always 1; displayed idea_version instead",
     "regression_test": "Two immutable snapshots with record version 1 display idea revisions 1 and 2"
+  },
+  "annotation_fix_regression": {
+    "pytest_accounts_passed": 17,
+    "ruff": "PASS"
   }
 }

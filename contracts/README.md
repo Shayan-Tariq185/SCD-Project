@@ -22,3 +22,10 @@ schema; existing canonical records stay at 0.1.0-draft. Mahrukh acknowledgement
 is pending before partner integration. Detailed endpoints/security/ownership:
 [Phase 2 handoff](../docs/handoffs/member-1-phase-02.md). Canonical Verdict/Evidence
 preview fixtures validate offline; they are not observed source/model results.
+
+Phase3 adds contracts/verdict.py to the canonical export: internal assessment,
+engine result, what-if and server rule settings. Existing0.1.0-draft fields stay
+compatible; missing score dimensions become explicit abstentions. See
+[Phase3 handoff](../docs/handoffs/member-1-phase-03.md) for strict metadata/source
+bookkeeping and pending partner acknowledgement. Generated schema is not a
+substitute for semantic evidence review or actual model evaluation.

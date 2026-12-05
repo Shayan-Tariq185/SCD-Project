@@ -73,7 +73,11 @@ services:
     <<: *backend
     image: scd/verdict:${SCD_TAG:?Set SCD_TAG}
     build: {context: ., dockerfile: services/verdict/Dockerfile}
-    environment: {SCAFFOLD_MODE: "true"}
+    environment:
+      SCAFFOLD_MODE: "true"
+      VERDICT_CONFIG_PATH: /etc/scd-verdict/verdict.json
+    volumes:
+      - ./services/verdict/config/verdict.json:/etc/scd-verdict/verdict.json:ro
   gateway:
     <<: *backend
     image: scd/gateway:${SCD_TAG:?Set SCD_TAG}

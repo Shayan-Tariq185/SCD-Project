@@ -1,27 +1,29 @@
 # Member 1 persistent progress
 
 Updated: 2026-12-05 (Asia/Karachi).
-Current phase: **2**. Status: **AWAITING_USER_VERIFICATION**.
-User explicitly approved Phase 2 while Mahrukh continues her own work. Partner
-CI/review, local screenshot artifacts and prior query-provenance gaps remain
-carried forward. No Phase 3 authorization. Main protected; dev intentionally
-unprotected per user. No change to the ten existing AI-assisted query strings.
+Current phase: **3**. Status: **AWAITING_USER_VERIFICATION**.
+User explicitly approved Phase3. PR7 merged per user; supplied sync verifies
+member-1/dev89e5d86. Partner agrees to delayed batch PR review per user; no actual
+review is invented. Main protected, dev intentionally unprotected. Ten existing
+AI-assisted queries unchanged. Screenshots stay in user's separate local folder
+until project completion. No Phase4 approval.
 
-| Phase | Status | Actual result / next dependency |
+| Phase | Current status | Actual result / dependency |
 |---|---|---|
-| 0 | APPROVED_WITH_GAPS | Earlier named partner/provenance/evidence gaps preserved |
-| 1 | APPROVED_WITH_GAPS | Owned offline + Compose/K8s/ingress/persistence verified; user reports PR5 merged into dev; supplied sync to 6a9a121; formal partner CI/review still pending |
-| 2 | AWAITING_USER_VERIFICATION | Accounts, owned records, versioned cache adapter and complete fixture UI prepared; live migration/relogin/restart/E12/PR pending; mypy blocked by Windows Application Control |
-| 3 | NOT_STARTED | No full deterministic verdict engine/calibration |
-| 4 | NOT_STARTED | No integrated agent execution/budget reservation/SSE runtime |
-| 5 | NOT_STARTED | Thin deployment exists; full Jenkins/delivery acceptance pending |
-| 6 | NOT_STARTED | No real model/retrieval/full-system acceptance |
-| 7 | NOT_STARTED | No release/submission |
+| 0 | APPROVED_WITH_GAPS | Earlier named partner/provenance gaps carried forward |
+| 1 | APPROVED_WITH_GAPS | Owned thin runtime verified; PR5 merged; partner CI/reviews pending |
+| 2 | APPROVED_WITH_GAPS | Accounts/persistence/Compose/K8s/browser checked; Linux mypy39 passed; PR7 merged; live cache producers/batch review pending |
+| 3 | AWAITING_USER_VERIFICATION | Engine/calibration harness ready;88tests, lint, human Linux mypy49, package/static checks pass; new container HTTP/ConfigMap checks and PR pending |
+| 4 | NOT_STARTED | Agent execution, durable budget/resume and real integration await approval |
+| 5 | NOT_STARTED | Thin deployment exists; full Jenkins/platform integration pending |
+| 6 | NOT_STARTED | Genuine joint evaluation/holdout/full-system acceptance pending |
+| 7 | NOT_STARTED | Final report/demo/release pending |
 
-Current references: [Phase 2 checklist](member-1-phase-02-checklist.md),
-[human runbook](../phase-2-runbook.md), [handoff](../handoffs/member-1-phase-02.md),
-[demo notes](../demo/member-1/phase-02.md). The chronological history below contains
-older pending statements; this header and latest phase checklist define current state.
+Current references: [Phase3 checklist](member-1-phase-03-checklist.md),
+[gate review](phase-03-gate-review.md), [runbook](../phase-3-runbook.md),
+[handoff](../handoffs/member-1-phase-03.md), [demo](../demo/member-1/phase-03.md).
+Historical entries below preserve earlier pending states; this header/latest
+phase checklist define current status. No retrospective review/evidence invented.
 
 ## Historical log (preserved)
 
@@ -382,3 +384,13 @@ was changed. One genuine annotation error was corrected without suppression;
 human commit/push into open PR7. Earlier 'mypy pending' entries are superseded
 by this observed result. Partner batch reviews/live cache producers remain
 pending; screenshot copying deferred per user; no Phase3 authorization.
+
+## Phase3 checkpoint2026-12-05
+
+Implemented M11 contracts/pure gates/scoring/challenges/14scenarios/finitewhatif,
+HTTP/config presets/mounted ConfigMap, calibration tools and meaningful tests.
+Full88tests/lint pass; human final Docker mypy49files pass after6 type fixes;
+offline wheel content/config verification and script syntax pass. Demo/handoff/
+ADR005/runbook written. Synthetic examples remain explicitly synthetic; no real
+calibration/accuracy labels or partner integration invented. New human application
+image/HTTP/runtime verification pending. Phase4 not authorized.

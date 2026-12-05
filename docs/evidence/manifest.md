@@ -111,3 +111,13 @@ was changed. One genuine annotation error was corrected without suppression;
 human commit/push into open PR7. Earlier 'mypy pending' entries are superseded
 by this observed result. Partner batch reviews/live cache producers remain
 pending; screenshot copying deferred per user; no Phase3 authorization.
+
+Phase3 (2026-12-05): actual offline check metadata in
+../progress/phase-03-local-checks.json; arithmetic results in
+phase-03-engine-examples.json are SYNTHETIC UNIT TESTS, not real source/model
+observations or measured accuracy. Human final Linux mypy49files pass after
+an earlier6-error run. Application image/source SHA and actual HTTP smoke are
+pending. Planned targets: phase-03-verdict-compose.json/png,
+phase-03-verdict-k8s.json/png, phase-03-configmap.png. Screenshots are saved
+outside the repository per user and copied at completion; do not invent paths,
+capture times, reviews or raw independent labels.

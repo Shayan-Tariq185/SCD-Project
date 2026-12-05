@@ -8,6 +8,9 @@ resources:
   - networking.yaml
   - migrate-app.yaml
 configMapGenerator:
+  - name: verdict-rules
+    files:
+      - verdict.json=verdict-rules.json
   - name: postgres-app-init
     files:
       - init-app.sh=postgres-init.sh

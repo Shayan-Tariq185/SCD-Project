@@ -198,6 +198,31 @@
       "title": "Budget",
       "type": "object"
     },
+    "ChallengeAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "assessment_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Assessment Id",
+          "type": "string"
+        },
+        "objections": {
+          "items": {
+            "$ref": "#/$defs/Objection"
+          },
+          "maxItems": 100,
+          "title": "Objections",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assessment_id",
+        "objections"
+      ],
+      "title": "ChallengeAssessment",
+      "type": "object"
+    },
     "Config": {
       "additionalProperties": false,
       "properties": {
@@ -419,6 +444,190 @@
         "prompt_version"
       ],
       "title": "DimensionScore",
+      "type": "object"
+    },
+    "EngineVerdict": {
+      "additionalProperties": false,
+      "properties": {
+        "challenge_audit": {
+          "additionalProperties": true,
+          "title": "Challenge Audit",
+          "type": "object"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Confidence"
+        },
+        "gates": {
+          "additionalProperties": {
+            "$ref": "#/$defs/GateResult"
+          },
+          "propertyNames": {
+            "enum": [
+              "evidence",
+              "feasibility",
+              "risk",
+              "duplicate"
+            ]
+          },
+          "title": "Gates",
+          "type": "object"
+        },
+        "idea_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Idea Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        },
+        "scores": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/DimensionScore"
+              },
+              {
+                "$ref": "#/$defs/Abstention"
+              }
+            ]
+          },
+          "title": "Scores",
+          "type": "array"
+        },
+        "sensitivity": {
+          "additionalProperties": true,
+          "title": "Sensitivity",
+          "type": "object"
+        },
+        "stability": {
+          "enum": [
+            "STABLE",
+            "BORDERLINE"
+          ],
+          "title": "Stability",
+          "type": "string"
+        },
+        "thresholds": {
+          "$ref": "#/$defs/Thresholds"
+        },
+        "verdict": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "weakest_dimension": {
+          "anyOf": [
+            {
+              "enum": [
+                "demand_pain",
+                "competition",
+                "differentiation",
+                "feasibility",
+                "risk",
+                "learning"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Weakest Dimension"
+        },
+        "weights": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "demand_pain",
+              "competition",
+              "differentiation",
+              "feasibility",
+              "risk",
+              "learning"
+            ]
+          },
+          "title": "Weights",
+          "type": "object"
+        },
+        "what_would_make_go": {
+          "items": {
+            "$ref": "#/$defs/WhatIfSuggestion"
+          },
+          "title": "What Would Make Go",
+          "type": "array"
+        }
+      },
+      "required": [
+        "idea_id",
+        "version",
+        "run_id",
+        "verdict",
+        "stability",
+        "score",
+        "confidence",
+        "gates",
+        "weights",
+        "thresholds",
+        "scores",
+        "weakest_dimension",
+        "what_would_make_go",
+        "sensitivity",
+        "versions",
+        "reason"
+      ],
+      "title": "EngineVerdict",
       "type": "object"
     },
     "Error": {
@@ -1019,6 +1228,58 @@
         "description"
       ],
       "title": "IdeaEdit",
+      "type": "object"
+    },
+    "Objection": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "enum": [
+            "demand_pain",
+            "competition",
+            "differentiation",
+            "feasibility",
+            "risk",
+            "learning"
+          ],
+          "title": "Dimension",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "supported": {
+          "title": "Supported",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "dimension",
+        "supported",
+        "evidence_ids",
+        "reason"
+      ],
+      "title": "Objection",
       "type": "object"
     },
     "Profile": {
@@ -2012,6 +2273,122 @@
       "title": "Verdict",
       "type": "object"
     },
+    "VerdictRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "challenge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChallengeAssessment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 100,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "facts": {
+          "$ref": "#/$defs/GateFacts"
+        },
+        "idea_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Idea Id",
+          "type": "string"
+        },
+        "profile": {
+          "$ref": "#/$defs/Profile"
+        },
+        "run_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "scores": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/DimensionScore"
+              },
+              {
+                "$ref": "#/$defs/Abstention"
+              }
+            ]
+          },
+          "maxItems": 6,
+          "title": "Scores",
+          "type": "array"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        }
+      },
+      "required": [
+        "idea_id",
+        "version",
+        "run_id",
+        "profile",
+        "scores",
+        "evidence",
+        "facts",
+        "versions"
+      ],
+      "title": "VerdictRequest",
+      "type": "object"
+    },
+    "VerdictSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "configs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Config"
+          },
+          "propertyNames": {
+            "enum": [
+              "startup",
+              "portfolio",
+              "course_project"
+            ]
+          },
+          "title": "Configs",
+          "type": "object"
+        },
+        "engine_version": {
+          "const": "m11-v1",
+          "default": "m11-v1",
+          "title": "Engine Version",
+          "type": "string"
+        },
+        "whatif": {
+          "$ref": "#/$defs/WhatIfPolicy"
+        }
+      },
+      "required": [
+        "configs"
+      ],
+      "title": "VerdictSettings",
+      "type": "object"
+    },
     "Versions": {
       "additionalProperties": false,
       "properties": {
@@ -2075,6 +2452,188 @@
         "evidence_snapshot"
       ],
       "title": "Versions",
+      "type": "object"
+    },
+    "WhatIfChange": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "title": "After",
+          "type": "number"
+        },
+        "before": {
+          "title": "Before",
+          "type": "number"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "provisional_score",
+            "profile",
+            "scope"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "normalized_cost": {
+          "title": "Normalized Cost",
+          "type": "number"
+        }
+      },
+      "required": [
+        "field",
+        "kind",
+        "before",
+        "after",
+        "normalized_cost"
+      ],
+      "title": "WhatIfChange",
+      "type": "object"
+    },
+    "WhatIfPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "hours_add": {
+          "items": {
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": "Hours Add",
+          "type": "array"
+        },
+        "max_changed_fields": {
+          "default": 2,
+          "enum": [
+            1,
+            2
+          ],
+          "title": "Max Changed Fields",
+          "type": "integer"
+        },
+        "scope_effort_factors": {
+          "items": {
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "title": "Scope Effort Factors",
+          "type": "array"
+        },
+        "team_add": {
+          "items": {
+            "maximum": 2,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": "Team Add",
+          "type": "array"
+        },
+        "version": {
+          "const": "grid-halfpoint-two-fields-v1",
+          "default": "grid-halfpoint-two-fields-v1",
+          "title": "Version",
+          "type": "string"
+        },
+        "weeks_add": {
+          "items": {
+            "maximum": 4,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": "Weeks Add",
+          "type": "array"
+        }
+      },
+      "title": "WhatIfPolicy",
+      "type": "object"
+    },
+    "WhatIfResult": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "$ref": "#/$defs/EngineVerdict"
+        },
+        "candidate_count": {
+          "title": "Candidate Count",
+          "type": "integer"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/WhatIfChange"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "evaluated_candidates": {
+          "title": "Evaluated Candidates",
+          "type": "integer"
+        },
+        "max_changed_fields": {
+          "title": "Max Changed Fields",
+          "type": "integer"
+        },
+        "minimum_in_declared_space": {
+          "title": "Minimum In Declared Space",
+          "type": "boolean"
+        },
+        "projected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineVerdict"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "requires_rescoring": {
+          "const": true,
+          "default": true,
+          "title": "Requires Rescoring",
+          "type": "boolean"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "search_version": {
+          "title": "Search Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ALREADY_GO",
+            "FOUND",
+            "NO_SOLUTION",
+            "BLOCKED"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "baseline",
+        "projected",
+        "changes",
+        "search_version",
+        "max_changed_fields",
+        "evaluated_candidates",
+        "candidate_count",
+        "minimum_in_declared_space",
+        "reason"
+      ],
+      "title": "WhatIfResult",
       "type": "object"
     },
     "WhatIfSuggestion": {

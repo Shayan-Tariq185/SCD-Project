@@ -7,6 +7,7 @@ RUN groupadd --gid 10001 checker && useradd --uid 10001 --gid checker checker
 COPY pyproject.toml ./
 COPY contracts/ contracts/
 COPY scd_shared/ scd_shared/
+COPY eval/ eval/
 COPY services/__init__.py services/__init__.py
 COPY services/gateway/ services/gateway/
 COPY services/profile/ services/profile/

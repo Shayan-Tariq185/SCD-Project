@@ -12,8 +12,11 @@ dependencies = []
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["contracts*", "scd_shared*", "services*"]
+include = ["contracts*", "scd_shared*", "services*", "eval*"]
 exclude = ["services.ui*", "tests*"]
+
+[tool.setuptools.package-data]
+"services.verdict" = ["config/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "services"]
@@ -30,6 +33,6 @@ select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.mypy]
 python_version = "3.12"
-files = ["contracts", "scd_shared", "services/gateway", "services/profile", "services/verdict", "services/orchestrator", "services/ideation"]
+files = ["contracts", "scd_shared", "services/gateway", "services/profile", "services/verdict", "services/orchestrator", "services/ideation", "eval/verdict"]
 check_untyped_defs = true
 ignore_missing_imports = true

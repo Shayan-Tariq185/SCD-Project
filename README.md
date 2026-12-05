@@ -4,12 +4,13 @@ CS4032 Software Construction and Development project for two students.
 Member 1 owns application, workflows, deterministic verdict and delivery.
 Member 2 (Mahrukh) owns evidence, models, guardrails, evaluation and PR quality.
 
-Phase 2 accounts, owned persistence, versioned-cache integration adapter and UI
-are implemented for human runtime verification. Phase 1 thin Compose/Kubernetes,
-ingress and persistence checks passed; PR #5 merged into dev per user.
-Partner CI/review and full evidence/model/agent integrations remain pending.
+Phase 3 deterministic verdict engine and calibration tooling are prepared.
+88 offline backend tests and final human Linux mypy49 source files pass; new
+container HTTP/ConfigMap checks are pending. Phase2 accounts/persistence and
+thin Compose/Kubernetes checks passed; PR7 merged into dev per user.
+Partner CI/review/live producers and real joint evaluations remain pending.
 Begin with [current progress](docs/progress/member-1.md),
-[Phase 2 runbook](docs/phase-2-runbook.md) and [demo notes](docs/demo/member-1/phase-02.md).
+[Phase3 runbook](docs/phase-3-runbook.md) and [demo](docs/demo/member-1/phase-03.md).
 
 Owned services: React UI; FastAPI gateway, profile, verdict, orchestrator and
 ideation. The thin path saves a development profile and returns an explicit

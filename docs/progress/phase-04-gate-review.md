@@ -52,3 +52,24 @@ attempt on the discovery run correctly returned409 rather than revising it.
 Metadata updated in phase-04-browser.json. All guided Compose browser interactions
 have now been observed; independent SSE wire/reconnect, Kubernetes and live
 partner acceptance remain open. Screenshots remain separately local.
+
+
+Kubernetes checkpoint2026-12-05: human supplied staged application apply and all
+owned rollouts successful, six owned pods1/1Running, PostgreSQLPVC Bound2Gi and
+new app migration Completed. Images e38a4b0e9e06; migration job
+migrate-app-e38a4b0e9e06-20261205221724. Actual ingress workflow smoke PASS after
+orchestrator restart: clarification persistence, approval resume/decline,
+idempotency, ownership/CSRF and rescored version2. Baseline70.5; model_calls0;
+mode=replay. Raw phase-04-workflow-k8s.json at2026-12-05T17:20:24.6126549Z;
+deployment metadata phase-04-k8s.json. Kubernetes browser observation, independent
+SSE wire/reconnect and network-policy denial tests remain unverified. No real
+source/model/critic/M5/M13 integration or Phase5 work is claimed.
+
+
+Kubernetes browser checkpoint2026-12-05: supplied127.0.0.1 screenshot shows
+Coursework Deadline Planner COMPLETED (workflow revision22),70.5GO/BORDERLINE,
+6simulated requests,0held,24cap,$0 and explicit synthetic/no-model label. Metadata
+updated in phase-04-k8s.json. Guided owned Compose and Kubernetes HTTP/restart/
+browser replay checks are observed. Independent SSE wire/reconnect and explicit
+network-policy denial tests remain open, alongside real partner integration and
+agreed batch review. No Phase5 implementation or live model quality is claimed.

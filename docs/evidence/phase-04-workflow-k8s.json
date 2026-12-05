@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-05T17:20:24.6126549Z",
+  "run_id": "63fdef725ce84ef59d8865d59675431d",
+  "whatif_rescored_version": 2,
+  "pending_state_after_restart": "PASS",
+  "approval_decline": "PASS",
+  "baseline_score": 70.5,
+  "idempotency": "PASS",
+  "approval_resume": "PASS",
+  "model_calls": 0,
+  "status": "PASS",
+  "target": "k8s",
+  "mode": "replay",
+  "phase": 4,
+  "revision_run_id": "8bf0c76e21764b8c8edc01c62d696a6c",
+  "kind": "SYNTHETIC_WORKFLOW_HTTP_NOT_LIVE_ACCEPTANCE",
+  "auth_ownership_csrf": "PASS"
+}

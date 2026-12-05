@@ -19,7 +19,9 @@ Status2026-12-05: LOCAL_CHECKS_PASSED_AWAITING_RUNTIME_AND_LIVE_INTEGRATION.
 - [x] Actual Compose workflow HTTP and orchestrator-restart smoke passed (synthetic replay).
 - [x] Guided Compose browser validation/approval/activity/evidence/revision/history/comparison/Discover/challenge observed.
 - [ ] Independent reverse-proxy SSE wire/reconnect verification (UI also polls).
-- [ ] Actual Kubernetes migration/rollout/workflow/restart/browser/policy verification.
+- [x] Actual Kubernetes migration/rollout/ingress workflow/orchestrator-restart replay passed; PVC Bound2Gi.
+- [x] Kubernetes browser validation observed at127.0.0.1: completed70.5GO/BORDERLINE,6simulated requests,0held/$0.
+- [ ] Explicit network-policy denial tests.
 - [ ] Real M5 claim-before-spend and provider token/page ceilings accepted/tested by partner.
 - [ ] Real M6/M7/M9/M10/M12/M13 outputs, artifact/model IDs and trace correlation; U1-U10.
 - [ ] Partner acknowledgement and genuine deferred batch PR review.

@@ -141,6 +141,21 @@ jobs:
           exit-code: "0"
           severity: CRITICAL,HIGH
 
+  behavior-and-retrieval-gate:
+    name: Behavior & Retrieval Baseline Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.lock
+      - name: Run offline behavior evaluation suite
+        run: python -m jobs.evaluation --suite behavior --output /tmp/behavior.json
+
   required-ci-gate:
     name: Required CI Gate
     needs:
@@ -149,6 +164,7 @@ jobs:
       - ui-tests-and-build
       - k8s-manifest-validate
       - docker-build-matrix
+      - behavior-and-retrieval-gate
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -159,7 +175,8 @@ jobs:
             "${{ needs.python-tests.result }}" \
             "${{ needs.ui-tests-and-build.result }}" \
             "${{ needs.k8s-manifest-validate.result }}" \
-            "${{ needs.docker-build-matrix.result }}"; do
+            "${{ needs.docker-build-matrix.result }}" \
+            "${{ needs.behavior-and-retrieval-gate.result }}"; do
             if [ "$result" != "success" ]; then
               echo "A required CI job did not succeed (result=$result)"
               exit 1

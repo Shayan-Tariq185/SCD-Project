@@ -55,7 +55,7 @@ def make_app(name: str, ready: ReadyProbe) -> FastAPI:
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request: Request, error: StarletteHTTPException):
         codes: dict[int, ErrorCode] = {401: "UNAUTHENTICATED", 403: "FORBIDDEN", 404: "NOT_FOUND",
-                 409: "CONFLICT", 422: "INVALID_INPUT", 501: "NOT_IMPLEMENTED",
+                 409: "CONFLICT", 422: "INVALID_INPUT", 429: "RATE_LIMITED", 501: "NOT_IMPLEMENTED",
                  503: "DEPENDENCY_UNAVAILABLE", 504: "TIMEOUT"}
         return error_response(request, codes.get(error.status_code, "INTERNAL_ERROR"),
                               str(error.detail), error.status_code)

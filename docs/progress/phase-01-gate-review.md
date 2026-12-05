@@ -1,5 +1,11 @@
 # Phase1 Member1 gate review
 
+Current checkpoint 2026-12-05: user reports PR #5 merged into dev; terminal
+sync verifies member-1 advanced to 6a9a121 and was pushed. Phase 2 explicitly
+approved with partner CI/formal review/local-artifact gaps carried forward.
+The original Phase 1 checkpoint text below is retained as historical evidence.
+See docs/progress/member-1-phase-02-checklist.md for the current gate.
+
 Status: AWAITING_USER_VERIFICATION. No Phase2 transition approved.
 Last runtime evidence observed2026-12-04 (Asia/Karachi).
 

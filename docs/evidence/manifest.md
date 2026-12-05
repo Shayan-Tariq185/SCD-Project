@@ -48,3 +48,66 @@ backend/infra containers healthy, UI starting at capture, real smoke+browser80-h
 fixture passed on tag1686f82d4e50. Metadata in phase-01-compose.json. Planned local
 image filenames: phase-01-compose-health.png and phase-01-compose-ui.png. Image
 files not yet supplied on disk. Restart/UID/K8s checks remain pending.
+
+Phase2 checkpoint 2026-12-05: offline check metadata in ../progress/phase-02-local-checks.json;
+implementation revision is uncommitted until human action. E12 profile refresh/
+re-login image target phase-02-profile-relogin.png remains PENDING. HTTP smoke
+and actual restart targets phase-02-http.json, phase-02-http.png and
+phase-02-profile-restart.png remain NOT_RUN/PENDING. phase-02-ui-examples.png is
+DEVELOPMENT_ONLY, not final E13?E17 evidence. No image timestamps/run IDs or
+Phase2 image tag invented. Add actual source SHA and capture time after execution.
+
+Human Compose checkpoint 2026-12-05: six images built at 2983d4366257;
+Compose config passed, migrate-app Exited(0), all six thin services healthy.
+Account smoke passed auth/ownership, CSRF, profile version2 and logout. Human
+restart screenshot shows profile restarted and healthy; subsequent smoke read
+retained profile and conversation with no intervening save. Actual safe result
+is docs/evidence/phase-02-http.json (2026-12-05T11:49:02.1816927Z).
+No model calls. Browser refresh/re-login E12, Phase2 K8s, Python type-check,
+partner CI/review and Phase2 PR still pending. No Phase3 approval.
+
+Browser follow-up 2026-12-05: corrected UI screenshot shows idea history
+Version1 and Version2 with original/reduced-scope descriptions. Subsequent
+Pending work screenshot shows stored clarification version2 and the supplied
+80-hour-team/small-MVP reply. CLARIFYING/no execution and no pending approvals
+are expected. Chat screenshots inspected; local image files not inferred.
+Phase2 K8s update, Python type check and partner CI/review/PR remain pending.
+Application history fix was committed/pushed as2ec7f49 per supplied terminal;
+retain that source image tag when committing evidence-only documentation.
+
+Screenshot storage preference confirmed by user: captures are being saved in a
+separate local laptop folder and will be copied into repository evidence at
+project completion. Mark saved externally per user / pending repository copy;
+no need to request copies after every check. Original files/paths not inspected.
+K8s resumed2026-12-05: node scd Ready on1.37.0; phase2 update not yet applied.
+
+K8s Phase2 checkpoint2026-12-05: rendered/loaded source2ec7f4936360,
+server dry-run and foundation apply passed; migration
+migrate-app-2ec7f4936360-20261205170629 completed. All six thin podsReady,
+existing2GiPVCBound. Real ingress smoke at127.0.0.1 passed auth/ownership,
+CSRF/logout and reports profile/conversation version2 retained after the human
+restart pause (separate restart rollout screenshot not supplied in this run).
+Safe raw summary archived as phase-02-k8s-http.json; previous Compose result
+transcribed to phase-02-compose-http.json with explicit provenance. Browser
+K8s check, Phase2 issue/PR, blocked mypy and partner CI/review remain pending.
+Screenshots saved in user's separate local folder per user, repo copy deferred.
+No Phase3 approval or implementation.
+
+Final scoped runtime checkpoint2026-12-05: human Kubernetes browser check
+shows saved profile version1, Python/React, Education,10h/person/week,4weeks,
+2people and80-hour capacity after refresh instructions. Compose and Kubernetes
+account/persistence smoke, actual app migration/rollout and browser checks have
+now been observed. This does not verify full retrieval/verdict cache producers,
+real agent budget execution, Python type check or partner CI/review. Phase2
+issue/PR and explicit gate disposition still pending; no Phase3 started.
+See phase-02-gate-review.md. Screenshots remain externally saved per user.
+
+Type-check resolution2026-12-05: human rebuilt infra/typecheck/Dockerfile and
+ran the pinned Linux checker with no network/read-only root. Actual output:
+Success: no issues found in39sourcefiles. Python type gate now PASS_LINUX_DOCKER;
+Windows Application Control block remains historical and no security setting
+was changed. One genuine annotation error was corrected without suppression;
+17 account tests and lint rerun passed. Source fix/tooling/evidence still need
+human commit/push into open PR7. Earlier 'mypy pending' entries are superseded
+by this observed result. Partner batch reviews/live cache producers remain
+pending; screenshot copying deferred per user; no Phase3 authorization.

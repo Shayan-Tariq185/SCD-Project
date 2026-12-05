@@ -16,3 +16,9 @@ Examples use hypothetical data and are not collected evidence. The skeleton keep
 unknown stage/funding nullable, abstention separate from a score, and optional
 aggregate score/confidence nullable for early-gate results. No rule engine lives here.
 Mahrukh must acknowledge the handoff before integration interfaces change.
+
+Phase 2 adds validated account/edit API inputs in accounts.py to the generated
+schema; existing canonical records stay at 0.1.0-draft. Mahrukh acknowledgement
+is pending before partner integration. Detailed endpoints/security/ownership:
+[Phase 2 handoff](../docs/handoffs/member-1-phase-02.md). Canonical Verdict/Evidence
+preview fixtures validate offline; they are not observed source/model results.

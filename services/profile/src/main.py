@@ -3,11 +3,15 @@ import os
 
 import redis
 from fastapi import Depends, HTTPException
+from sqlalchemy.exc import OperationalError
 
 from contracts.models import Profile
-from scd_shared.runtime import make_app
+from scd_shared.runtime import error_response, make_app
 
+from .account_routes import router
+from .accounts_repository import AccountsRepository
 from .repository import ProfileRepository, database_engine
+from .security import HashBusy
 from .service import ProfileService
 
 
@@ -26,7 +30,8 @@ def scaffold_only():
 async def ready():
     def check_database():
         try:
-            return ProfileRepository(database_engine()).ready()
+            return (ProfileRepository(database_engine()).ready()
+                    and AccountsRepository(database_engine()).ready())
         except Exception:
             return False
 
@@ -43,6 +48,17 @@ async def ready():
 
 
 app = make_app("profile", ready)
+app.include_router(router)
+
+
+@app.exception_handler(OperationalError)
+async def unavailable(request, _error):
+    return error_response(request, "DEPENDENCY_UNAVAILABLE", "Account storage unavailable", 503)
+
+
+@app.exception_handler(HashBusy)
+async def auth_busy(request, _error):
+    return error_response(request, "DEPENDENCY_UNAVAILABLE", "Authentication busy; please try again", 503)
 
 
 @app.post("/dev/profiles", response_model=Profile, dependencies=[Depends(scaffold_only)])

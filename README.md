@@ -4,11 +4,12 @@ CS4032 Software Construction and Development project for two students.
 Member 1 owns application, workflows, deterministic verdict and delivery.
 Member 2 (Mahrukh) owns evidence, models, guardrails, evaluation and PR quality.
 
-Phase1 scaffold is implemented with passing offline checks. Real image builds,
-Compose/Postgres/Redis and Kubernetes acceptance are pending human execution;
-no full working validator/model/pipeline/deployment is claimed.
+Phase 2 accounts, owned persistence, versioned-cache integration adapter and UI
+are implemented for human runtime verification. Phase 1 thin Compose/Kubernetes,
+ingress and persistence checks passed; PR #5 merged into dev per user.
+Partner CI/review and full evidence/model/agent integrations remain pending.
 Begin with [current progress](docs/progress/member-1.md),
-[Phase1 runbook](docs/phase-1-runbook.md) and [demo notes](docs/demo/member-1/phase-01.md).
+[Phase 2 runbook](docs/phase-2-runbook.md) and [demo notes](docs/demo/member-1/phase-02.md).
 
 Owned services: React UI; FastAPI gateway, profile, verdict, orchestrator and
 ideation. The thin path saves a development profile and returns an explicit

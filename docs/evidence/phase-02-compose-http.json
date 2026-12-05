@@ -1,0 +1,15 @@
+{
+  "note": "Human-run local HTTP integration. No passwords, cookies or CSRF tokens saved.",
+  "csrf": "PASS",
+  "profile_version": 2,
+  "base_url": "http://localhost:8080",
+  "model_calls": 0,
+  "phase": 2,
+  "timestamp": "2026-12-05T11:49:02.1816927Z",
+  "actual_approval_producer": "NOT_AVAILABLE_PHASE4",
+  "logout": "PASS",
+  "status": "PASS",
+  "auth_and_ownership": "PASS",
+  "profile_and_conversation_after_restart": "PASS",
+  "provenance": "Transcribed from the earlier inspected Compose result and screenshot before the shared output path was overwritten by the Kubernetes run."
+}

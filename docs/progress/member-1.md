@@ -1,23 +1,29 @@
 # Member 1 persistent progress
 
-Updated: 2026-12-03 (Asia/Karachi).
-Current phase: **1**. Status: **AWAITING_USER_VERIFICATION**.
-User explicitly authorized Phase1 while Mahrukh starts tomorrow, keeping her
-dependencies and earlier evidence gaps pending. This overrides the earlier exact
-phrase-only transition process; no full Phase0 verification is fabricated.
-Mahrukh is Member 2 per user;
-remote has no commits/branches per user, not independently verified.
+Updated: 2026-12-05 (Asia/Karachi).
+Current phase: **2**. Status: **AWAITING_USER_VERIFICATION**.
+User explicitly approved Phase 2 while Mahrukh continues her own work. Partner
+CI/review, local screenshot artifacts and prior query-provenance gaps remain
+carried forward. No Phase 3 authorization. Main protected; dev intentionally
+unprotected per user. No change to the ten existing AI-assisted query strings.
 
 | Phase | Status | Actual result / next dependency |
 |---|---|---|
-| 0 | APPROVED | User-authorized transition with named evidence/partner gaps carried forward; not all checks verified |
-| 1 | AWAITING_USER_VERIFICATION | Scaffold/offline checks pass; real image/Compose/K8s/partner Actions/PR verification pending |
-| 2 | NOT_STARTED | No application implementation |
-| 3 | NOT_STARTED | No verdict engine/tests yet |
-| 4 | NOT_STARTED | No integrated workflows |
-| 5 | NOT_STARTED | No platform/deployment |
-| 6 | NOT_STARTED | No real evaluations/acceptance |
+| 0 | APPROVED_WITH_GAPS | Earlier named partner/provenance/evidence gaps preserved |
+| 1 | APPROVED_WITH_GAPS | Owned offline + Compose/K8s/ingress/persistence verified; user reports PR5 merged into dev; supplied sync to 6a9a121; formal partner CI/review still pending |
+| 2 | AWAITING_USER_VERIFICATION | Accounts, owned records, versioned cache adapter and complete fixture UI prepared; live migration/relogin/restart/E12/PR pending; mypy blocked by Windows Application Control |
+| 3 | NOT_STARTED | No full deterministic verdict engine/calibration |
+| 4 | NOT_STARTED | No integrated agent execution/budget reservation/SSE runtime |
+| 5 | NOT_STARTED | Thin deployment exists; full Jenkins/delivery acceptance pending |
+| 6 | NOT_STARTED | No real model/retrieval/full-system acceptance |
 | 7 | NOT_STARTED | No release/submission |
+
+Current references: [Phase 2 checklist](member-1-phase-02-checklist.md),
+[human runbook](../phase-2-runbook.md), [handoff](../handoffs/member-1-phase-02.md),
+[demo notes](../demo/member-1/phase-02.md). The chronological history below contains
+older pending statements; this header and latest phase checklist define current state.
+
+## Historical log (preserved)
 
 Verified locally: full guide and 6+8 PDF pages read, PDF layouts/figures inspected;
 initial workspace inventory (only sources, no .git/application); Phase0 docs and
@@ -280,3 +286,99 @@ M5-egress acceptance. Pending Phase1 gate: actual reviewed scaffold PR/partner
 Actions/handoff and local screenshot files (none found under docs/evidence).
 Next: save runtime screenshots, commit evidence docs and create Phase1 task issue
 and member-1->dev PR. No Phase2 work or approval inferred from passing checks.
+
+## Phase 2 implementation ? 2026-12-05
+
+Explicit transition approval received. Added account/session/CSRF/ownership APIs,
+separate owned-table migration, atomic profile/idea versioning, durable run drafts,
+conversations/approval decisions and trusted versioned-cache producer adapter.
+UI real accounts/profile/draft/history + labelled full decision examples.
+Offline checks and actual limitations recorded in phase-02-local-checks.json.
+No live migration, Git, Docker/Minikube, downloads or hosted calls performed.
+Human verification instructions and nine-section demo notes created. Phase 3
+not started. Partner handoff/CI acknowledgement remains pending, not a blocker
+to the independent implementation explicitly authorized by the user.
+
+Human Compose checkpoint 2026-12-05: six images built at 2983d4366257;
+Compose config passed, migrate-app Exited(0), all six thin services healthy.
+Account smoke passed auth/ownership, CSRF, profile version2 and logout. Human
+restart screenshot shows profile restarted and healthy; subsequent smoke read
+retained profile and conversation with no intervening save. Actual safe result
+is docs/evidence/phase-02-http.json (2026-12-05T11:49:02.1816927Z).
+No model calls. Browser refresh/re-login E12, Phase2 K8s, Python type-check,
+partner CI/review and Phase2 PR still pending. No Phase3 approval.
+
+Browser history follow-up 2026-12-05: user screenshot shows saved idea v2,
+original and reduced-scope descriptions and a CLARIFYING draft. Both history
+labels incorrectly displayed Version1. UI used immutable snapshot storage version
+instead of idea_version; corrected App/API types and added regression test.
+16 UI tests, TypeScript and production build pass. Backend/data unchanged;
+existing saved snapshots need no edits or migration. Updated UI image/browser
+verification pending. Conversation restoration not visible in this screenshot.
+
+Browser follow-up 2026-12-05: corrected UI screenshot shows idea history
+Version1 and Version2 with original/reduced-scope descriptions. Subsequent
+Pending work screenshot shows stored clarification version2 and the supplied
+80-hour-team/small-MVP reply. CLARIFYING/no execution and no pending approvals
+are expected. Chat screenshots inspected; local image files not inferred.
+Phase2 K8s update, Python type check and partner CI/review/PR remain pending.
+Application history fix was committed/pushed as2ec7f49 per supplied terminal;
+retain that source image tag when committing evidence-only documentation.
+
+K8s Phase2 checkpoint2026-12-05: rendered/loaded source2ec7f4936360,
+server dry-run and foundation apply passed; migration
+migrate-app-2ec7f4936360-20261205170629 completed. All six thin podsReady,
+existing2GiPVCBound. Real ingress smoke at127.0.0.1 passed auth/ownership,
+CSRF/logout and reports profile/conversation version2 retained after the human
+restart pause (separate restart rollout screenshot not supplied in this run).
+Safe raw summary archived as phase-02-k8s-http.json; previous Compose result
+transcribed to phase-02-compose-http.json with explicit provenance. Browser
+K8s check, Phase2 issue/PR, blocked mypy and partner CI/review remain pending.
+Screenshots saved in user's separate local folder per user, repo copy deferred.
+No Phase3 approval or implementation.
+
+Final scoped runtime checkpoint2026-12-05: human Kubernetes browser check
+shows saved profile version1, Python/React, Education,10h/person/week,4weeks,
+2people and80-hour capacity after refresh instructions. Compose and Kubernetes
+account/persistence smoke, actual app migration/rollout and browser checks have
+now been observed. This does not verify full retrieval/verdict cache producers,
+real agent budget execution, Python type check or partner CI/review. Phase2
+issue/PR and explicit gate disposition still pending; no Phase3 started.
+See phase-02-gate-review.md. Screenshots remain externally saved per user.
+
+Type-check remedy proposed2026-12-05: infra/typecheck/Dockerfile runs the pinned
+mypy1.18.2/dependencies on Linux rather than loading the blocked Windows binary.
+Static COPY/config checks pass; human Docker build/run not yet performed.
+No Windows security change or fabricated pass. Python type checking remains
+pending until the actual runner exits successfully and reported code issues
+are corrected. This is a development helper, not a deployed module or partner CI.
+
+Review-requirement clarification: teacher Description page1 section1.3 requires
+both members to review each other's PRs; Setup Guide page3 section4.2 explicitly
+requires one other-member review on protected main. Applying mandatory review
+to every dev phase PR comes from the stricter master guide workflow. User's
+intentional unprotected-dev setting remains unchanged; no formal review is
+claimed for previously merged PRs. PR7 (member-1->dev) observed open,4 commits,
+no conflicts; task issue6. No Phase3 approval.
+
+Linux mypy follow-up2026-12-05: human built the pinned Docker runner and ran
+it offline/read-only. It checked39sourcefiles and found1 genuine missing rows
+annotation in AccountsRepository.list. Typed the document table and ScalarResult
+without ignoring diagnostics or altering queries. Human rebuild/recheck pending;
+do not mark type checks green yet. Windows security remains unchanged.
+
+User reports Mahrukh agrees to delayed batch reviews. Intermediate dev merges
+may proceed with review pending under this explicit timing deviation from the
+master guide. Each later review still needs a truthful record; agreement is not
+code approval. Protected final dev->main still requires prior partner review.
+No Phase3 approval inferred from this workflow agreement.
+
+Type-check resolution2026-12-05: human rebuilt infra/typecheck/Dockerfile and
+ran the pinned Linux checker with no network/read-only root. Actual output:
+Success: no issues found in39sourcefiles. Python type gate now PASS_LINUX_DOCKER;
+Windows Application Control block remains historical and no security setting
+was changed. One genuine annotation error was corrected without suppression;
+17 account tests and lint rerun passed. Source fix/tooling/evidence still need
+human commit/push into open PR7. Earlier 'mypy pending' entries are superseded
+by this observed result. Partner batch reviews/live cache producers remain
+pending; screenshot copying deferred per user; no Phase3 authorization.

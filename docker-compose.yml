@@ -1,0 +1,157 @@
+name: scd
+
+x-backend: &backend
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  healthcheck:
+    test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+    interval: 10s
+    timeout: 5s
+    retries: 10
+    start_period: 10s
+
+x-app-env: &app-env
+  APP_DB_HOST: postgres
+  APP_DB_NAME: scd
+  APP_DB_USER: scd_app
+  APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD privately in .env}
+  REDIS_HOST: redis
+  SCAFFOLD_MODE: "true"
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_DB: scd
+      POSTGRES_USER: scd_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD privately in .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD privately in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infra/postgres/init-app.sh:/docker-entrypoint-initdb.d/01-app.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U scd_admin -d scd"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # Upstream initializes as root then runs postgres as its own database user.
+    # Measure the final K8s UID/storage behavior before final platform acceptance.
+  redis:
+    image: redis:7.4.2-alpine
+    user: "999:999"
+    command: [redis-server, --save, "", --appendonly, "no", --maxmemory, 32mb, --maxmemory-policy, allkeys-lru]
+    read_only: true
+    tmpfs: [/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate-app:
+    image: scd/profile:${SCD_TAG:?Set SCD_TAG to the actual committed source SHA}
+    build: {context: ., dockerfile: services/profile/Dockerfile}
+    environment: *app-env
+    command: [python, -m, alembic, -c, services/profile/alembic.ini, upgrade, head]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+  profile:
+    <<: *backend
+    image: scd/profile:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/profile/Dockerfile}
+    environment: *app-env
+    depends_on:
+      migrate-app: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+  verdict:
+    <<: *backend
+    image: scd/verdict:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/verdict/Dockerfile}
+    environment: {SCAFFOLD_MODE: "true"}
+  gateway:
+    <<: *backend
+    image: scd/gateway:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/gateway/Dockerfile}
+    environment:
+      SCAFFOLD_MODE: "true"
+      PROFILE_URL: http://profile:8000
+      VERDICT_URL: http://verdict:8000
+    depends_on:
+      profile: {condition: service_healthy}
+      verdict: {condition: service_healthy}
+  ui:
+    image: scd/ui:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/ui/Dockerfile}
+    environment: {GATEWAY_UPSTREAM: "gateway:8000", API_PUBLIC_BASE: /api}
+    ports: ["127.0.0.1:${UI_PORT:-8080}:8080"]
+    depends_on:
+      gateway: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/ready]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+  orchestrator:
+    <<: *backend
+    profiles: [member1-stubs]
+    image: scd/orchestrator:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/orchestrator/Dockerfile}
+    # 503 readiness is intentional until Phase4; excluded from thin startup.
+  ideation:
+    <<: *backend
+    profiles: [member1-stubs]
+    image: scd/ideation:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/ideation/Dockerfile}
+  # Partner inventory only: no implementation/Dockerfile supplied or full build claimed.
+  scouts:
+    profiles: [partner]
+    image: scd/scouts:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/scouts/Dockerfile}
+  tools:
+    profiles: [partner]
+    image: scd/tools:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/tools/Dockerfile}
+  kb:
+    profiles: [partner]
+    image: scd/kb:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/kb/Dockerfile}
+  analyst:
+    profiles: [partner]
+    image: scd/analyst:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/analyst/Dockerfile}
+  validators:
+    profiles: [partner]
+    image: scd/validators:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/validators/Dockerfile}
+  scorer:
+    profiles: [partner]
+    image: scd/scorer:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/scorer/Dockerfile}
+  critic:
+    profiles: [partner]
+    image: scd/critic:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/critic/Dockerfile}
+  agentops:
+    profiles: [partner]
+    image: scd/agentops:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: services/agentops/Dockerfile}
+  migrate-kb:
+    profiles: [partner-jobs]
+    image: scd/kb:${SCD_TAG:?Set SCD_TAG}
+    # Partner supplies the actual separate migration command before enabling.
+    entrypoint: [python, -c, "raise SystemExit('Partner migration entrypoint pending')"]
+  ingest:
+    profiles: [partner-jobs]
+    image: scd/ingest:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: jobs/ingestion/Dockerfile}
+  evaluate:
+    profiles: [partner-jobs]
+    image: scd/evaluate:${SCD_TAG:?Set SCD_TAG}
+    build: {context: ., dockerfile: jobs/evaluation/Dockerfile}
+
+volumes:
+  postgres-data:

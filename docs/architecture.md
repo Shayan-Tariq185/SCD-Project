@@ -97,4 +97,3 @@ Versioned cache keys include owner/profile/idea/rubric/config/model/evidence.
 User ownership is enforced for every run, approval, history and trace view.
 Timeouts, retries and debate rounds are bounded. Interfaces are described in the
 handoff; no network server is implemented in this phase.
-

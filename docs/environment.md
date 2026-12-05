@@ -53,4 +53,3 @@ and exact tested dependencies in Phase 1. Never enable billing to close a blocke
 
 The guide's calendar began December 2; today is December 3. The December 5/6
 target is still a target, not proof that prerequisites or required scope can fit.
-

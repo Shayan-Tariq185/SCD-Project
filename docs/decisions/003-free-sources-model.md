@@ -27,4 +27,3 @@ Cost: quota/GPU availability and CPU latency are unknown. No measured performanc
 claims. Record blocker instead of enabling billing or substituting mock evidence.
 Verification: human access probes Phase 0; actual ingestion, training and identical
 base/fine-tuned/hosted held-out comparison in later phases. AI drafted.
-

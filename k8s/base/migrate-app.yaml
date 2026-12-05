@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: migrate-app, labels: {scd.stage: migration}}
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 120
+  template:
+    metadata: {labels: {app: profile, job: migrate-app}}
+    spec:
+      restartPolicy: Never
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001}
+      containers:
+        - name: migrate-app
+          image: scd/profile:NOT_RENDERED
+          imagePullPolicy: IfNotPresent
+          command: [python, -m, alembic, -c, services/profile/alembic.ini, upgrade, head]
+          envFrom: [{configMapRef: {name: scaffold-config}}]
+          env:
+            - name: APP_DB_PASSWORD
+              valueFrom: {secretKeyRef: {name: app-secrets, key: APP_DB_PASSWORD}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 192Mi}

@@ -250,4 +250,3 @@ results. Put artifacts at the ledger paths so the assistant can inspect contents
 No secrets/large logs. The assistant updates actual evidence/status, then requests
 the exact transition: `Approve phase 0. Proceed to phase 1.`
 Approval must not be used to disguise missing Phase 0 verification.
-

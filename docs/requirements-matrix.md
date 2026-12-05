@@ -75,3 +75,10 @@ creation never verifies the eventual product requirement.
 | AI log/3+ short ADRs/signed contributions (D6,G8) | Both; docs | Human review/log updates/signatures matching history | Four proposed ADRs/log/unsigned table; no acceptance/signatures | IN_PROGRESS |
 | Final dev->main release and rehearsal (M phase7) | Both; docs/demo,release PR | Both readiness approvals; exact main build/U1-U10/smoke | No release; main intended seed until Phase7 | NOT_STARTED |
 
+
+Phase1 current checkpoint: canonical contracts, six owned skeletons, tests/UI,
+Dockerfiles/Compose/thin K8s and scripts implemented. Offline19 backend+3 UI,
+lint/types/build/package passed; npm after-audit0. This advances implementation
+rows only; live data, training, auth, real verdict/workflow, image builds, runtime
+Compose/K8s and CI/review acceptance remain pending. Detailed actual requirement
+statuses and owners: docs/progress/member-1-phase-01-checklist.md.

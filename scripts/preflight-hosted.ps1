@@ -44,4 +44,3 @@ finally {
     $scdSecret.Dispose()
     Remove-Variable scdReply -ErrorAction SilentlyContinue
 }
-

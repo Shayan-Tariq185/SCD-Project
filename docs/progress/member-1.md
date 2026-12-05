@@ -1,14 +1,17 @@
 # Member 1 persistent progress
 
 Updated: 2026-12-03 (Asia/Karachi).
-Current phase: **0**. Status: **AWAITING_USER_VERIFICATION**.
-No phase approval or transition has been received. Mahrukh is Member 2 per user;
+Current phase: **1**. Status: **AWAITING_USER_VERIFICATION**.
+User explicitly authorized Phase1 while Mahrukh starts tomorrow, keeping her
+dependencies and earlier evidence gaps pending. This overrides the earlier exact
+phrase-only transition process; no full Phase0 verification is fabricated.
+Mahrukh is Member 2 per user;
 remote has no commits/branches per user, not independently verified.
 
 | Phase | Status | Actual result / next dependency |
 |---|---|---|
-| 0 | AWAITING_USER_VERIFICATION | Authorized planning package written; see checklist/evidence gaps below |
-| 1 | NOT_STARTED | Requires explicit Phase0 approval after verification |
+| 0 | APPROVED | User-authorized transition with named evidence/partner gaps carried forward; not all checks verified |
+| 1 | AWAITING_USER_VERIFICATION | Scaffold/offline checks pass; real image/Compose/K8s/partner Actions/PR verification pending |
 | 2 | NOT_STARTED | No application implementation |
 | 3 | NOT_STARTED | No verdict engine/tests yet |
 | 4 | NOT_STARTED | No integrated workflows |
@@ -206,3 +209,74 @@ confirmation of AI-proposed matches, not independent blind judgment or independe
 authored query certification. Partner rows untouched. Phase0 evidence/doc updates
 since merged PR#2 remain to be saved through human Git/PR workflow; no Phase1
 approval inferred from relevance confirmation.
+
+Gate review: user screenshot verifies PR#3 merged member-1 -> dev,
+https://github.com/Shayan-Tariq185/SCD-Project/pull/3 , merge short SHA3e43def,
+21 changed files. Screenshot shows0 checks/No reviews; no formal approval/CI
+claimed. Phase0 gate review saved at phase-00-gate-review.md. Remaining limits:
+partner-owned setup/queries, genuine human review evidence, independent-human
+query authorship requirement and local screenshot artifacts. Status remains
+AWAITING_USER_VERIFICATION; no Phase1 implementation or approval inferred.
+
+Phase1 implementation checkpoint: six owned scaffolds, canonical Pydantic/schema
+export, FastAPI error/probe/requestID infrastructure, dev-only profile persistence
+and pure transport fixture, React UI/runtime proxy, per-service Dockerfiles,
+exact installed dependency locks, scoped Compose, staged thin K8s and human scripts
+are implemented.19 backend tests including in-process ASGI+SQLite roundtrip,3 UI
+tests, ruff, mypy31 files, UI production build, offline wheel and script syntax
+checks pass. Human npm audit before4 findings/after0; dependency fixes tested.
+Check record: phase-01-local-checks.json. No image/Compose/K8s/CI command run by
+assistant, no actual Postgres/Redis/browser roundtrip, no final resource/ingress/
+HPA proof. Mahrukh Actions/images and reviewed Phase1 PR pending.
+Current status AWAITING_USER_VERIFICATION. Next human step: review/stage/commit
+Phase1 work on member-1, then local private .env and scoped owned-image builds;
+follow phase-1-runbook one block at a time. Do not proceed to Phase2.
+
+Compose runtime evidence received: source image tag1686f82d4e50, app migration
+Exited0; Postgres/Redis/profile/verdict/gateway healthy. UI was health:starting in
+ps but actual browser roundtrip passed with labelled80-hour insufficient-evidence
+fixture. Terminal smoke also passed; safe metadata transcribed to evidence/
+phase-01-compose.json. Restart persistence/image UID inspect and full UI healthy
+status pending, followed by thin K8s acceptance.6-image build completion was
+reported by user, but no full build-summary/UID artifact supplied yet.
+
+Subsequent human screenshot verifies restart persistence: GET stored profile,
+restart profile, GET again (before any POST), same profile/version1/10h/4weeks/
+2members. All six thin services now healthy; migration remainsExited0. Image
+inspect confirms all six owned images tagged1686f82d4e50 exist and use UI101:101,
+other five10001:10001. Compose path/persistence/non-root requirements verified;
+K8s/ingress/metrics/partner CI/review still pending. Evidence-only doc changes
+should be committed before render-k8s's clean-source check; retain the actual
+tested application image tag1686f82d4e50 (no app source change in this follow-up).
+
+K8s checkpoint2026-12-04: human resumed scd (Kubernetes1.37), Calico/metrics/
+ingress controller healthy, loaded actual image tag1686f82d4e50, rendered and
+server-dry-run validated, created Secret privately. FoundationReady/PVC2GiBound;
+migration migrate-app-1686f82d4e50-20261204203734 Complete1/1 (6s); all6 thin pods
+Ready0restarts. Initial HPA unknown/70% and ingressADDRESS blank are pending,
+not passed. Safe metadata in evidence/phase-01-k8s.json. Next: port-forward UI,
+actual browser/smoke and metrics check. No Phase2 approval; partner work pending.
+
+K8s UI port-forward/browser/smoke now PASS from human screenshots: fixture80h,
+terminal request5c581cb7c52c417ea938c63c5cc6dfc7. HPA now8%/70%,1 replica;
+live pod CPU/RAM readings saved in phase-01-k8s.json (thin snapshot only, no
+scale-out/full-load claim). Next runtime checks: actual ingress-controller route
+and Postgres pod restart/PVC persistence. Existing10 queries unchanged. Partner
+CI/actual Phase1 PR review and local screenshot files remain pending.
+
+Ingress route VERIFIED2026-12-04: human minikube scd tunnel succeeded; VSCode
+terminal stopped direct UI port-forward, smoke with BaseUrlhttp://127.0.0.1
+returned80-hour fixture, browser at127.0.0.1 (no8080) also displayed it. This
+proves local ingress routing, not public hosting. Last runtime check is saved
+profile/PVC persistence across controlled Postgres StatefulSet pod restart.
+Partner review/Actions and Phase1 PR/local image artifacts remain pending.
+
+Final owned thin-runtime check passed: profile read before/after Postgres
+StatefulSet pod restart unchanged (version1,10h,4weeks,2people), no intervening
+POST. New postgres podReady, same2GiPVC/volume remainsBound. Phase1 owned code,
+offline tests, image users, Compose and Kubernetes thin roundtrip, ingress,
+initial metrics and persistence verified. This is not full-product/scale-out/
+M5-egress acceptance. Pending Phase1 gate: actual reviewed scaffold PR/partner
+Actions/handoff and local screenshot files (none found under docs/evidence).
+Next: save runtime screenshots, commit evidence docs and create Phase1 task issue
+and member-1->dev PR. No Phase2 work or approval inferred from passing checks.

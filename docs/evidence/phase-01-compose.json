@@ -1,0 +1,24 @@
+{
+  "date_local": "2026-12-03",
+  "timezone": "Asia/Karachi",
+  "evidence_source": "Human-run terminal and browser screenshots inspected in chat; not assistant Docker execution",
+  "image_tag_observed": "1686f82d4e50",
+  "migration": {"service":"migrate-app", "exit_code":0},
+  "healthy_in_ps": ["postgres", "redis", "profile", "verdict", "gateway"],
+  "ui_health_in_ps": "healthy in subsequent ps screenshot; initially starting",
+  "terminal_smoke": {
+    "status":"PASS",
+    "fixture":true,
+    "phase":1,
+    "profile_id":"phase1-demo",
+    "available_hours":80,
+    "verdict":"INSUFFICIENT_EVIDENCE",
+    "request_id":"f3ac4d79b6ef40b4a84b8334efd21cf0"
+  },
+  "browser": {"url":"http://localhost:8080", "fixture_displayed":true, "available_hours":80, "development_label_visible":true},
+  "verified_scope":"Real UI/reverse-proxy/gateway/profile/Postgres/verdict thin round trip with Redis readiness and completed migration",
+  "restart_persistence": {"status":"PASS", "method":"Human GET before restart, restart profile, GET again before any new POST", "observed_profile_id":"phase1-demo", "version":1, "hours_per_week":10, "weeks_available":4, "team_size":2},
+  "image_users": {"ui":"101:101", "gateway":"10001:10001", "profile":"10001:10001", "verdict":"10001:10001", "orchestrator":"10001:10001", "ideation":"10001:10001"},
+  "image_inspection_scope":"All six tagged images exist and their configured users match; does not claim vulnerability scans or full runtime workflow integration",
+  "pending":["Kubernetes/ingress/HPA/resource acceptance", "Local screenshot files", "Partner workflow/image integration and formal PR review"]
+}

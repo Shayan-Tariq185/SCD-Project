@@ -27,3 +27,12 @@ AI transcribed them verbatim, mapped IDs/URLs/snapshot, added provenance and
 AI-proposed relevance reasons. Do not label these independently human-written
 or treat AI relevance judgments as signed human gold labels. Integrity audit
 passed; query6 matches project-trouble context only partially.
+
+Phase1: user explicitly authorized beginning scaffold while Mahrukh starts later.
+AI authored contracts/runtime/five backend apps/UI, per-service Dockerfiles,
+Compose/thin K8s/scripts/tests/handoffs/demo notes. Humans installed dependencies
+and ran npm audits. AI read before4 findings, changed Vite/Vitest candidate pins,
+human reinstalled/re-audited0, AI reran tests/build.19 backend tests/3 UI tests,
+types/lint/schema drift and offline wheel pass. Fixed import/type issues and
+recorded sandbox wheel-cache failure/retry. All Git/infra commands remain human-run.
+No real Compose/K8s/CI/training result or review/signature invented.

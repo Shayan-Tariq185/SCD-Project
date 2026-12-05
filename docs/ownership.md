@@ -44,4 +44,3 @@ Screenshot ownership follows `docs/evidence/manifest.md`. Effort is initially
 60 relative points each per master guide, not recorded hours. Re-estimate after
 Phase 1 and transfer an intact task by human agreement if needed. Equal effort
 does not mean manufactured equal commits.
-

@@ -1,257 +1,907 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:scd:contracts:0.1.0-draft",
-  "title": "Phase 0 shared record skeleton",
-  "$comment": "Select a record under $defs. Semantic validators and typed SSE payloads pending Phase 1.",
   "$defs": {
-    "Versions": {
-      "type": "object",
+    "Abstention": {
+      "additionalProperties": false,
       "properties": {
-        "engine": {
-          "type": "string",
-          "minLength": 1
+        "dimension": {
+          "anyOf": [
+            {
+              "enum": [
+                "demand_pain",
+                "competition",
+                "differentiation",
+                "feasibility",
+                "risk",
+                "learning"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dimension"
         },
-        "rubric": {
-          "type": "string",
-          "minLength": 1
+        "evidence_ids": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
         },
-        "prompt": {
-          "type": "string",
-          "minLength": 1
+        "missing": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Missing",
+          "type": "array"
         },
-        "config": {
-          "type": "string",
-          "minLength": 1
+        "reason": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
         },
-        "profile": {
-          "type": "string",
-          "minLength": 1
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
         },
-        "idea": {
-          "type": "string",
-          "minLength": 1
+        "status": {
+          "const": "ABSTAINED",
+          "title": "Status",
+          "type": "string"
         },
-        "model": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence_snapshot": {
-          "type": "string",
-          "minLength": 1
+        "versions": {
+          "$ref": "#/$defs/Versions"
         }
       },
       "required": [
-        "engine",
-        "rubric",
-        "prompt",
-        "config",
-        "profile",
-        "idea",
-        "model",
-        "evidence_snapshot"
+        "dimension",
+        "status",
+        "reason",
+        "missing",
+        "evidence_ids",
+        "versions"
       ],
-      "additionalProperties": false
+      "title": "Abstention",
+      "type": "object"
     },
-    "Profile": {
-      "type": "object",
+    "Approval": {
+      "additionalProperties": false,
       "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
+        "approval_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Approval Id",
+          "type": "string"
         },
-        "user_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "skills": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "hours_per_week": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 168
-        },
-        "hours_semantics": {
-          "const": "per_member_per_week"
-        },
-        "weeks_available": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "team_size": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "compute": {
-          "type": "string",
+        "decision": {
           "enum": [
-            "laptop",
-            "free_gpu",
-            "paid"
-          ]
+            "PENDING",
+            "APPROVED",
+            "DECLINED",
+            "EXPIRED"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "estimate": {
+          "$ref": "#/$defs/Usage"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "operation_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "proposed_caps": {
+          "$ref": "#/$defs/Usage"
+        },
+        "run_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "run_version": {
+          "minimum": 1,
+          "title": "Run Version",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approval_id",
+        "run_id",
+        "owner_id",
+        "run_version",
+        "estimate",
+        "proposed_caps",
+        "expires_at",
+        "decision",
+        "operation_id"
+      ],
+      "title": "Approval",
+      "type": "object"
+    },
+    "Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "caps": {
+          "$ref": "#/$defs/Usage"
+        },
+        "reserved": {
+          "$ref": "#/$defs/Usage"
+        },
+        "spent": {
+          "$ref": "#/$defs/Usage"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "caps",
+        "spent",
+        "reserved",
+        "version"
+      ],
+      "title": "Budget",
+      "type": "object"
+    },
+    "Config": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence_threshold": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence Threshold",
+          "type": "number"
         },
         "goal": {
-          "type": "string",
           "enum": [
             "startup",
             "portfolio",
             "course_project"
-          ]
+          ],
+          "title": "Goal",
+          "type": "string"
         },
-        "interests": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sensitivity_version": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Sensitivity Version",
+          "type": "string"
+        },
+        "thresholds": {
+          "$ref": "#/$defs/Thresholds"
         },
         "version": {
-          "type": "integer",
-          "minimum": 1
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "weights": {
+          "additionalProperties": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "demand_pain",
+              "competition",
+              "differentiation",
+              "feasibility",
+              "risk",
+              "learning"
+            ]
+          },
+          "title": "Weights",
+          "type": "object"
+        },
+        "whatif_search_version": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Whatif Search Version",
+          "type": "string"
         }
       },
       "required": [
-        "schema_version",
-        "user_id",
-        "skills",
-        "hours_per_week",
-        "hours_semantics",
-        "weeks_available",
-        "team_size",
-        "compute",
+        "version",
         "goal",
-        "interests",
-        "version"
+        "weights",
+        "thresholds",
+        "confidence_threshold",
+        "sensitivity_version",
+        "whatif_search_version"
       ],
-      "additionalProperties": false
+      "title": "Config",
+      "type": "object"
     },
-    "IdeaCard": {
-      "type": "object",
+    "DimensionScore": {
+      "additionalProperties": false,
       "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
         },
-        "id": {
-          "type": "string",
-          "minLength": 1
+        "dimension": {
+          "enum": [
+            "demand_pain",
+            "competition",
+            "differentiation",
+            "feasibility",
+            "risk",
+            "learning"
+          ],
+          "title": "Dimension",
+          "type": "string"
         },
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "summary": {
-          "type": "string",
-          "minLength": 1
-        },
-        "problem": {
-          "type": "string",
-          "minLength": 1
-        },
-        "customer": {
-          "type": "string",
-          "minLength": 1
-        },
-        "niche_tags": {
-          "type": "array",
+        "evidence_ids": {
           "items": {
-            "type": "string",
-            "minLength": 1
-          }
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
         },
-        "stage": {
+        "features": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Features",
+          "type": "object"
+        },
+        "model": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_version": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "rubric_version": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "dimension",
+        "score",
+        "confidence",
+        "evidence_ids",
+        "features",
+        "reason",
+        "rubric_version",
+        "model",
+        "prompt_version"
+      ],
+      "title": "DimensionScore",
+      "type": "object"
+    },
+    "Error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "UNAUTHENTICATED",
+            "FORBIDDEN",
+            "NOT_FOUND",
+            "CONFLICT",
+            "INVALID_INPUT",
+            "RATE_LIMITED",
+            "DEPENDENCY_UNAVAILABLE",
+            "TIMEOUT",
+            "INTERNAL_ERROR",
+            "NOT_IMPLEMENTED"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Details",
+          "type": "array"
+        },
+        "message": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "request_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        },
+        "run_id": {
           "anyOf": [
             {
-              "type": "string",
-              "minLength": 1
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
+          ],
+          "title": "Run Id"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "run_id",
+        "code",
+        "message",
+        "retryable",
+        "details"
+      ],
+      "title": "Error",
+      "type": "object"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "run_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "state": {
+          "enum": [
+            "CREATED",
+            "CLARIFYING",
+            "RETRIEVING",
+            "SCORING",
+            "CRITIQUING",
+            "DECIDING",
+            "WAITING_APPROVAL",
+            "COMPLETED",
+            "FAILED",
+            "CANCELLED"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "state",
+            "agent_started",
+            "tool_call",
+            "usage",
+            "approval_required",
+            "clarification_required",
+            "result",
+            "error",
+            "heartbeat"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "sequence",
+        "type",
+        "state",
+        "timestamp",
+        "payload"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "card_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Card Id",
+          "type": "string"
+        },
+        "chunk_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "pattern": "^[^#]+#[^#]+$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "provenance_group": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Provenance Group",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "snapshot_version": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Snapshot Version",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "card_id",
+        "chunk_id",
+        "quote",
+        "source",
+        "url",
+        "retrieved_at",
+        "provenance_group",
+        "snapshot_version"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "GateFacts": {
+      "additionalProperties": false,
+      "properties": {
+        "available_hours": {
+          "minimum": 0,
+          "title": "Available Hours",
+          "type": "number"
+        },
+        "duplicate_product_id": {
+          "anyOf": [
+            {
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duplicate Product Id"
+        },
+        "duplicate_product_name": {
+          "anyOf": [
+            {
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duplicate Product Name"
+        },
+        "estimated_effort_hours": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Estimated Effort Hours"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "independent_sources": {
+          "minimum": 0,
+          "title": "Independent Sources",
+          "type": "integer"
+        },
+        "platform_count": {
+          "minimum": 0,
+          "title": "Platform Count",
+          "type": "integer"
+        },
+        "platforms": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Platforms",
+          "type": "array"
+        },
+        "provenance_groups": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Provenance Groups",
+          "type": "array"
+        },
+        "risk_blocker": {
+          "anyOf": [
+            {
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Risk Blocker"
+        },
+        "same_user_core_features": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Same User Core Features"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "independent_sources",
+        "platform_count",
+        "provenance_groups",
+        "platforms",
+        "estimated_effort_hours",
+        "available_hours",
+        "risk_blocker",
+        "duplicate_product_id",
+        "duplicate_product_name",
+        "same_user_core_features",
+        "evidence_ids"
+      ],
+      "title": "GateFacts",
+      "type": "object"
+    },
+    "GateResult": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "reason": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "NOT_EVALUATED"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "evidence_ids"
+      ],
+      "title": "GateResult",
+      "type": "object"
+    },
+    "IdeaCard": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "anyOf": [
+            {
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Attribution"
+        },
+        "customer": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Customer",
+          "type": "string"
+        },
+        "fetched_at": {
+          "format": "date-time",
+          "title": "Fetched At",
+          "type": "string"
         },
         "funding_usd": {
           "anyOf": [
             {
-              "type": "number",
-              "minimum": 0
+              "minimum": 0,
+              "type": "number"
             },
             {
               "type": "null"
             }
-          ]
+          ],
+          "title": "Funding Usd"
         },
-        "source": {
-          "type": "string",
-          "minLength": 1
+        "id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
         },
-        "url": {
-          "type": "string",
-          "format": "uri"
+        "license": {
+          "anyOf": [
+            {
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "License"
+        },
+        "name": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "niche_tags": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Niche Tags",
+          "type": "array"
+        },
+        "problem": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Problem",
+          "type": "string"
+        },
+        "provenance_group": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Provenance Group",
+          "type": "string"
         },
         "published_at": {
           "anyOf": [
             {
-              "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
-        },
-        "fetched_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "text": {
-          "type": "string",
-          "minLength": 1
+          ],
+          "title": "Published At"
         },
         "record_type": {
-          "type": "string",
           "enum": [
             "product",
             "problem",
             "repository",
             "question"
-          ]
+          ],
+          "title": "Record Type",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
         },
         "source_identity": {
-          "type": "string",
-          "minLength": 1
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Source Identity",
+          "type": "string"
         },
-        "license": {
+        "stage": {
           "anyOf": [
             {
-              "type": "string",
-              "minLength": 1
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
+          ],
+          "title": "Stage"
         },
-        "attribution": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
+        "summary": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
         },
-        "provenance_group": {
-          "type": "string",
-          "minLength": 1
+        "text": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
         }
       },
       "required": [
-        "schema_version",
         "id",
         "name",
         "summary",
@@ -271,893 +921,105 @@
         "attribution",
         "provenance_group"
       ],
-      "additionalProperties": false
+      "title": "IdeaCard",
+      "type": "object"
     },
-    "Evidence": {
-      "type": "object",
+    "Profile": {
+      "additionalProperties": false,
       "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
-        },
-        "evidence_id": {
-          "type": "string",
-          "pattern": "^[^#]+#[^#]+$"
-        },
-        "card_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "chunk_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "quote": {
-          "type": "string",
-          "minLength": 1
-        },
-        "source": {
-          "type": "string",
-          "minLength": 1
-        },
-        "url": {
-          "type": "string",
-          "format": "uri"
-        },
-        "retrieved_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "provenance_group": {
-          "type": "string",
-          "minLength": 1
-        },
-        "snapshot_version": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "required": [
-        "schema_version",
-        "evidence_id",
-        "card_id",
-        "chunk_id",
-        "quote",
-        "source",
-        "url",
-        "retrieved_at",
-        "provenance_group",
-        "snapshot_version"
-      ],
-      "additionalProperties": false
-    },
-    "DimensionScore": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
-        },
-        "dimension": {
-          "type": "string",
+        "compute": {
           "enum": [
-            "demand_pain",
-            "competition",
-            "differentiation",
-            "feasibility",
-            "risk",
-            "learning"
-          ]
-        },
-        "score": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 5
-        },
-        "confidence": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "evidence_ids": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 1,
-          "uniqueItems": true
-        },
-        "features": {
-          "type": "object",
-          "additionalProperties": {
-            "type": [
-              "number",
-              "string",
-              "boolean",
-              "null"
-            ]
-          }
-        },
-        "reason": {
-          "type": "string",
-          "minLength": 1
-        },
-        "rubric_version": {
-          "type": "string",
-          "minLength": 1
-        },
-        "model": {
-          "type": "string",
-          "minLength": 1
-        },
-        "prompt_version": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "required": [
-        "schema_version",
-        "dimension",
-        "score",
-        "confidence",
-        "evidence_ids",
-        "features",
-        "reason",
-        "rubric_version",
-        "model",
-        "prompt_version"
-      ],
-      "additionalProperties": false
-    },
-    "Abstention": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
-        },
-        "dimension": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "demand_pain",
-                "competition",
-                "differentiation",
-                "feasibility",
-                "risk",
-                "learning"
-              ]
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "status": {
-          "const": "ABSTAINED"
-        },
-        "reason": {
-          "type": "string",
-          "minLength": 1
-        },
-        "missing": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 1
-        },
-        "evidence_ids": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "versions": {
-          "$ref": "#/$defs/Versions"
-        }
-      },
-      "required": [
-        "schema_version",
-        "dimension",
-        "status",
-        "reason",
-        "missing",
-        "evidence_ids",
-        "versions"
-      ],
-      "additionalProperties": false
-    },
-    "GateFacts": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
-        },
-        "independent_sources": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "platform_count": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "provenance_groups": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "platforms": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "estimated_effort_hours": {
-          "anyOf": [
-            {
-              "type": "number",
-              "minimum": 0
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "available_hours": {
-          "type": "number",
-          "minimum": 0
-        },
-        "risk_blocker": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "duplicate_product_id": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "duplicate_product_name": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "same_user_core_features": {
-          "anyOf": [
-            {
-              "type": "boolean"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "evidence_ids": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        }
-      },
-      "required": [
-        "schema_version",
-        "independent_sources",
-        "platform_count",
-        "provenance_groups",
-        "platforms",
-        "estimated_effort_hours",
-        "available_hours",
-        "risk_blocker",
-        "duplicate_product_id",
-        "duplicate_product_name",
-        "same_user_core_features",
-        "evidence_ids"
-      ],
-      "additionalProperties": false
-    },
-    "GateResult": {
-      "type": "object",
-      "properties": {
-        "status": {
-          "type": "string",
-          "enum": [
-            "PASS",
-            "FAIL",
-            "UNKNOWN",
-            "NOT_EVALUATED"
-          ]
-        },
-        "reason": {
-          "type": "string",
-          "minLength": 1
-        },
-        "evidence_ids": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        }
-      },
-      "required": [
-        "status",
-        "reason",
-        "evidence_ids"
-      ],
-      "additionalProperties": false
-    },
-    "Config": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
-        },
-        "version": {
-          "type": "string",
-          "minLength": 1
+            "laptop",
+            "free_gpu",
+            "paid"
+          ],
+          "title": "Compute",
+          "type": "string"
         },
         "goal": {
-          "type": "string",
           "enum": [
             "startup",
             "portfolio",
             "course_project"
-          ]
-        },
-        "weights": {
-          "type": "object",
-          "properties": {
-            "demand_pain": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "competition": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "differentiation": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "feasibility": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "risk": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "learning": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            }
-          },
-          "required": [
-            "demand_pain",
-            "competition",
-            "differentiation",
-            "feasibility",
-            "risk",
-            "learning"
           ],
-          "additionalProperties": false
+          "title": "Goal",
+          "type": "string"
         },
-        "thresholds": {
-          "type": "object",
-          "properties": {
-            "T_go": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "T_no": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "floor": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 5
-            }
-          },
-          "required": [
-            "T_go",
-            "T_no",
-            "floor"
-          ],
-          "additionalProperties": false
-        },
-        "confidence_threshold": {
-          "type": "number",
+        "hours_per_week": {
+          "maximum": 168,
           "minimum": 0,
-          "maximum": 1
+          "title": "Hours Per Week",
+          "type": "number"
         },
-        "sensitivity_version": {
-          "type": "string",
-          "minLength": 1
+        "hours_semantics": {
+          "const": "per_member_per_week",
+          "default": "per_member_per_week",
+          "title": "Hours Semantics",
+          "type": "string"
         },
-        "whatif_search_version": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "required": [
-        "schema_version",
-        "version",
-        "goal",
-        "weights",
-        "thresholds",
-        "confidence_threshold",
-        "sensitivity_version",
-        "whatif_search_version"
-      ],
-      "additionalProperties": false
-    },
-    "SensitivityScenario": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
+        "interests": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Interests",
+          "type": "array"
         },
-        "change": {
-          "type": "string",
-          "minLength": 1
-        },
-        "verdict": {
-          "type": "string",
-          "enum": [
-            "GO",
-            "PIVOT",
-            "NO-GO",
-            "INSUFFICIENT_EVIDENCE"
-          ]
-        },
-        "score": {
-          "anyOf": [
-            {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "flipped": {
-          "type": "boolean"
-        },
-        "reason": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "required": [
-        "id",
-        "change",
-        "verdict",
-        "score",
-        "flipped",
-        "reason"
-      ],
-      "additionalProperties": false
-    },
-    "WhatIfSuggestion": {
-      "type": "object",
-      "properties": {
-        "change": {
-          "type": "string",
-          "minLength": 1
-        },
-        "kind": {
-          "type": "string",
-          "enum": [
-            "provisional_score",
-            "profile",
-            "scope",
-            "evidence"
-          ]
-        },
-        "cost": {
-          "type": "number",
-          "minimum": 0
-        },
-        "new_score": {
-          "anyOf": [
-            {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "new_verdict": {
-          "type": "string",
-          "enum": [
-            "GO",
-            "PIVOT",
-            "NO-GO",
-            "INSUFFICIENT_EVIDENCE"
-          ]
-        },
-        "requires_rescoring": {
-          "const": true
-        }
-      },
-      "required": [
-        "change",
-        "kind",
-        "cost",
-        "new_score",
-        "new_verdict",
-        "requires_rescoring"
-      ],
-      "additionalProperties": false
-    },
-    "Verdict": {
-      "type": "object",
-      "properties": {
         "schema_version": {
-          "const": "0.1.0-draft"
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
         },
-        "idea_id": {
-          "type": "string",
-          "minLength": 1
+        "skills": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Skills",
+          "type": "array"
+        },
+        "team_size": {
+          "minimum": 1,
+          "title": "Team Size",
+          "type": "integer"
+        },
+        "user_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "User Id",
+          "type": "string"
         },
         "version": {
-          "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
         },
-        "run_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "verdict": {
-          "type": "string",
-          "enum": [
-            "GO",
-            "PIVOT",
-            "NO-GO",
-            "INSUFFICIENT_EVIDENCE"
-          ]
-        },
-        "stability": {
-          "type": "string",
-          "enum": [
-            "STABLE",
-            "BORDERLINE"
-          ]
-        },
-        "score": {
-          "anyOf": [
-            {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "confidence": {
-          "anyOf": [
-            {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "gates": {
-          "type": "object",
-          "properties": {
-            "evidence": {
-              "$ref": "#/$defs/GateResult"
-            },
-            "feasibility": {
-              "$ref": "#/$defs/GateResult"
-            },
-            "risk": {
-              "$ref": "#/$defs/GateResult"
-            },
-            "duplicate": {
-              "$ref": "#/$defs/GateResult"
-            }
-          },
-          "required": [
-            "evidence",
-            "feasibility",
-            "risk",
-            "duplicate"
-          ],
-          "additionalProperties": false
-        },
-        "weights": {
-          "type": "object",
-          "properties": {
-            "demand_pain": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "competition": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "differentiation": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "feasibility": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "risk": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "learning": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            }
-          },
-          "required": [
-            "demand_pain",
-            "competition",
-            "differentiation",
-            "feasibility",
-            "risk",
-            "learning"
-          ],
-          "additionalProperties": false
-        },
-        "thresholds": {
-          "type": "object",
-          "properties": {
-            "T_go": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "T_no": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "floor": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 5
-            }
-          },
-          "required": [
-            "T_go",
-            "T_no",
-            "floor"
-          ],
-          "additionalProperties": false
-        },
-        "scores": {
-          "type": "array",
-          "items": {
-            "oneOf": [
-              {
-                "$ref": "#/$defs/DimensionScore"
-              },
-              {
-                "$ref": "#/$defs/Abstention"
-              }
-            ]
-          }
-        },
-        "weakest_dimension": {
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "demand_pain",
-                "competition",
-                "differentiation",
-                "feasibility",
-                "risk",
-                "learning"
-              ]
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "what_would_make_go": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/WhatIfSuggestion"
-          }
-        },
-        "sensitivity": {
-          "type": "object",
-          "properties": {
-            "runs": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 14
-            },
-            "scenarios": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/SensitivityScenario"
-              }
-            },
-            "not_run_reason": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "minLength": 1
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            }
-          },
-          "required": [
-            "runs",
-            "scenarios",
-            "not_run_reason"
-          ],
-          "additionalProperties": false
-        },
-        "versions": {
-          "$ref": "#/$defs/Versions"
+        "weeks_available": {
+          "minimum": 1,
+          "title": "Weeks Available",
+          "type": "integer"
         }
       },
       "required": [
-        "schema_version",
-        "idea_id",
-        "version",
-        "run_id",
-        "verdict",
-        "stability",
-        "score",
-        "confidence",
-        "gates",
-        "weights",
-        "thresholds",
-        "scores",
-        "weakest_dimension",
-        "what_would_make_go",
-        "sensitivity",
-        "versions"
-      ],
-      "additionalProperties": false
-    },
-    "Usage": {
-      "type": "object",
-      "properties": {
-        "requests": {
-          "type": "number",
-          "minimum": 0
-        },
-        "tokens": {
-          "type": "number",
-          "minimum": 0
-        },
-        "pages": {
-          "type": "number",
-          "minimum": 0
-        },
-        "steps": {
-          "type": "number",
-          "minimum": 0
-        },
-        "cost_usd": {
-          "type": "number",
-          "minimum": 0
-        }
-      },
-      "required": [
-        "requests",
-        "tokens",
-        "pages",
-        "steps",
-        "cost_usd"
-      ],
-      "additionalProperties": false
-    },
-    "Budget": {
-      "type": "object",
-      "properties": {
-        "caps": {
-          "$ref": "#/$defs/Usage"
-        },
-        "spent": {
-          "$ref": "#/$defs/Usage"
-        },
-        "reserved": {
-          "$ref": "#/$defs/Usage"
-        },
-        "version": {
-          "type": "integer",
-          "minimum": 1
-        }
-      },
-      "required": [
-        "caps",
-        "spent",
-        "reserved",
+        "user_id",
+        "skills",
+        "hours_per_week",
+        "weeks_available",
+        "team_size",
+        "compute",
+        "goal",
+        "interests",
         "version"
       ],
-      "additionalProperties": false
+      "title": "Profile",
+      "type": "object"
     },
     "Reservation": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
-        },
-        "reservation_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "run_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "operation_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "allowance": {
-          "$ref": "#/$defs/Usage"
-        },
         "actual": {
           "anyOf": [
             {
@@ -1168,31 +1030,68 @@
             }
           ]
         },
+        "allowance": {
+          "$ref": "#/$defs/Usage"
+        },
+        "budget_version": {
+          "minimum": 1,
+          "title": "Budget Version",
+          "type": "integer"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "operation_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "reservation_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Reservation Id",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
         "state": {
-          "type": "string",
           "enum": [
             "RESERVED",
             "CLAIMED",
             "SETTLED",
             "RELEASED",
             "RECONCILING"
-          ]
-        },
-        "budget_version": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "expires_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "idempotency_key": {
-          "type": "string",
-          "minLength": 1
+          ],
+          "title": "State",
+          "type": "string"
         }
       },
       "required": [
-        "schema_version",
         "reservation_id",
         "run_id",
         "owner_id",
@@ -1204,218 +1103,32 @@
         "expires_at",
         "idempotency_key"
       ],
-      "additionalProperties": false
-    },
-    "Approval": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
-        },
-        "approval_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "run_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "run_version": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "estimate": {
-          "$ref": "#/$defs/Usage"
-        },
-        "proposed_caps": {
-          "$ref": "#/$defs/Usage"
-        },
-        "expires_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "decision": {
-          "type": "string",
-          "enum": [
-            "PENDING",
-            "APPROVED",
-            "DECLINED",
-            "EXPIRED"
-          ]
-        },
-        "operation_id": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "required": [
-        "schema_version",
-        "approval_id",
-        "run_id",
-        "owner_id",
-        "run_version",
-        "estimate",
-        "proposed_caps",
-        "expires_at",
-        "decision",
-        "operation_id"
-      ],
-      "additionalProperties": false
-    },
-    "Error": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
-        },
-        "request_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "run_id": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "code": {
-          "type": "string",
-          "enum": [
-            "UNAUTHENTICATED",
-            "FORBIDDEN",
-            "NOT_FOUND",
-            "CONFLICT",
-            "INVALID_INPUT",
-            "RATE_LIMITED",
-            "DEPENDENCY_UNAVAILABLE",
-            "TIMEOUT"
-          ]
-        },
-        "message": {
-          "type": "string",
-          "minLength": 1
-        },
-        "retryable": {
-          "type": "boolean"
-        },
-        "details": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        }
-      },
-      "required": [
-        "schema_version",
-        "request_id",
-        "run_id",
-        "code",
-        "message",
-        "retryable",
-        "details"
-      ],
-      "additionalProperties": false
+      "title": "Reservation",
+      "type": "object"
     },
     "Run": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
-        },
-        "run_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "owner_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "idea_id": {
+        "approval_id": {
           "anyOf": [
             {
-              "type": "string",
-              "minLength": 1
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
-        },
-        "state": {
-          "type": "string",
-          "enum": [
-            "CREATED",
-            "CLARIFYING",
-            "RETRIEVING",
-            "SCORING",
-            "CRITIQUING",
-            "DECIDING",
-            "WAITING_APPROVAL",
-            "COMPLETED",
-            "FAILED",
-            "CANCELLED"
-          ]
-        },
-        "version": {
-          "type": "integer",
-          "minimum": 1
+          ],
+          "title": "Approval Id"
         },
         "budget": {
           "$ref": "#/$defs/Budget"
         },
-        "approval_id": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "question_id": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "last_sequence": {
-          "type": "integer",
-          "minimum": 0
-        },
         "created_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "updated_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "result": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Verdict"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
         },
         "error": {
           "anyOf": [
@@ -1427,12 +1140,96 @@
             }
           ]
         },
+        "idea_id": {
+          "anyOf": [
+            {
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Idea Id"
+        },
+        "last_sequence": {
+          "minimum": 0,
+          "title": "Last Sequence",
+          "type": "integer"
+        },
+        "owner_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "question_id": {
+          "anyOf": [
+            {
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Question Id"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verdict"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "CREATED",
+            "CLARIFYING",
+            "RETRIEVING",
+            "SCORING",
+            "CRITIQUING",
+            "DECIDING",
+            "WAITING_APPROVAL",
+            "COMPLETED",
+            "FAILED",
+            "CANCELLED"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
         "versions": {
           "$ref": "#/$defs/Versions"
         }
       },
       "required": [
-        "schema_version",
         "run_id",
         "owner_id",
         "idea_id",
@@ -1448,201 +1245,336 @@
         "error",
         "versions"
       ],
-      "additionalProperties": false
+      "title": "Run",
+      "type": "object"
     },
-    "Event": {
-      "type": "object",
+    "SensitivityScenario": {
+      "additionalProperties": false,
       "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
+        "change": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Change",
+          "type": "string"
         },
-        "run_id": {
-          "type": "string",
-          "minLength": 1
+        "flipped": {
+          "title": "Flipped",
+          "type": "boolean"
         },
-        "sequence": {
-          "type": "integer",
-          "minimum": 1
+        "id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
         },
-        "type": {
-          "type": "string",
+        "reason": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        },
+        "verdict": {
           "enum": [
-            "state",
-            "agent_started",
-            "tool_call",
-            "usage",
-            "approval_required",
-            "clarification_required",
-            "result",
-            "error",
-            "heartbeat"
-          ]
-        },
-        "state": {
-          "type": "string",
-          "enum": [
-            "CREATED",
-            "CLARIFYING",
-            "RETRIEVING",
-            "SCORING",
-            "CRITIQUING",
-            "DECIDING",
-            "WAITING_APPROVAL",
-            "COMPLETED",
-            "FAILED",
-            "CANCELLED"
-          ]
-        },
-        "timestamp": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "payload": {
-          "type": "object",
-          "description": "Safe operational fields only; per-type closed payload schemas follow partner review."
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "Verdict",
+          "type": "string"
         }
       },
       "required": [
-        "schema_version",
-        "run_id",
-        "sequence",
-        "type",
-        "state",
-        "timestamp",
-        "payload"
+        "id",
+        "change",
+        "verdict",
+        "score",
+        "flipped",
+        "reason"
       ],
-      "additionalProperties": false
+      "title": "SensitivityScenario",
+      "type": "object"
+    },
+    "ThinRequest": {
+      "additionalProperties": false,
+      "description": "Development-only request; deliberately not the future authenticated API.",
+      "properties": {
+        "idea": {
+          "maxLength": 2000,
+          "minLength": 5,
+          "title": "Idea",
+          "type": "string"
+        },
+        "profile": {
+          "$ref": "#/$defs/Profile"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "profile",
+        "idea"
+      ],
+      "title": "ThinRequest",
+      "type": "object"
+    },
+    "ThinResult": {
+      "additionalProperties": false,
+      "properties": {
+        "available_hours": {
+          "minimum": 0,
+          "title": "Available Hours",
+          "type": "number"
+        },
+        "fixture": {
+          "const": true,
+          "default": true,
+          "title": "Fixture",
+          "type": "boolean"
+        },
+        "phase": {
+          "const": 1,
+          "default": 1,
+          "title": "Phase",
+          "type": "integer"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "verdict": {
+          "const": "INSUFFICIENT_EVIDENCE",
+          "default": "INSUFFICIENT_EVIDENCE",
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "profile_id",
+        "available_hours",
+        "reason",
+        "request_id"
+      ],
+      "title": "ThinResult",
+      "type": "object"
+    },
+    "Thresholds": {
+      "additionalProperties": false,
+      "properties": {
+        "T_go": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "T Go",
+          "type": "number"
+        },
+        "T_no": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "T No",
+          "type": "number"
+        },
+        "floor": {
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Floor",
+          "type": "number"
+        }
+      },
+      "required": [
+        "T_go",
+        "T_no",
+        "floor"
+      ],
+      "title": "Thresholds",
+      "type": "object"
     },
     "Trace": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "schema_version": {
-          "const": "0.1.0-draft"
-        },
-        "run_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "step_id": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "parent_step": {
-          "anyOf": [
-            {
-              "type": "integer",
-              "minimum": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
         "agent": {
-          "type": "string",
-          "minLength": 1
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Agent",
+          "type": "string"
         },
-        "kind": {
-          "type": "string",
-          "enum": [
-            "tool_call",
-            "llm_call",
-            "decision"
-          ]
-        },
-        "tool": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "input": {
-          "type": "string",
-          "minLength": 1
-        },
-        "output": {
-          "type": "string",
-          "minLength": 1
-        },
-        "tokens_in": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "tokens_out": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "cost_usd": {
-          "anyOf": [
-            {
-              "type": "number",
-              "minimum": 0
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "pricing_version": {
-          "type": "string",
-          "minLength": 1
+        "cache_hit": {
+          "title": "Cache Hit",
+          "type": "boolean"
         },
         "cost_kind": {
-          "type": "string",
           "enum": [
             "estimate",
             "measured",
             "unknown"
-          ]
+          ],
+          "title": "Cost Kind",
+          "type": "string"
         },
-        "latency_ms": {
-          "type": "number",
-          "minimum": 0
-        },
-        "retries": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "model": {
+        "cost_usd": {
           "anyOf": [
             {
-              "type": "string",
-              "minLength": 1
+              "minimum": 0,
+              "type": "number"
             },
             {
               "type": "null"
             }
-          ]
-        },
-        "cache_hit": {
-          "type": "boolean"
+          ],
+          "title": "Cost Usd"
         },
         "error": {
           "anyOf": [
             {
-              "type": "string",
-              "minLength": 1
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
             },
             {
               "type": "null"
             }
-          ]
+          ],
+          "title": "Error"
         },
-        "timestamp": {
-          "type": "string",
-          "format": "date-time"
+        "input": {
+          "title": "Input",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "tool_call",
+            "llm_call",
+            "decision"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "latency_ms": {
+          "minimum": 0,
+          "title": "Latency Ms",
+          "type": "number"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Model"
+        },
+        "output": {
+          "title": "Output",
+          "type": "string"
+        },
+        "parent_step": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Step"
+        },
+        "pricing_version": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Pricing Version",
+          "type": "string"
         },
         "replay": {
+          "title": "Replay",
           "type": "boolean"
+        },
+        "retries": {
+          "minimum": 0,
+          "title": "Retries",
+          "type": "integer"
+        },
+        "run_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "step_id": {
+          "minimum": 1,
+          "title": "Step Id",
+          "type": "integer"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "tokens_in": {
+          "minimum": 0,
+          "title": "Tokens In",
+          "type": "integer"
+        },
+        "tokens_out": {
+          "minimum": 0,
+          "title": "Tokens Out",
+          "type": "integer"
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tool"
         }
       },
       "required": [
-        "schema_version",
         "run_id",
         "step_id",
         "parent_step",
@@ -1664,7 +1596,353 @@
         "timestamp",
         "replay"
       ],
-      "additionalProperties": false
+      "title": "Trace",
+      "type": "object"
+    },
+    "Usage": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_usd": {
+          "minimum": 0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "pages": {
+          "minimum": 0,
+          "title": "Pages",
+          "type": "integer"
+        },
+        "requests": {
+          "minimum": 0,
+          "title": "Requests",
+          "type": "integer"
+        },
+        "steps": {
+          "minimum": 0,
+          "title": "Steps",
+          "type": "integer"
+        },
+        "tokens": {
+          "minimum": 0,
+          "title": "Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "requests",
+        "tokens",
+        "pages",
+        "steps",
+        "cost_usd"
+      ],
+      "title": "Usage",
+      "type": "object"
+    },
+    "Verdict": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Confidence"
+        },
+        "gates": {
+          "additionalProperties": {
+            "$ref": "#/$defs/GateResult"
+          },
+          "propertyNames": {
+            "enum": [
+              "evidence",
+              "feasibility",
+              "risk",
+              "duplicate"
+            ]
+          },
+          "title": "Gates",
+          "type": "object"
+        },
+        "idea_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Idea Id",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "0.1.0-draft",
+          "default": "0.1.0-draft",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        },
+        "scores": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/DimensionScore"
+              },
+              {
+                "$ref": "#/$defs/Abstention"
+              }
+            ]
+          },
+          "title": "Scores",
+          "type": "array"
+        },
+        "sensitivity": {
+          "additionalProperties": true,
+          "title": "Sensitivity",
+          "type": "object"
+        },
+        "stability": {
+          "enum": [
+            "STABLE",
+            "BORDERLINE"
+          ],
+          "title": "Stability",
+          "type": "string"
+        },
+        "thresholds": {
+          "$ref": "#/$defs/Thresholds"
+        },
+        "verdict": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "weakest_dimension": {
+          "anyOf": [
+            {
+              "enum": [
+                "demand_pain",
+                "competition",
+                "differentiation",
+                "feasibility",
+                "risk",
+                "learning"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Weakest Dimension"
+        },
+        "weights": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "demand_pain",
+              "competition",
+              "differentiation",
+              "feasibility",
+              "risk",
+              "learning"
+            ]
+          },
+          "title": "Weights",
+          "type": "object"
+        },
+        "what_would_make_go": {
+          "items": {
+            "$ref": "#/$defs/WhatIfSuggestion"
+          },
+          "title": "What Would Make Go",
+          "type": "array"
+        }
+      },
+      "required": [
+        "idea_id",
+        "version",
+        "run_id",
+        "verdict",
+        "stability",
+        "score",
+        "confidence",
+        "gates",
+        "weights",
+        "thresholds",
+        "scores",
+        "weakest_dimension",
+        "what_would_make_go",
+        "sensitivity",
+        "versions"
+      ],
+      "title": "Verdict",
+      "type": "object"
+    },
+    "Versions": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Config",
+          "type": "string"
+        },
+        "engine": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Engine",
+          "type": "string"
+        },
+        "evidence_snapshot": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Evidence Snapshot",
+          "type": "string"
+        },
+        "idea": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Idea",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "profile": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Profile",
+          "type": "string"
+        },
+        "prompt": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "rubric": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Rubric",
+          "type": "string"
+        }
+      },
+      "required": [
+        "engine",
+        "rubric",
+        "prompt",
+        "config",
+        "profile",
+        "idea",
+        "model",
+        "evidence_snapshot"
+      ],
+      "title": "Versions",
+      "type": "object"
+    },
+    "WhatIfSuggestion": {
+      "additionalProperties": false,
+      "properties": {
+        "change": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Change",
+          "type": "string"
+        },
+        "cost": {
+          "minimum": 0,
+          "title": "Cost",
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "provisional_score",
+            "profile",
+            "scope",
+            "evidence"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "new_score": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "New Score"
+        },
+        "new_verdict": {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "title": "New Verdict",
+          "type": "string"
+        },
+        "requires_rescoring": {
+          "const": true,
+          "title": "Requires Rescoring",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "change",
+        "kind",
+        "cost",
+        "new_score",
+        "new_verdict",
+        "requires_rescoring"
+      ],
+      "title": "WhatIfSuggestion",
+      "type": "object"
     }
-  }
+  },
+  "$id": "urn:scd:contracts:0.1.0-draft",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared contracts (generated from contracts/models.py)"
 }

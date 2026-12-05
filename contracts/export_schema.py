@@ -4,14 +4,14 @@ from pathlib import Path
 
 from pydantic.json_schema import models_json_schema
 
-from contracts import models
+from contracts import accounts, models
 
 
 def export() -> str:
-    records = [value for value in vars(models).values()
+    records = [value for module in (models, accounts) for value in vars(module).values()
                if isinstance(value, type) and issubclass(value, models.WireModel)
                and value not in (models.WireModel, models.Record)]
-    _, schema = models_json_schema([(model, "validation") for model in records])
+    _, schema = models_json_schema([(model, "validation") for model in sorted(set(records), key=lambda m: m.__name__)])
     schema.update({"$schema": "https://json-schema.org/draft/2020-12/schema",
                    "$id": "urn:scd:contracts:0.1.0-draft",
                    "title": "Shared contracts (generated from contracts/models.py)"})

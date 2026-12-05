@@ -36,3 +36,13 @@ human reinstalled/re-audited0, AI reran tests/build.19 backend tests/3 UI tests,
 types/lint/schema drift and offline wheel pass. Fixed import/type issues and
 recorded sandbox wheel-cache failure/retry. All Git/infra commands remain human-run.
 No real Compose/K8s/CI/training result or review/signature invented.
+
+Phase2 (2026-12-05): user explicitly approved proceeding after PR5 merge and
+branch sync. AI authored accounts/session/security/ownership/versioning, migration,
+cache adapter, UI real/fixture views, tests, human smoke script, handoff/runbook/
+checklist and demo notes. Consulted official Python hashlib and OWASP session/
+password guidance. Fixed TypeScript fixture narrowing/import ordering during
+checks. Mypy was blocked by Windows Application Control, not passed. No new
+packages installed and no Git/infra/download/hosted/persistent-migration commands
+executed. Existing ten query strings unchanged; no partner agreement, CI result,
+actual user judgement or live runtime evidence fabricated.

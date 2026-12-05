@@ -1,23 +1,29 @@
 # Member 1 persistent progress
 
-Updated: 2026-12-03 (Asia/Karachi).
-Current phase: **1**. Status: **AWAITING_USER_VERIFICATION**.
-User explicitly authorized Phase1 while Mahrukh starts tomorrow, keeping her
-dependencies and earlier evidence gaps pending. This overrides the earlier exact
-phrase-only transition process; no full Phase0 verification is fabricated.
-Mahrukh is Member 2 per user;
-remote has no commits/branches per user, not independently verified.
+Updated: 2026-12-05 (Asia/Karachi).
+Current phase: **2**. Status: **AWAITING_USER_VERIFICATION**.
+User explicitly approved Phase 2 while Mahrukh continues her own work. Partner
+CI/review, local screenshot artifacts and prior query-provenance gaps remain
+carried forward. No Phase 3 authorization. Main protected; dev intentionally
+unprotected per user. No change to the ten existing AI-assisted query strings.
 
 | Phase | Status | Actual result / next dependency |
 |---|---|---|
-| 0 | APPROVED | User-authorized transition with named evidence/partner gaps carried forward; not all checks verified |
-| 1 | AWAITING_USER_VERIFICATION | Scaffold/offline checks pass; real image/Compose/K8s/partner Actions/PR verification pending |
-| 2 | NOT_STARTED | No application implementation |
-| 3 | NOT_STARTED | No verdict engine/tests yet |
-| 4 | NOT_STARTED | No integrated workflows |
-| 5 | NOT_STARTED | No platform/deployment |
-| 6 | NOT_STARTED | No real evaluations/acceptance |
+| 0 | APPROVED_WITH_GAPS | Earlier named partner/provenance/evidence gaps preserved |
+| 1 | APPROVED_WITH_GAPS | Owned offline + Compose/K8s/ingress/persistence verified; user reports PR5 merged into dev; supplied sync to 6a9a121; formal partner CI/review still pending |
+| 2 | AWAITING_USER_VERIFICATION | Accounts, owned records, versioned cache adapter and complete fixture UI prepared; live migration/relogin/restart/E12/PR pending; mypy blocked by Windows Application Control |
+| 3 | NOT_STARTED | No full deterministic verdict engine/calibration |
+| 4 | NOT_STARTED | No integrated agent execution/budget reservation/SSE runtime |
+| 5 | NOT_STARTED | Thin deployment exists; full Jenkins/delivery acceptance pending |
+| 6 | NOT_STARTED | No real model/retrieval/full-system acceptance |
 | 7 | NOT_STARTED | No release/submission |
+
+Current references: [Phase 2 checklist](member-1-phase-02-checklist.md),
+[human runbook](../phase-2-runbook.md), [handoff](../handoffs/member-1-phase-02.md),
+[demo notes](../demo/member-1/phase-02.md). The chronological history below contains
+older pending statements; this header and latest phase checklist define current state.
+
+## Historical log (preserved)
 
 Verified locally: full guide and 6+8 PDF pages read, PDF layouts/figures inspected;
 initial workspace inventory (only sources, no .git/application); Phase0 docs and
@@ -280,3 +286,15 @@ M5-egress acceptance. Pending Phase1 gate: actual reviewed scaffold PR/partner
 Actions/handoff and local screenshot files (none found under docs/evidence).
 Next: save runtime screenshots, commit evidence docs and create Phase1 task issue
 and member-1->dev PR. No Phase2 work or approval inferred from passing checks.
+
+## Phase 2 implementation ? 2026-12-05
+
+Explicit transition approval received. Added account/session/CSRF/ownership APIs,
+separate owned-table migration, atomic profile/idea versioning, durable run drafts,
+conversations/approval decisions and trusted versioned-cache producer adapter.
+UI real accounts/profile/draft/history + labelled full decision examples.
+Offline checks and actual limitations recorded in phase-02-local-checks.json.
+No live migration, Git, Docker/Minikube, downloads or hosted calls performed.
+Human verification instructions and nine-section demo notes created. Phase 3
+not started. Partner handoff/CI acknowledgement remains pending, not a blocker
+to the independent implementation explicitly authorized by the user.

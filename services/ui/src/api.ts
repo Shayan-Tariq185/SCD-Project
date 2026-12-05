@@ -4,6 +4,64 @@ export type ThinResult = {
 };
 declare global { interface Window { SCD_CONFIG?: { apiBase: string } } }
 
+// Only the CSRF token is in memory. Session credentials stay in an HttpOnly cookie.
+let csrf = '';
+export type Session = { user_id: string; csrf_token: string; expires_at: number };
+export type Profile = { user_id: string; version: number; skills: string[]; interests: string[];
+  hours_per_week: number; weeks_available: number; team_size: number;
+  compute: 'laptop' | 'free_gpu' | 'paid'; goal: 'startup' | 'portfolio' | 'course_project' };
+export type Idea = { id: string; version: number; title: string; description: string };
+export type Run = { id: string; version: number; state: string; message: string; execution_available: false };
+export class ApiError extends Error { constructor(message: string, public status: number) { super(message); } }
+export function rememberSession(value: Session | null) { csrf = value?.csrf_token ?? ''; }
+export function validSession(value: unknown): value is Session {
+  if (!value || typeof value !== 'object') return false;
+  const s = value as Session;
+  return typeof s.user_id === 'string' && typeof s.csrf_token === 'string' &&
+    Number.isFinite(s.expires_at) && s.expires_at > Date.now()/1000;
+}
+export function validIdea(value: unknown): value is Idea {
+  if (!value || typeof value !== 'object') return false;
+  const idea = value as Idea;
+  return typeof idea.id === 'string' && Number.isInteger(idea.version) && idea.version > 0 &&
+    typeof idea.title === 'string' && typeof idea.description === 'string';
+}
+export function validRun(value: unknown): value is Run {
+  if (!value || typeof value !== 'object') return false;
+  const run = value as Run;
+  return typeof run.id === 'string' && Number.isInteger(run.version) &&
+    typeof run.state === 'string' && typeof run.message === 'string' && run.execution_available === false;
+}
+export async function api<T>(path: string, method = 'GET', payload?: unknown): Promise<T> {
+  const base = window.SCD_CONFIG?.apiBase ?? '/api';
+  if (!/^\/[\w/-]*$/.test(base)) throw new Error('Runtime API configuration is invalid.');
+  let response: Response;
+  try {
+    response = await fetch(`${base}${path}`, {method, credentials: 'same-origin',
+      headers: {'Content-Type': 'application/json', 'X-SCD-Client': 'web', 'X-CSRF-Token': csrf},
+      signal: AbortSignal.timeout(15000), body: payload === undefined ? undefined : JSON.stringify(payload)});
+  } catch { throw new Error('Cannot reach the application. Check the connection and try again.'); }
+  let body: unknown;
+  try { body = await response.json(); } catch { throw new Error('The service returned an unreadable response.'); }
+  if (!response.ok) {
+    if (response.status === 401) csrf = '';
+    const message = typeof body === 'object' && body !== null && 'message' in body && typeof body.message === 'string'
+      ? body.message : 'The request could not be completed.';
+    throw new ApiError(message, response.status);
+  }
+  return body as T;
+}
+export function validProfile(value: unknown): value is Profile {
+  if (!value || typeof value !== 'object') return false;
+  const p = value as Profile;
+  return typeof p.user_id === 'string' && Number.isInteger(p.version) && p.version > 0 &&
+    Array.isArray(p.skills) && p.skills.every(s => typeof s === 'string') &&
+    Array.isArray(p.interests) && p.interests.every(s => typeof s === 'string') &&
+    Number.isFinite(p.hours_per_week) && p.hours_per_week >= 0 && p.hours_per_week <= 168 &&
+    Number.isInteger(p.weeks_available) && p.weeks_available > 0 && Number.isInteger(p.team_size) && p.team_size > 0 &&
+    ['laptop', 'free_gpu', 'paid'].includes(p.compute) && ['startup', 'portfolio', 'course_project'].includes(p.goal);
+}
+
 export async function sendThinRequest(hours: number): Promise<ThinResult> {
   const base = window.SCD_CONFIG?.apiBase ?? '/api';
   if (!/^\/[\w/-]*$/.test(base)) throw new Error('Runtime API configuration is invalid.');

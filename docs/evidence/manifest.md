@@ -48,3 +48,11 @@ backend/infra containers healthy, UI starting at capture, real smoke+browser80-h
 fixture passed on tag1686f82d4e50. Metadata in phase-01-compose.json. Planned local
 image filenames: phase-01-compose-health.png and phase-01-compose-ui.png. Image
 files not yet supplied on disk. Restart/UID/K8s checks remain pending.
+
+Phase2 checkpoint 2026-12-05: offline check metadata in ../progress/phase-02-local-checks.json;
+implementation revision is uncommitted until human action. E12 profile refresh/
+re-login image target phase-02-profile-relogin.png remains PENDING. HTTP smoke
+and actual restart targets phase-02-http.json, phase-02-http.png and
+phase-02-profile-restart.png remain NOT_RUN/PENDING. phase-02-ui-examples.png is
+DEVELOPMENT_ONLY, not final E13?E17 evidence. No image timestamps/run IDs or
+Phase2 image tag invented. Add actual source SHA and capture time after execution.

@@ -21,6 +21,8 @@ x-app-env: &app-env
   APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD privately in .env}
   REDIS_HOST: redis
   SCAFFOLD_MODE: "true"
+  COOKIE_SECURE: "false" # Loopback HTTP only. HTTPS deployments must set true.
+  PUBLIC_ORIGINS: http://localhost:8080,http://127.0.0.1:8080,http://127.0.0.1
 
 services:
   postgres:

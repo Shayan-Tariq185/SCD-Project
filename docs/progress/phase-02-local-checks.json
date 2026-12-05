@@ -1,0 +1,40 @@
+{
+  "phase": 2,
+  "date": "2026-12-05",
+  "timezone": "Asia/Karachi",
+  "source_commit": "PENDING_HUMAN_COMMIT",
+  "scope": "Bounded offline checks; no external services or persistent migrations",
+  "backend_pytest": {"status": "PASS", "passed": 36, "seconds": 21.49, "warnings": 1},
+  "ui_vitest": {"status": "PASS", "passed": 15, "files": 2},
+  "ruff": "PASS",
+  "typescript_no_emit": "PASS",
+  "vite_production_build": {"status": "PASS", "version": "7.3.8"},
+  "python_wheel": {
+    "status": "PASS",
+    "mode": "no-index, no-deps, no-build-isolation, no-cache-dir",
+    "sha256": "76178d2d582d7a06e167a8c5b98a881c3356a2f8f2ae732d2456f1c3c0c1262c"
+  },
+  "schema_drift": "PASS",
+  "canonical_verdict_evidence_ui_fixtures": "PASS_DEVELOPMENT_ONLY",
+  "migration_graph": "PASS_HEAD_0002_accounts_NOT_EXECUTED",
+  "smoke_accounts_powershell_parse": {"status": "PASS", "parse_errors": 0},
+  "workload_document_json_parse": "PASS_NOT_SERVER_VALIDATION",
+  "mypy": {
+    "status": "BLOCKED_NOT_VERIFIED",
+    "reason": "Windows Application Control blocked compiled mypy.constants import",
+    "human_terminal_retry": "SAME_BLOCK_CONFIRMED_BY_USER_SCREENSHOT_2026-12-05",
+    "security_bypass_or_install_attempted": false
+  },
+  "known_warning": "Starlette test client deprecates its httpx integration; not suppressed, no dependency change",
+  "human_runtime": {
+    "postgres_migration": "NOT_RUN",
+    "new_images": "NOT_BUILT",
+    "compose_accounts_restart": "NOT_RUN",
+    "browser_relogin_E12": "NOT_RUN",
+    "kubernetes_phase2": "NOT_RUN",
+    "actual_partner_ci_review": "PENDING"
+  },
+  "cache_limit": "Trusted adapter and fixture hit/version tests only; live retrieval/verdict producers unavailable",
+  "approval_limit": "Owned durable decisions tested with trusted seeded records; no real budget reservation or agent execution",
+  "phase3": "NOT_AUTHORIZED_NOT_STARTED"
+}

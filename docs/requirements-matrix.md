@@ -82,3 +82,19 @@ lint/types/build/package passed; npm after-audit0. This advances implementation
 rows only; live data, training, auth, real verdict/workflow, image builds, runtime
 Compose/K8s and CI/review acceptance remain pending. Detailed actual requirement
 statuses and owners: docs/progress/member-1-phase-01-checklist.md.
+
+## Phase 2 checkpoint ? 2026-12-05
+
+Current scoped status supersedes earlier NOT_STARTED implementation rows; full
+product acceptance still needs later-phase integrations.
+
+| Requirements | Implementation now | Evidence / pending |
+|---|---|---|
+| U1, M1, M2 | Accounts, private profile, sessions/CSRF, layering, owned migrations and stale-edit checks | Offline tests; human Postgres/relogin/restart/E12 pending |
+| U2/U5 | Real Discover/Validate draft forms; persisted pending runs/conversations | Actual agent/retrieval execution later |
+| U3/U4 | Saved approval decisions + separate invented event/quota/approval examples | Real M3 budget reservations/SSE/agent execution later |
+| U6/U7/U8/U9/U10 | Four canonical verdict examples, stability, six dimensions/links, challenge/what-if and comparison; real idea version histories | UI tests only for invented decision examples; no scoring/challenge/rescore acceptance |
+| M2 cache | Authorized producer adapter, all user/profile/idea/rubric/config/model/snapshot/prompt/engine identities + TTL/hit logging | Offline fixture hit/invalidation; real partner producers pending |
+
+Phase1 PR5 merged per user and sync output6a9a121. Partner formal review/CI remains
+pending; Phase2 transition explicitly authorized. Ten existing queries unchanged.

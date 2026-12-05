@@ -1,7 +1,9 @@
 import os
+import re
 
 import httpx
 from fastapi import HTTPException, Request
+from fastapi.responses import Response
 from pydantic import ValidationError
 
 from contracts.models import Profile, ThinRequest, ThinResult
@@ -23,6 +25,11 @@ def client():
 
 
 app = make_app("gateway", ready)
+
+PUBLIC_PATH = re.compile(
+    r"^(?:auth/(?:register|login|logout|session)|me/profile|ideas(?:/[a-zA-Z0-9_-]{1,64}"
+    r"(?:/versions)?)?|runs(?:/[a-zA-Z0-9_-]{1,64}(?:/conversation)?)?|"
+    r"approvals(?:/[a-zA-Z0-9_-]{1,64}/decision)?|verdict-references)$")
 
 
 @app.post("/dev/roundtrip", response_model=ThinResult)
@@ -46,3 +53,29 @@ async def roundtrip(payload: ThinRequest, request: Request):
         raise HTTPException(504, "Thin-path dependency timed out") from None
     except (httpx.HTTPError, ValidationError, ValueError):
         raise HTTPException(503, "Thin-path dependency unavailable or invalid") from None
+
+
+@app.api_route("/{path:path}", methods=["GET", "POST", "PUT"])
+async def account_proxy(path: str, request: Request):
+    if not PUBLIC_PATH.fullmatch(path):
+        raise HTTPException(404, "Route not found")
+    body = await request.body()
+    if len(body) > 32000:
+        raise HTTPException(422, "Request is too large")
+    headers = {"x-request-id": request.state.request_id}
+    for name in ("cookie", "content-type", "x-csrf-token", "x-scd-client", "origin", "sec-fetch-site"):
+        if name in request.headers:
+            headers[name] = request.headers[name]
+    try:
+        async with client() as http:
+            result = await http.request(request.method, f'{upstreams()["profile"]}/{path}',
+                                        content=body, headers=headers)
+        response = Response(result.content, status_code=result.status_code,
+                            media_type="application/json", headers={"Cache-Control": "no-store"})
+        for cookie in result.headers.get_list("set-cookie"):
+            response.headers.append("set-cookie", cookie)
+        return response
+    except httpx.TimeoutException:
+        raise HTTPException(504, "Account service timed out") from None
+    except httpx.HTTPError:
+        raise HTTPException(503, "Account service unavailable") from None

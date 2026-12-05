@@ -1,0 +1,718 @@
+[
+  {
+    "fixture": true,
+    "verdict": {
+      "schema_version": "0.1.0-draft",
+      "idea_id": "example-idea",
+      "version": 1,
+      "run_id": "example-run",
+      "verdict": "GO",
+      "stability": "STABLE",
+      "score": 80.0,
+      "confidence": 0.7,
+      "gates": {
+        "evidence": {
+          "status": "PASS",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ]
+        },
+        "feasibility": {
+          "status": "PASS",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ]
+        },
+        "risk": {
+          "status": "PASS",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ]
+        },
+        "duplicate": {
+          "status": "PASS",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ]
+        }
+      },
+      "weights": {
+        "demand_pain": 25.0,
+        "competition": 15.0,
+        "differentiation": 20.0,
+        "feasibility": 20.0,
+        "risk": 10.0,
+        "learning": 10.0
+      },
+      "thresholds": {
+        "T_go": 70.0,
+        "T_no": 50.0,
+        "floor": 1.5
+      },
+      "scores": [
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "demand_pain",
+          "score": 4.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "competition",
+          "score": 4.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "differentiation",
+          "score": 4.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "feasibility",
+          "score": 4.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "risk",
+          "score": 4.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "learning",
+          "score": 4.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        }
+      ],
+      "weakest_dimension": "feasibility",
+      "what_would_make_go": [],
+      "sensitivity": {
+        "fixture": true,
+        "calculated": false
+      },
+      "versions": {
+        "engine": "fixture-only",
+        "rubric": "example-v1",
+        "prompt": "example-v1",
+        "config": "example-v1",
+        "profile": "1",
+        "idea": "1",
+        "model": "no-model",
+        "evidence_snapshot": "example-only"
+      }
+    },
+    "evidence": [
+      {
+        "schema_version": "0.1.0-draft",
+        "evidence_id": "example-card#example-chunk",
+        "card_id": "example-card",
+        "chunk_id": "example-chunk",
+        "quote": "Illustrative placeholder, not a quotation from this link.",
+        "source": "Hacker News API documentation",
+        "url": "https://github.com/HackerNews/API",
+        "retrieved_at": "2026-12-05T00:00:00Z",
+        "provenance_group": "example-only",
+        "snapshot_version": "example-only"
+      }
+    ]
+  },
+  {
+    "fixture": true,
+    "verdict": {
+      "schema_version": "0.1.0-draft",
+      "idea_id": "example-idea",
+      "version": 2,
+      "run_id": "example-run",
+      "verdict": "PIVOT",
+      "stability": "BORDERLINE",
+      "score": 60.0,
+      "confidence": 0.7,
+      "gates": {
+        "evidence": {
+          "status": "PASS",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ]
+        },
+        "feasibility": {
+          "status": "PASS",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ]
+        },
+        "risk": {
+          "status": "PASS",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ]
+        },
+        "duplicate": {
+          "status": "PASS",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ]
+        }
+      },
+      "weights": {
+        "demand_pain": 25.0,
+        "competition": 15.0,
+        "differentiation": 20.0,
+        "feasibility": 20.0,
+        "risk": 10.0,
+        "learning": 10.0
+      },
+      "thresholds": {
+        "T_go": 70.0,
+        "T_no": 50.0,
+        "floor": 1.5
+      },
+      "scores": [
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "demand_pain",
+          "score": 3.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "competition",
+          "score": 3.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "differentiation",
+          "score": 3.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "feasibility",
+          "score": 3.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "risk",
+          "score": 3.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "learning",
+          "score": 3.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        }
+      ],
+      "weakest_dimension": "feasibility",
+      "what_would_make_go": [],
+      "sensitivity": {
+        "fixture": true,
+        "calculated": false
+      },
+      "versions": {
+        "engine": "fixture-only",
+        "rubric": "example-v1",
+        "prompt": "example-v1",
+        "config": "example-v1",
+        "profile": "1",
+        "idea": "1",
+        "model": "no-model",
+        "evidence_snapshot": "example-only"
+      }
+    },
+    "evidence": [
+      {
+        "schema_version": "0.1.0-draft",
+        "evidence_id": "example-card#example-chunk",
+        "card_id": "example-card",
+        "chunk_id": "example-chunk",
+        "quote": "Illustrative placeholder, not a quotation from this link.",
+        "source": "Hacker News API documentation",
+        "url": "https://github.com/HackerNews/API",
+        "retrieved_at": "2026-12-05T00:00:00Z",
+        "provenance_group": "example-only",
+        "snapshot_version": "example-only"
+      }
+    ]
+  },
+  {
+    "fixture": true,
+    "verdict": {
+      "schema_version": "0.1.0-draft",
+      "idea_id": "example-idea",
+      "version": 3,
+      "run_id": "example-run",
+      "verdict": "NO-GO",
+      "stability": "STABLE",
+      "score": 20.0,
+      "confidence": 0.7,
+      "gates": {
+        "evidence": {
+          "status": "PASS",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ]
+        },
+        "feasibility": {
+          "status": "PASS",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ]
+        },
+        "risk": {
+          "status": "PASS",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ]
+        },
+        "duplicate": {
+          "status": "PASS",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ]
+        }
+      },
+      "weights": {
+        "demand_pain": 25.0,
+        "competition": 15.0,
+        "differentiation": 20.0,
+        "feasibility": 20.0,
+        "risk": 10.0,
+        "learning": 10.0
+      },
+      "thresholds": {
+        "T_go": 70.0,
+        "T_no": 50.0,
+        "floor": 1.5
+      },
+      "scores": [
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "demand_pain",
+          "score": 1.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "competition",
+          "score": 1.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "differentiation",
+          "score": 1.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "feasibility",
+          "score": 1.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "risk",
+          "score": 1.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "learning",
+          "score": 1.0,
+          "confidence": 0.7,
+          "evidence_ids": [
+            "example-card#example-chunk"
+          ],
+          "features": {},
+          "reason": "Invented value for layout testing, not a measured score.",
+          "rubric_version": "example-v1",
+          "model": "no-model",
+          "prompt_version": "example-v1"
+        }
+      ],
+      "weakest_dimension": "feasibility",
+      "what_would_make_go": [],
+      "sensitivity": {
+        "fixture": true,
+        "calculated": false
+      },
+      "versions": {
+        "engine": "fixture-only",
+        "rubric": "example-v1",
+        "prompt": "example-v1",
+        "config": "example-v1",
+        "profile": "1",
+        "idea": "1",
+        "model": "no-model",
+        "evidence_snapshot": "example-only"
+      }
+    },
+    "evidence": [
+      {
+        "schema_version": "0.1.0-draft",
+        "evidence_id": "example-card#example-chunk",
+        "card_id": "example-card",
+        "chunk_id": "example-chunk",
+        "quote": "Illustrative placeholder, not a quotation from this link.",
+        "source": "Hacker News API documentation",
+        "url": "https://github.com/HackerNews/API",
+        "retrieved_at": "2026-12-05T00:00:00Z",
+        "provenance_group": "example-only",
+        "snapshot_version": "example-only"
+      }
+    ]
+  },
+  {
+    "fixture": true,
+    "verdict": {
+      "schema_version": "0.1.0-draft",
+      "idea_id": "example-idea",
+      "version": 4,
+      "run_id": "example-run",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "stability": "BORDERLINE",
+      "score": null,
+      "confidence": null,
+      "gates": {
+        "evidence": {
+          "status": "UNKNOWN",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": []
+        },
+        "feasibility": {
+          "status": "UNKNOWN",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": []
+        },
+        "risk": {
+          "status": "UNKNOWN",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": []
+        },
+        "duplicate": {
+          "status": "UNKNOWN",
+          "reason": "Illustrative gate state only; engine is not connected.",
+          "evidence_ids": []
+        }
+      },
+      "weights": {
+        "demand_pain": 25.0,
+        "competition": 15.0,
+        "differentiation": 20.0,
+        "feasibility": 20.0,
+        "risk": 10.0,
+        "learning": 10.0
+      },
+      "thresholds": {
+        "T_go": 70.0,
+        "T_no": 50.0,
+        "floor": 1.5
+      },
+      "scores": [
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "demand_pain",
+          "status": "ABSTAINED",
+          "reason": "No retrieved observations in this example.",
+          "missing": [
+            "Independent source observations"
+          ],
+          "evidence_ids": [],
+          "versions": {
+            "engine": "fixture-only",
+            "rubric": "example-v1",
+            "prompt": "example-v1",
+            "config": "example-v1",
+            "profile": "1",
+            "idea": "1",
+            "model": "no-model",
+            "evidence_snapshot": "example-only"
+          }
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "competition",
+          "status": "ABSTAINED",
+          "reason": "No retrieved observations in this example.",
+          "missing": [
+            "Independent source observations"
+          ],
+          "evidence_ids": [],
+          "versions": {
+            "engine": "fixture-only",
+            "rubric": "example-v1",
+            "prompt": "example-v1",
+            "config": "example-v1",
+            "profile": "1",
+            "idea": "1",
+            "model": "no-model",
+            "evidence_snapshot": "example-only"
+          }
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "differentiation",
+          "status": "ABSTAINED",
+          "reason": "No retrieved observations in this example.",
+          "missing": [
+            "Independent source observations"
+          ],
+          "evidence_ids": [],
+          "versions": {
+            "engine": "fixture-only",
+            "rubric": "example-v1",
+            "prompt": "example-v1",
+            "config": "example-v1",
+            "profile": "1",
+            "idea": "1",
+            "model": "no-model",
+            "evidence_snapshot": "example-only"
+          }
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "feasibility",
+          "status": "ABSTAINED",
+          "reason": "No retrieved observations in this example.",
+          "missing": [
+            "Independent source observations"
+          ],
+          "evidence_ids": [],
+          "versions": {
+            "engine": "fixture-only",
+            "rubric": "example-v1",
+            "prompt": "example-v1",
+            "config": "example-v1",
+            "profile": "1",
+            "idea": "1",
+            "model": "no-model",
+            "evidence_snapshot": "example-only"
+          }
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "risk",
+          "status": "ABSTAINED",
+          "reason": "No retrieved observations in this example.",
+          "missing": [
+            "Independent source observations"
+          ],
+          "evidence_ids": [],
+          "versions": {
+            "engine": "fixture-only",
+            "rubric": "example-v1",
+            "prompt": "example-v1",
+            "config": "example-v1",
+            "profile": "1",
+            "idea": "1",
+            "model": "no-model",
+            "evidence_snapshot": "example-only"
+          }
+        },
+        {
+          "schema_version": "0.1.0-draft",
+          "dimension": "learning",
+          "status": "ABSTAINED",
+          "reason": "No retrieved observations in this example.",
+          "missing": [
+            "Independent source observations"
+          ],
+          "evidence_ids": [],
+          "versions": {
+            "engine": "fixture-only",
+            "rubric": "example-v1",
+            "prompt": "example-v1",
+            "config": "example-v1",
+            "profile": "1",
+            "idea": "1",
+            "model": "no-model",
+            "evidence_snapshot": "example-only"
+          }
+        }
+      ],
+      "weakest_dimension": null,
+      "what_would_make_go": [],
+      "sensitivity": {
+        "fixture": true,
+        "calculated": false
+      },
+      "versions": {
+        "engine": "fixture-only",
+        "rubric": "example-v1",
+        "prompt": "example-v1",
+        "config": "example-v1",
+        "profile": "1",
+        "idea": "1",
+        "model": "no-model",
+        "evidence_snapshot": "example-only"
+      }
+    },
+    "evidence": [
+      {
+        "schema_version": "0.1.0-draft",
+        "evidence_id": "example-card#example-chunk",
+        "card_id": "example-card",
+        "chunk_id": "example-chunk",
+        "quote": "Illustrative placeholder, not a quotation from this link.",
+        "source": "Hacker News API documentation",
+        "url": "https://github.com/HackerNews/API",
+        "retrieved_at": "2026-12-05T00:00:00Z",
+        "provenance_group": "example-only",
+        "snapshot_version": "example-only"
+      }
+    ]
+  }
+]

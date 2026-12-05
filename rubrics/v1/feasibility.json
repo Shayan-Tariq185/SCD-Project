@@ -1,0 +1,23 @@
+{
+  "dimension": "feasibility",
+  "version": "v1",
+  "direction": "higher_is_better",
+  "features": ["estimated_effort_hours", "available_hours", "skill_match_ratio", "compute_fit"],
+  "abstention_rule": "Abstain when student profile constraints or scope details are missing.",
+  "anchors": {
+    "0": "Impossible within team hours, skills, or compute budget (e.g., paid GPU cluster required).",
+    "1": "Severe scope/skill mismatch; effort exceeds available hours by >2x.",
+    "2": "Tight or risky fit; requires learning multiple unfamiliar stacks under time pressure.",
+    "3": "Feasible with disciplined scoping; fits available hours and core team skills.",
+    "4": "Strong fit; team already knows stack and has comfortable hour buffer.",
+    "5": "Highly feasible; minimal external dependencies, free compute, and ample buffer."
+  },
+  "examples": [
+    {"score": 0, "idea": "Train a 70B LLM from scratch on a 16GB laptop in 2 weeks", "evidence_summary": "40 hours available, no GPU.", "rationale": "Hardware/time impossible."},
+    {"score": 1, "idea": "Full 3D multiplayer game engine in 30 hours", "evidence_summary": "Solo student, 30h total.", "rationale": "Effort vastly exceeds capacity."},
+    {"score": 2, "idea": "Kubernetes multi-service app with custom C++ engine in 4 weeks", "evidence_summary": "Team knows Python only.", "rationale": "High learning/time risk."},
+    {"score": 3, "idea": "FastAPI + React + Colab QLoRA validator for 2 students over 6 weeks", "evidence_summary": "180 person-hours, Python/React known.", "rationale": "Feasible with clear scope."},
+    {"score": 4, "idea": "CLI static analyzer in Python for 2 students over 8 weeks", "evidence_summary": "200h available, strong Python skills.", "rationale": "Comfortable fit."},
+    {"score": 5, "idea": "Single-purpose CSV schema linter in Python", "evidence_summary": "10h effort, 80h available.", "rationale": "Trivially feasible."}
+  ]
+}

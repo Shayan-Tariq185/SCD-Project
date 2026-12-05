@@ -1,0 +1,23 @@
+{
+  "dimension": "risk",
+  "version": "v1",
+  "direction": "higher_is_better",
+  "features": ["legal_or_safety_blocker", "api_tos_dependency", "privacy_exposure"],
+  "abstention_rule": "Abstain when regulatory/technical dependency risks cannot be assessed.",
+  "anchors": {
+    "0": "Hard legal, safety, or ToS blocker (e.g., unauthorized scraping of private medical/financial data).",
+    "1": "Severe compliance or single-vendor shutdown risk with no mitigation.",
+    "2": "Significant privacy, licensing, or quota fragility requiring major safeguards.",
+    "3": "Manageable technical/quota risks with documented mitigations.",
+    "4": "Low risk; uses public licensed APIs and offline-capable fallbacks.",
+    "5": "Minimal risk; self-contained, permissive licenses, no sensitive data."
+  },
+  "examples": [
+    {"score": 0, "idea": "Scrape private Instagram DMs to detect depression", "evidence_summary": "Violates ToS and privacy law.", "rationale": "Hard legal/safety blocker."},
+    {"score": 1, "idea": "Automated medical diagnosis prescriber without clinical approval", "evidence_summary": "High patient safety liability.", "rationale": "Severe safety blocker."},
+    {"score": 2, "idea": "App relying entirely on undocumented private API", "evidence_summary": "Breaks without notice.", "rationale": "High fragility."},
+    {"score": 3, "idea": "Tool using free-tier Gemini API with local CPU fallback", "evidence_summary": "Quota limits mitigated by caching & local model.", "rationale": "Manageable risk."},
+    {"score": 4, "idea": "Aggregator using official HN/GitHub/Stack Exchange APIs with attribution", "evidence_summary": "CC BY-SA & public APIs.", "rationale": "Low compliance risk."},
+    {"score": 5, "idea": "Offline local Markdown-to-PDF converter", "evidence_summary": "No network or PII.", "rationale": "Minimal risk."}
+  ]
+}

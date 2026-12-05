@@ -7,17 +7,13 @@ from pydantic import Field
 from contracts.models import Evidence, Nonempty, WireModel
 from scd_shared.readiness import check_http
 from scd_shared.runtime import make_app
-
-
-class ClaimItem(WireModel):
-    claim_id: Nonempty
-    text: Nonempty
-    evidence_ids: list[Nonempty] = Field(default_factory=list)
+from services.critic.src.verifier import ClaimItem, ObjectionItem, verify_claim, verify_objections
 
 
 class CriticCheckRequest(WireModel):
     run_id: Nonempty
-    claims: list[ClaimItem] = Field(min_length=1)
+    claims: list[ClaimItem] = Field(default_factory=list)
+    objections: list[ObjectionItem] = Field(default_factory=list)
     evidence: list[Evidence] = Field(default_factory=list)
 
 
@@ -32,11 +28,18 @@ app = make_app("critic", ready)
 
 @app.post("/check")
 async def check_claims(payload: CriticCheckRequest) -> dict[str, object]:
-    """Phase 1 development fixture stub; live claim/poison verification arrives in Phase 3."""
+    ev_map = {ev.evidence_id: ev for ev in payload.evidence}
+    results = [verify_claim(claim, ev_map) for claim in payload.claims]
+    accepted_objections, obj_blocked = verify_objections(payload.objections, ev_map)
+    blocked_injections = sum(1 for r in results if r["blocked_injection"]) + obj_blocked
     return {
-        "fixture": True,
-        "status": "SYNTHETIC_FIXTURE",
+        "fixture": False,
+        "status": "OK",
         "run_id": payload.run_id,
-        "checked_claims": len(payload.claims),
-        "results": [],
+        "checked_claims": len(results),
+        "supported_count": sum(1 for r in results if r["supported"]),
+        "rejected_count": sum(1 for r in results if not r["supported"]),
+        "blocked_injections": blocked_injections,
+        "results": results,
+        "accepted_objections": accepted_objections,
     }

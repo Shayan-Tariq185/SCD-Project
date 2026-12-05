@@ -12,7 +12,7 @@ dependencies = []
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["contracts*", "scd_shared*", "services*", "eval*", "jobs*"]
+include = ["contracts*", "scd_shared*", "services*", "eval*", "jobs*", "rubrics*"]
 exclude = ["services.ui*", "tests*"]
 
 [tool.setuptools.package-data]
@@ -51,6 +51,7 @@ files = [
   "services/agentops",
   "eval/verdict",
   "jobs",
+  "rubrics",
 ]
 check_untyped_defs = true
 ignore_missing_imports = true

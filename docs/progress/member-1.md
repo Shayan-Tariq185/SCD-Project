@@ -394,3 +394,13 @@ offline wheel content/config verification and script syntax pass. Demo/handoff/
 ADR005/runbook written. Synthetic examples remain explicitly synthetic; no real
 calibration/accuracy labels or partner integration invented. New human application
 image/HTTP/runtime verification pending. Phase4 not authorized.
+
+Human Compose checkpoint2026-12-05: source7af276824aaf committed/pushed,
+six owned images built. Compose config passed; migrationExited0; gateway,
+profile,verdict,Postgres,Redis healthy, UI health starting at capture. Actual
+container HTTP smoke PASS:70.5GO/BORDERLINE,14scenarios,69.8667 weight case,
+73.5 improved total, thin abstention and whatifFOUND; configverdict-defaults-v1,
+model_calls0. Raw safe output phase-03-verdict-compose.json at
+2026-12-05T14:58:28.5744734Z. These are explicit synthetic engine checks, not
+real source/model evaluation. K8sConfigMap/HTTP and Phase3 issue/PR pending.
+Keep image tag7af276824aaf when committing evidence-only docs. No Phase4 approval.

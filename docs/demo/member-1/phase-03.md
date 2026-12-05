@@ -45,8 +45,8 @@ Aggregate sums weight*score and divides by5. Below confidence threshold abstains
 below T_no is NO-GO; then GO needs T_go plus all first five scores at the floor.
 All other complete/pass-gate cases are PIVOT. Learning is excluded from the floor.
 
-evaluate retains the baseline label and tests six weights at ±20% plus one least-
-confident score at ±1. It repeats duplicate/other rules for every changed input.
+evaluate retains the baseline label and tests six weights at Â±20% plus one least-
+confident score at Â±1. It repeats duplicate/other rules for every changed input.
 One flip makes the baseline BORDERLINE, not a fifth verdict. Least-confidence ties
 use fixed dimension order. The weakest numerical score is a different concept.
 Exact ratios are retained until output; a rounded screen value cannot choose GO.
@@ -132,7 +132,7 @@ from a bare score array. Formal partner review and live producers remain pending
 7. Why separate holdout? Choosing rules using the final test answers overstates
    accuracy. Tuning selects parameters; untouched cases assess them afterward.
 
-## 8. Suggested spoken demo (60–90 seconds)
+## 8. Suggested spoken demo (60â€“90 seconds)
 
 "The scorers do not decide GO. This module takes their validated scores and cited
 facts, checks independent evidence, effort, risk and duplicates, then applies the
@@ -152,3 +152,13 @@ Publish the internal API/config handoff in a member-1->dev phase PR. Partner rev
 can follow the agreed batch timing, but remains a real pending review. Human
 calibration may finish in Phase6 as the guide allows. Stop before Phase4 and wait
 for explicit user approval; do not claim the full interactive product is finished.
+
+Human Compose checkpoint2026-12-05: source7af276824aaf committed/pushed,
+six owned images built. Compose config passed; migrationExited0; gateway,
+profile,verdict,Postgres,Redis healthy, UI health starting at capture. Actual
+container HTTP smoke PASS:70.5GO/BORDERLINE,14scenarios,69.8667 weight case,
+73.5 improved total, thin abstention and whatifFOUND; configverdict-defaults-v1,
+model_calls0. Raw safe output phase-03-verdict-compose.json at
+2026-12-05T14:58:28.5744734Z. These are explicit synthetic engine checks, not
+real source/model evaluation. K8sConfigMap/HTTP and Phase3 issue/PR pending.
+Keep image tag7af276824aaf when committing evidence-only docs. No Phase4 approval.

@@ -2,8 +2,13 @@
   "phase": 3,
   "date": "2026-12-05",
   "timezone": "Asia/Karachi",
-  "source_commit": "PENDING_HUMAN_COMMIT",
-  "backend_pytest": {"status": "PASS", "passed": 88, "seconds": 46.25, "warnings": 1},
+  "source_commit": "7af276824aaf",
+  "backend_pytest": {
+    "status": "PASS",
+    "passed": 88,
+    "seconds": 46.25,
+    "warnings": 1
+  },
   "ruff": "PASS",
   "mypy": {
     "status": "PASS_LINUX_DOCKER_FINAL_SNAPSHOT",
@@ -26,8 +31,8 @@
   "ui_tests": "UNCHANGED_FROM_PHASE2_16_PASSED_NO_UI_SOURCE_CHANGES_THIS_PHASE",
   "known_warning": "Existing Starlette/httpx test-client deprecation, not suppressed",
   "human_runtime": {
-    "phase3_images": "NOT_BUILT",
-    "compose_engine_http": "NOT_RUN",
+    "phase3_images": "SIX_BUILT_7af276824aaf",
+    "compose_engine_http": "PASS_ACTUAL_CONTAINER_HTTP_SYNTHETIC_ENGINE_INPUTS",
     "kubernetes_rules_http": "NOT_RUN",
     "real_partner_integration": "PENDING",
     "phase3_issue_pr": "PENDING"

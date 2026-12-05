@@ -10,7 +10,7 @@ occur in batches per the user/partner agreement; no formal review is invented.
 | Source identity/metadata | contracts/verdict.py checks cited IDs, actual distinct referenced groups/platforms, snapshots/profile/idea/rubric/prompt/model metadata | OFFLINE_VERIFIED_BOOKKEEPING_NOT_SEMANTIC_EVIDENCE_AUDIT |
 | Exact thresholds and examples | Rational arithmetic; below/equal/above tests;70.5,69.8667,73.5 and73.0667 reproduced | OFFLINE_VERIFIED_SYNTHETIC |
 | Challenges | Unique IDs, supported citations, score cap1, confidence clamp, immutable baseline audit and replay tests | OFFLINE_VERIFIED; M3 persistence/runtime Phase4 |
-| Fourteen sensitivity scenarios |12 relative weights plus least-confident score±1, zero/100% redistribution, duplicate recompute, deterministic ties/clamps | OFFLINE_VERIFIED |
+| Fourteen sensitivity scenarios |12 relative weights plus least-confident scoreÂ±1, zero/100% redistribution, duplicate recompute, deterministic ties/clamps | OFFLINE_VERIFIED |
 | What-if minimum | Explicit at-most-two-field grid/cost/tie order, one/two-field minima, blocked and no-solution cases | OFFLINE_VERIFIED_IN_DECLARED_SPACE |
 | Real rule configuration | All3 goal presets, packaged JSON, read-only Compose/ConfigMap setup, readiness fails on invalid rules | STATIC/API_VERIFIED; HUMAN_RUNTIME_PENDING |
 | Internal HTTP contracts | /config,/verdict,/whatif input/output/safe409/422/503 checked in-process | OFFLINE_VERIFIED; CONTAINER_HTTP_PENDING |
@@ -26,3 +26,13 @@ engine HTTP smoke in Compose/K8s, preserve outputs and open the phase PR. Human
 snapshots are stored separately until project completion per user; no need to
 request repository image copying after every check. Existing ten queries unchanged.
 Stop at this phase gate. Phase4 has not started or been approved.
+
+Human Compose checkpoint2026-12-05: source7af276824aaf committed/pushed,
+six owned images built. Compose config passed; migrationExited0; gateway,
+profile,verdict,Postgres,Redis healthy, UI health starting at capture. Actual
+container HTTP smoke PASS:70.5GO/BORDERLINE,14scenarios,69.8667 weight case,
+73.5 improved total, thin abstention and whatifFOUND; configverdict-defaults-v1,
+model_calls0. Raw safe output phase-03-verdict-compose.json at
+2026-12-05T14:58:28.5744734Z. These are explicit synthetic engine checks, not
+real source/model evaluation. K8sConfigMap/HTTP and Phase3 issue/PR pending.
+Keep image tag7af276824aaf when committing evidence-only docs. No Phase4 approval.

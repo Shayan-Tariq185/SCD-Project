@@ -86,9 +86,11 @@ services:
       SCAFFOLD_MODE: "true"
       PROFILE_URL: http://profile:8000
       VERDICT_URL: http://verdict:8000
+      ORCHESTRATOR_URL: http://orchestrator:8000
     depends_on:
       profile: {condition: service_healthy}
       verdict: {condition: service_healthy}
+      orchestrator: {condition: service_healthy}
   ui:
     image: scd/ui:${SCD_TAG:?Set SCD_TAG}
     build: {context: ., dockerfile: services/ui/Dockerfile}
@@ -103,15 +105,22 @@ services:
       retries: 10
   orchestrator:
     <<: *backend
-    profiles: [member1-stubs]
     image: scd/orchestrator:${SCD_TAG:?Set SCD_TAG}
     build: {context: ., dockerfile: services/orchestrator/Dockerfile}
-    # 503 readiness is intentional until Phase4; excluded from thin startup.
+    environment:
+      <<: *app-env
+      WORKFLOW_MODE: replay
+      VERDICT_URL: http://verdict:8000
+      IDEATION_URL: http://ideation:8000
+    depends_on:
+      profile: {condition: service_healthy}
+      verdict: {condition: service_healthy}
+      ideation: {condition: service_healthy}
   ideation:
     <<: *backend
-    profiles: [member1-stubs]
     image: scd/ideation:${SCD_TAG:?Set SCD_TAG}
     build: {context: ., dockerfile: services/ideation/Dockerfile}
+    environment: {WORKFLOW_MODE: replay}
   # Partner inventory only: no implementation/Dockerfile supplied or full build claimed.
   scouts:
     profiles: [partner]

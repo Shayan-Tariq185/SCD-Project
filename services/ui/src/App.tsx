@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { api, ApiError, Idea, IdeaSnapshot, Profile, rememberSession, Run, Session, validProfile, validSession, validIdea, validIdeaSnapshot, validRun } from './api';
 import Preview from './Preview';
 import PendingWork from './PendingWork';
+import Workflows from './Workflows';
 
 const initial: Profile = { user_id: '', version: 0, skills: [], interests: [], hours_per_week: 10,
   weeks_available: 4, team_size: 2, compute: 'laptop', goal: 'portfolio' };
@@ -85,7 +86,7 @@ export default function App() {
     });
   }
   return <div className="shell">
-    <header><a className="brand" href="/">fieldnote<span> / idea lab</span></a><span className="phase">PHASE 02 · DEVELOPMENT</span></header>
+    <header><a className="brand" href="/">fieldnote<span> / idea lab</span></a><span className="phase">PHASE 04 · DEVELOPMENT</span></header>
     <section className="welcome"><p className="eyebrow">EVIDENCE BEFORE ENTHUSIASM</p><h1>A closer look starts here.</h1>
       <p>Save your skills and ideas. Explore how an evidence-backed decision will look.</p>
       <button className="secondary" onClick={() => setPreview(!preview)}>{preview ? 'Hide screen examples' : 'Explore screen examples'}</button></section>
@@ -111,16 +112,17 @@ export default function App() {
           <p>Total capacity: <strong>{profile.hours_per_week*profile.weeks_available*profile.team_size} hours</strong></p><button disabled={busy}>Save profile</button>
         </form><button className="secondary" disabled={busy} onClick={() => void perform(load)}>Reload saved data</button></section>}
       {(tab === 'Discover' || tab === 'Validate') && <section className="workbench"><h2>{tab === 'Discover' ? 'Find a gap worth working on' : 'Put an idea to the test'}</h2>
-        <p>{tab === 'Discover' ? 'Describe an area to explore.' : 'Describe the problem, customer and proposed solution.'} You can save drafts now. Retrieval and agent execution are pending.</p>
+        <p>{tab === 'Discover' ? 'Describe an area to explore.' : 'Describe the problem, customer and proposed solution.'} Save a draft here, then run the workflow below.</p>
         <form onSubmit={saveIdea}><label>Idea or search area<input required minLength={3} maxLength={200} value={title} onChange={e => setTitle(e.target.value)}/></label>
           <label>Description<textarea required minLength={10} maxLength={10000} value={description} onChange={e => setDescription(e.target.value)}/></label><button disabled={busy}>Save {editing ? 'new version' : 'draft'}</button></form>
         <button className="secondary" onClick={() => {setEditing(null); setTitle(''); setDescription('');}}>Start a different idea</button>
         {editing && <button disabled={busy || profile.version === 0} onClick={() => void perform(async () => {const run = await api<Run>('/runs', 'POST', {idea_id: editing.id, mode: tab.toLowerCase()}); if (!validRun(run)) throw new Error('Saved run response is invalid.'); await load(); setNotice(run.message);})}>Save pending run</button>}
-        <p className="empty">No live results yet. Use the screen examples below to inspect the future decision views.</p></section>}
+        <p className="empty">Live integration is pending. Replay runs below test the workflow with labelled synthetic data.</p></section>}
       {tab === 'History' && <section className="workbench"><h2>Your saved work</h2>{ideas.length === 0 && <p>No saved ideas yet. Start with Discover or Validate.</p>}
         {ideas.map(idea => <article key={idea.id}><h3>{idea.title} · v{idea.version}</h3><p>{idea.description}</p><div className="actions"><button className="secondary" onClick={() => {setEditing(idea); setTitle(idea.title); setDescription(idea.description); setTab('Validate');}}>Edit idea</button><button className="secondary" onClick={() => void perform(async () => {const result = await api<{items: IdeaSnapshot[]}>(`/ideas/${idea.id}/versions`); if (!Array.isArray(result.items) || !result.items.every(validIdeaSnapshot)) throw new Error('Version history response is invalid.'); setVersions(result.items);})}>View versions</button></div></article>)}
         {versions.length > 0 && <section aria-label="Idea versions"><h3>Version history</h3>{versions.map(v => <p key={v.id}>Version {v.idea_version}: {v.title} — {v.description}</p>)}</section>}
         <h3>Pending runs</h3>{runs.length === 0 ? <p>No runs saved.</p> : runs.map(run => <p key={run.id}>{run.state}: {run.message} <small>{run.id}</small></p>)}</section>}
+      {(tab === 'Discover' || tab === 'Validate' || tab === 'History') && <Workflows key={`${session.user_id}:${tab}`} profile={profile} kind={tab === 'History' ? 'history' : tab === 'Discover' ? 'discover' : 'validate'} title={title} description={description}/>}
       {tab === 'History' && <PendingWork runs={runs}/>}
     </>}
     {preview && <Preview />}

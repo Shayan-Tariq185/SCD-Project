@@ -142,3 +142,15 @@ synthetic engine checks, not actual model/evidence accuracy. Owned Phase3 code,
 offline checks, Compose and K8s internal engine/config checks complete. Remaining
 phase task: issue/PR/merge, with agreed batch review pending; real human
 calibration remains joint Phase6 work. No Phase4 approval or implementation.
+
+## Phase4 checkpoint (2026-12-05)
+
+Actual offline metadata: progress/phase-04-local-checks.json:107backend/19UI
+tests, Ruff, UI build, PowerShell parser, offline PostgreSQL DDL and wheel checks.
+Human Docker Linux mypy passed56sourcefiles after4annotation fixes. The checker
+image is not an application deployment image. No Phase4 runtime source tag,
+persistent migration, Compose/K8s workflow/browser or real model result supplied.
+Expected future raw summaries: phase-04-workflow-compose.json and
+phase-04-workflow-k8s.json, created only by successful human smoke runs. They use
+synthetic replay and are not live U1-U10 acceptance. Screenshots remain separately
+local per user. No screenshot copy/path or partner review is invented.

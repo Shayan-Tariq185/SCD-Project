@@ -15,7 +15,7 @@ New-Item -ItemType Directory -Path $scdGenerated -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $scdRoot 'k8s/base') -Destination (Join-Path $scdGenerated 'base') -Recurse
 $scdOverlay=Join-Path $scdGenerated overlay
 New-Item -ItemType Directory -Path $scdOverlay | Out-Null
-$scdImages=@('ui','gateway','profile','verdict') | ForEach-Object { @{name="scd/$_";newName="scd/$_";newTag=$Tag} }
+$scdImages=@('ui','gateway','profile','verdict','orchestrator','ideation') | ForEach-Object { @{name="scd/$_";newName="scd/$_";newTag=$Tag} }
 @{apiVersion='kustomize.config.k8s.io/v1beta1';kind='Kustomization';namespace='idea-validator';resources=@('../base');images=@($scdImages)} |
     ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $scdOverlay kustomization.yaml)
 $scdRendered=kubectl kustomize $scdOverlay

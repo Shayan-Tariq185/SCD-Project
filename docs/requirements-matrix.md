@@ -1,5 +1,12 @@
 # Requirements, ownership and evidence
 
+> Current Phase4 checkpoint2026-12-05: owned M3/M8/workflow UI are implemented
+> and offline checked (107backend/19UI; human Linux mypy56). Actual Phase4
+> Compose/K8s/browser and live U1-U10/model/M5/M13 integration remain pending.
+> Earlier phase-specific rows/logs are historical; use Phase4 checklist/gate for
+> current acceptance. PR9 merged; no Phase5 approval or fabricated partner review.
+
+
 Sources: D = `reference/Project (2).pdf` (Description, 6 pages); G =
 `reference/Project_Guide (1).pdf` (Guide, 8 pages); M = master guide section/phase.
 All 14 PDF pages and the entire master guide were read. Plans are not evidence of

@@ -56,3 +56,18 @@ pass. No ignore directives or Windows security changes. Arithmetic data and
 fixture reviewers are explicit synthetic tests, not real observations or human
 labels. No actual calibration/model quality measured. All Git/infra/deployment
 commands remain human-run; existing10query strings unchanged.
+
+## 2026-12-05 Phase4 authorized implementation
+
+User explicitly approved Phase4 following merged PR9. Assistant wrote typed
+workflow contracts, frozen app migration, durable ledger/state machine, bounded
+debate, live adapter proposal, replay, challenge/rescoring, SSE/UI, deployment
+definitions, tests, human smoke script and nine-section demo/handoff/runbook.
+Assistant ran bounded offline107backend/19UI tests, lint, UI build, SQL compilation,
+PowerShell syntax and local wheel checks. Human ran Docker Linux mypy; initial4
+annotation errors fixed and56files pass. Assistant did not run Git/GitHub, installs,
+Docker, Kubernetes, downloads, ingestion, training, hosted calls or persistent
+migrations. Dependency versions unchanged. Ten existing query strings unchanged.
+Replay evidence/scores/proposals are synthetic and never labelled human gold or
+real model accuracy. Actual partner live protocol/budgets/artifact/traces and
+human app runtime remain pending. Phase5 not started.

@@ -73,6 +73,104 @@
       "title": "Abstention",
       "type": "object"
     },
+    "AgentReply": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "enum": [
+            "demand",
+            "competition",
+            "feasibility",
+            "risk"
+          ],
+          "title": "Agent",
+          "type": "string"
+        },
+        "duplicate_product_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duplicate Product Id"
+        },
+        "duplicate_product_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duplicate Product Name"
+        },
+        "estimated_effort_hours": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Effort Hours"
+        },
+        "risk_blocker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Blocker"
+        },
+        "same_user_core_features": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Same User Core Features"
+        },
+        "scores": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/DimensionScore"
+              },
+              {
+                "$ref": "#/$defs/Abstention"
+              }
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "title": "Scores",
+          "type": "array"
+        }
+      },
+      "required": [
+        "agent",
+        "scores"
+      ],
+      "title": "AgentReply",
+      "type": "object"
+    },
     "Approval": {
       "additionalProperties": false,
       "properties": {
@@ -196,6 +294,47 @@
         "version"
       ],
       "title": "Budget",
+      "type": "object"
+    },
+    "Caps": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_usd": {
+          "const": 0,
+          "default": 0,
+          "title": "Cost Usd",
+          "type": "integer"
+        },
+        "pages": {
+          "default": 20,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Pages",
+          "type": "integer"
+        },
+        "requests": {
+          "default": 24,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Requests",
+          "type": "integer"
+        },
+        "steps": {
+          "default": 60,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Steps",
+          "type": "integer"
+        },
+        "tokens": {
+          "default": 20000,
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Tokens",
+          "type": "integer"
+        }
+      },
+      "title": "Caps",
       "type": "object"
     },
     "ChallengeAssessment": {
@@ -853,6 +992,37 @@
       "title": "Evidence",
       "type": "object"
     },
+    "Gap": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "problem": {
+          "maxLength": 2000,
+          "minLength": 3,
+          "title": "Problem",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "problem",
+        "evidence_ids"
+      ],
+      "title": "Gap",
+      "type": "object"
+    },
     "GateFacts": {
       "additionalProperties": false,
       "properties": {
@@ -1230,6 +1400,49 @@
       "title": "IdeaEdit",
       "type": "object"
     },
+    "IdeationInput": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 50,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/Gap"
+          },
+          "maxItems": 10,
+          "title": "Gaps",
+          "type": "array"
+        },
+        "profile": {
+          "$ref": "#/$defs/Profile"
+        },
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "rounds": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Rounds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "query",
+        "profile",
+        "gaps",
+        "evidence"
+      ],
+      "title": "IdeationInput",
+      "type": "object"
+    },
     "Objection": {
       "additionalProperties": false,
       "properties": {
@@ -1280,6 +1493,86 @@
         "reason"
       ],
       "title": "Objection",
+      "type": "object"
+    },
+    "PartnerCapabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Artifact Sha256"
+        },
+        "fine_tuned": {
+          "title": "Fine Tuned",
+          "type": "boolean"
+        },
+        "hosted_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hosted Model"
+        },
+        "mode": {
+          "enum": [
+            "live",
+            "replay"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt": {
+          "title": "Prompt",
+          "type": "string"
+        },
+        "protocol": {
+          "const": "m1-workflow-v1",
+          "default": "m1-workflow-v1",
+          "title": "Protocol",
+          "type": "string"
+        },
+        "reservation_protocol": {
+          "const": "claim-before-spend-v1",
+          "title": "Reservation Protocol",
+          "type": "string"
+        },
+        "rubric": {
+          "title": "Rubric",
+          "type": "string"
+        },
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "snapshot",
+        "rubric",
+        "prompt",
+        "model",
+        "fine_tuned",
+        "artifact_sha256",
+        "hosted_model",
+        "reservation_protocol"
+      ],
+      "title": "PartnerCapabilities",
       "type": "object"
     },
     "Profile": {
@@ -1453,6 +1746,49 @@
       "title": "ProfileEdit",
       "type": "object"
     },
+    "Proposal": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 5000,
+          "minLength": 10,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "gap_id": {
+          "title": "Gap Id",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 3,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "gap_id",
+        "evidence_ids"
+      ],
+      "title": "Proposal",
+      "type": "object"
+    },
     "Reservation": {
       "additionalProperties": false,
       "properties": {
@@ -1540,6 +1876,82 @@
         "idempotency_key"
       ],
       "title": "Reservation",
+      "type": "object"
+    },
+    "ReservationCredential": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "reservation_id": {
+          "title": "Reservation Id",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "token": {
+          "format": "password",
+          "title": "Token",
+          "type": "string",
+          "writeOnly": true
+        }
+      },
+      "required": [
+        "run_id",
+        "owner_id",
+        "operation_id",
+        "reservation_id",
+        "token"
+      ],
+      "title": "ReservationCredential",
+      "type": "object"
+    },
+    "ReservationSettlement": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "$ref": "#/$defs/Usage"
+        },
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "reservation_id": {
+          "title": "Reservation Id",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "token": {
+          "format": "password",
+          "title": "Token",
+          "type": "string",
+          "writeOnly": true
+        }
+      },
+      "required": [
+        "run_id",
+        "owner_id",
+        "operation_id",
+        "reservation_id",
+        "token",
+        "actual"
+      ],
+      "title": "ReservationSettlement",
       "type": "object"
     },
     "Run": {
@@ -1707,6 +2119,29 @@
         "mode"
       ],
       "title": "RunDraft",
+      "type": "object"
+    },
+    "SearchReply": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 50,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "snapshot": {
+          "title": "Snapshot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot",
+        "evidence"
+      ],
+      "title": "SearchReply",
       "type": "object"
     },
     "SensitivityScenario": {
@@ -2698,6 +3133,231 @@
         "requires_rescoring"
       ],
       "title": "WhatIfSuggestion",
+      "type": "object"
+    },
+    "WorkflowAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "maxLength": 2000,
+          "minLength": 2,
+          "title": "Answer",
+          "type": "string"
+        },
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "question_id": {
+          "title": "Question Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_version",
+        "question_id",
+        "answer"
+      ],
+      "title": "WorkflowAnswer",
+      "type": "object"
+    },
+    "WorkflowApproval": {
+      "additionalProperties": false,
+      "properties": {
+        "approval_id": {
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "declined"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "expected_version",
+        "approval_id",
+        "decision"
+      ],
+      "title": "WorkflowApproval",
+      "type": "object"
+    },
+    "WorkflowCancel": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "expected_version"
+      ],
+      "title": "WorkflowCancel",
+      "type": "object"
+    },
+    "WorkflowRevision": {
+      "additionalProperties": false,
+      "properties": {
+        "caps": {
+          "$ref": "#/$defs/Caps"
+        },
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "source_run_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Source Run Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 2000,
+          "minLength": 5,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_version",
+        "source_run_id",
+        "text"
+      ],
+      "title": "WorkflowRevision",
+      "type": "object"
+    },
+    "WorkflowStart": {
+      "additionalProperties": false,
+      "properties": {
+        "caps": {
+          "$ref": "#/$defs/Caps"
+        },
+        "customer": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 2,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Customer"
+        },
+        "debate_rounds": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Debate Rounds",
+          "type": "integer"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 10000,
+              "minLength": 10,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "idea_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Idea Id"
+        },
+        "idea_version": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Idea Version"
+        },
+        "profile_version": {
+          "minimum": 1,
+          "title": "Profile Version",
+          "type": "integer"
+        },
+        "query": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 3,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Query"
+        },
+        "seed_run_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed Run Id"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 3,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "required": [
+        "profile_version"
+      ],
+      "title": "WorkflowStart",
       "type": "object"
     }
   },

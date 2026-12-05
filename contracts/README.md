@@ -29,3 +29,9 @@ compatible; missing score dimensions become explicit abstentions. See
 [Phase3 handoff](../docs/handoffs/member-1-phase-03.md) for strict metadata/source
 bookkeeping and pending partner acknowledgement. Generated schema is not a
 substitute for semantic evidence review or actual model evaluation.
+
+Phase4 adds workflows.py to canonical export: starts/clarification/approval,
+exact four-agent/six-dimension mapping, capabilities, gaps/proposals and scoped
+reservation receipts. Protocol m1-workflow-v1 is proposed to the partner, awaiting
+acknowledgement. Existing draft routes remain compatible. See
+[Phase4 handoff](../docs/handoffs/member-1-phase-04.md).

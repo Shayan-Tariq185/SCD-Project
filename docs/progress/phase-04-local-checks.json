@@ -1,0 +1,66 @@
+{
+  "phase": 4,
+  "date": "2026-12-05",
+  "timezone": "Asia/Karachi",
+  "status": "LOCAL_CHECKS_PASSED_AWAITING_RUNTIME_AND_LIVE_INTEGRATION",
+  "backend_pytest": {
+    "passed": 107,
+    "duration_seconds": 29.21,
+    "kind": "offline_ephemeral_sqlite_and_explicit_providers"
+  },
+  "ui_vitest": {
+    "passed": 19,
+    "files": 3
+  },
+  "ruff": "PASS",
+  "typescript_production_ui_build": "PASS",
+  "powershell_parse_errors": 0,
+  "migration_postgresql_ddl_offline": "PASS",
+  "linux_mypy": {
+    "status": "PASS",
+    "source_files": 56,
+    "executor": "human Docker",
+    "initial_annotation_errors": 4,
+    "image_manifest": "sha256:75349f63216b3cd239547de4c00bac59322880fba3ac1c1bbdb86dbf8b9a6f59"
+  },
+  "wheel": {
+    "name": "scd_idea_validator-0.1.0-py3-none-any.whl",
+    "sha256": "4bfa72ff3b2b26db29db03b17fec17680b4260d0196f3da102ea2b4679b8573f",
+    "phase4_modules_verified": true
+  },
+  "warnings": [
+    "Existing Starlette/httpx TestClient deprecation; non-failing"
+  ],
+  "human_application_runtime": {
+    "source_commit": null,
+    "image_tag": null,
+    "compose": "NOT_RUN",
+    "kubernetes": "NOT_RUN",
+    "persistent_migration": "NOT_RUN",
+    "browser": "NOT_RUN"
+  },
+  "live_partner_integration": "PENDING",
+  "actual_hosted_model_calls_by_assistant": 0,
+  "screenshots": "User saves separately; final repository copy deferred",
+  "remaining": [
+    "Human image/migration/Compose/Kubernetes/browser checks",
+    "Partner protocol acknowledgement and M5 enforcement",
+    "Real evidence, trained model artifact, critic and M13 traces/U1-U10",
+    "Deferred partner PR review",
+    "Phase4 issue/PR/merge",
+    "Explicit later Phase5 approval"
+  ],
+  "backend_source_file_sha256": {
+    "contracts/workflows.py": "ebb82157d43c2a17f9ed9f14abb006b256c2a6453925bc9934d087e90df0fd5a",
+    "scd_shared/workflow_models.py": "7ae0fe7af7b308927fd9195b540896046e7d308596a5b740e7070f1bafc0e51f",
+    "services/ideation/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "services/ideation/src/debate.py": "dde8db4aabb2a8427a009f5512ee338d8c7d377b5a37dd7a68368a65f1af6afa",
+    "services/ideation/src/main.py": "dac30157903270b129bd4cb17284767ab348e4b596df90012509f79bf9a4a4d4",
+    "services/orchestrator/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "services/orchestrator/src/engine.py": "07072b558ececd81fb4d9d1387ad3b191e96d13cd6c7e390c86a5d8185ea854d",
+    "services/orchestrator/src/main.py": "22aa39184b97cdfcf2594dca49fc2ebeb29933ca6c54ee09ce164216fe6aa400",
+    "services/orchestrator/src/providers.py": "f1f0563e35010041884e43d3990a2407bd315a54abadec255e3829916172fbb9",
+    "services/orchestrator/src/store.py": "406760c64dddd45bcc8ab566070b211f3604a51a56b2ac0e2d004fe2bd9af4dd",
+    "services/profile/migrations/versions/0003_workflows.py": "2874f875dd2ff097c65501b0ff07449d0707d72b5ca8d89e069f43b2d0d54545"
+  }
+}

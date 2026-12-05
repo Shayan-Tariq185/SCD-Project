@@ -53,7 +53,8 @@ def test_kb_and_scorer_unready_without_dependencies(monkeypatch) -> None:
     assert scorer_ready.json()["ready"] is False
 
 
-def test_member2_stub_endpoints_and_schema_validation() -> None:
+def test_member2_stub_endpoints_and_schema_validation(monkeypatch) -> None:
+    monkeypatch.setenv("FIXTURE_MODE", "true")
     scouts_client = TestClient(scouts_app)
     assert scouts_client.post("/scout", json={"sources": ["github"], "query": "cli"}).status_code == 200
     assert scouts_client.post("/scout", json={"sources": [], "query": "cli"}).status_code == 422

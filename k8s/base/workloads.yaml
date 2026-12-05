@@ -549,6 +549,27 @@
               },
               "periodSeconds": 5,
               "timeoutSeconds": 6
+            },
+            "env": [
+              {
+                "name": "VERDICT_CONFIG_PATH",
+                "value": "/etc/scd-verdict/verdict.json"
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "verdict-rules",
+                "mountPath": "/etc/scd-verdict",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "verdict-rules",
+            "configMap": {
+              "name": "verdict-rules"
             }
           }
         ]

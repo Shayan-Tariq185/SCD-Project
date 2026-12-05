@@ -53,3 +53,9 @@ HTTPS plus DNS is allowed; other application units have only necessary internal
 access. Build/training/import egress is a separate documented provisioning route.
 Kubernetes includes ingress, gateway HPA, config, secrets, PVCs, CronJobs, evaluation
 and import Jobs. Resource requests remain unmeasured, never represented as tested.
+
+Phase3 checkpoint: M11 verdict now has real pure /verdict and /whatif plus /config,
+versioned packaged/read-only ConfigMap rules and synthetic HTTP smoke. It remains
+one separately deployable image on8000, no model or outbound/database dependency.
+M3/M8 are still skeletons pending Phase4 approval. Calibration CLI is offline
+code under eval/verdict, not a new deployed application service or model artifact.

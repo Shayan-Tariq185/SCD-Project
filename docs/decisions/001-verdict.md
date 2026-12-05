@@ -42,3 +42,8 @@ score-only results are provisional. Evidence/risk blockers need actual new facts
 Cost: more tests and audit metadata; no accuracy or stability measured yet.
 Verification: Phase 3 gate/threshold/sensitivity/idempotency tests; Phase 6 human
 calibration on tuning and untouched holdout. AI drafted; human acceptance pending.
+
+Phase3 refinement: implemented policy is ADR005. Exact rational arithmetic,
+explicit completeness/unknown-fact abstention, zero-weight redistribution and
+at-most-two-field minimum grid are documented there. Configuration/package/API
+and synthetic tests exist; no real calibration or human ADR acceptance invented.

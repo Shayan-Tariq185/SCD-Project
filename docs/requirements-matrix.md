@@ -98,3 +98,16 @@ product acceptance still needs later-phase integrations.
 
 Phase1 PR5 merged per user and sync output6a9a121. Partner formal review/CI remains
 pending; Phase2 transition explicitly authorized. Ten existing queries unchanged.
+
+## Phase3 checkpoint2026-12-05
+
+M11 now implements ordered gates, confidence/threshold/floor rules, exact
+arithmetic, supported objection adjustments,14 sensitivity scenarios and a
+bounded two-field minimum what-if. Internal HTTP/config contracts and proposed
+server presets/ConfigMap are implemented; full88tests and human Linux mypy49files
+pass. This supersedes earlier M11 NOT_STARTED implementation entries, but new
+container HTTP/ConfigMap deployment remains unverified until human outputs.
+Calibration CLI exists with provenance/split guards and synthetic tests; real
+before/after human matrices and holdout are still pending joint work. Full U2?U10
+live journeys remain Phase4/6; no model results/accuracy or final UI claimed.
+Existing ten search queries unchanged. No Phase4 transition approval.

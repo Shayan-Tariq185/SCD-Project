@@ -111,3 +111,34 @@ was changed. One genuine annotation error was corrected without suppression;
 human commit/push into open PR7. Earlier 'mypy pending' entries are superseded
 by this observed result. Partner batch reviews/live cache producers remain
 pending; screenshot copying deferred per user; no Phase3 authorization.
+
+Phase3 (2026-12-05): actual offline check metadata in
+../progress/phase-03-local-checks.json; arithmetic results in
+phase-03-engine-examples.json are SYNTHETIC UNIT TESTS, not real source/model
+observations or measured accuracy. Human final Linux mypy49files pass after
+an earlier6-error run. Application image/source SHA and actual HTTP smoke are
+pending. Planned targets: phase-03-verdict-compose.json/png,
+phase-03-verdict-k8s.json/png, phase-03-configmap.png. Screenshots are saved
+outside the repository per user and copied at completion; do not invent paths,
+capture times, reviews or raw independent labels.
+
+Human Compose checkpoint2026-12-05: source7af276824aaf committed/pushed,
+six owned images built. Compose config passed; migrationExited0; gateway,
+profile,verdict,Postgres,Redis healthy, UI health starting at capture. Actual
+container HTTP smoke PASS:70.5GO/BORDERLINE,14scenarios,69.8667 weight case,
+73.5 improved total, thin abstention and whatifFOUND; configverdict-defaults-v1,
+model_calls0. Raw safe output phase-03-verdict-compose.json at
+2026-12-05T14:58:28.5744734Z. These are explicit synthetic engine checks, not
+real source/model evaluation. K8sConfigMap/HTTP and Phase3 issue/PR pending.
+Keep image tag7af276824aaf when committing evidence-only docs. No Phase4 approval.
+
+Final scoped Phase3 runtime checkpoint2026-12-05: actual7af276824aaf image
+load/render/server dry-run/staged apply, verdict-rulesConfigMap creation,
+migrate-app-7af276824aaf-20261205200219 Complete, six thin podsReady and2GiPVCBound
+observed. Actual pod HTTP smoke passed70.5GO/BORDERLINE,14scenarios,69.8667,
+73.5, thin abstention and whatifFOUND; configverdict-defaults-v1, model_calls0.
+Raw result phase-03-verdict-k8s.json, metadata phase-03-k8s.json. These remain
+synthetic engine checks, not actual model/evidence accuracy. Owned Phase3 code,
+offline checks, Compose and K8s internal engine/config checks complete. Remaining
+phase task: issue/PR/merge, with agreed batch review pending; real human
+calibration remains joint Phase6 work. No Phase4 approval or implementation.

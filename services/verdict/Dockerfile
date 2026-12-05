@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir setuptools==84.2.1 wheel==0.48.0
 COPY pyproject.toml README.md ./
 COPY contracts/ contracts/
 COPY scd_shared/ scd_shared/
+COPY eval/ eval/
 COPY services/__init__.py services/__init__.py
 COPY services/verdict/ services/verdict/
 RUN pip wheel --no-deps --no-build-isolation --wheel-dir /wheels .

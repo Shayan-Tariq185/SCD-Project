@@ -12,7 +12,7 @@ dependencies = []
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["contracts*", "scd_shared*", "services*", "eval*"]
+include = ["contracts*", "scd_shared*", "services*", "eval*", "jobs*"]
 exclude = ["services.ui*", "tests*"]
 
 [tool.setuptools.package-data]
@@ -33,6 +33,24 @@ select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.mypy]
 python_version = "3.12"
-files = ["contracts", "scd_shared", "services/gateway", "services/profile", "services/verdict", "services/orchestrator", "services/ideation", "eval/verdict"]
+files = [
+  "contracts",
+  "scd_shared",
+  "services/gateway",
+  "services/profile",
+  "services/verdict",
+  "services/orchestrator",
+  "services/ideation",
+  "services/scouts",
+  "services/tools",
+  "services/kb",
+  "services/analyst",
+  "services/validators",
+  "services/scorer",
+  "services/critic",
+  "services/agentops",
+  "eval/verdict",
+  "jobs",
+]
 check_untyped_defs = true
 ignore_missing_imports = true

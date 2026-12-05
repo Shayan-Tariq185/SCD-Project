@@ -10,7 +10,7 @@ occur in batches per the user/partner agreement; no formal review is invented.
 | Source identity/metadata | contracts/verdict.py checks cited IDs, actual distinct referenced groups/platforms, snapshots/profile/idea/rubric/prompt/model metadata | OFFLINE_VERIFIED_BOOKKEEPING_NOT_SEMANTIC_EVIDENCE_AUDIT |
 | Exact thresholds and examples | Rational arithmetic; below/equal/above tests;70.5,69.8667,73.5 and73.0667 reproduced | OFFLINE_VERIFIED_SYNTHETIC |
 | Challenges | Unique IDs, supported citations, score cap1, confidence clamp, immutable baseline audit and replay tests | OFFLINE_VERIFIED; M3 persistence/runtime Phase4 |
-| Fourteen sensitivity scenarios |12 relative weights plus least-confident scoreÂ±1, zero/100% redistribution, duplicate recompute, deterministic ties/clamps | OFFLINE_VERIFIED |
+| Fourteen sensitivity scenarios |12 relative weights plus least-confident scoreÃ‚Â±1, zero/100% redistribution, duplicate recompute, deterministic ties/clamps | OFFLINE_VERIFIED |
 | What-if minimum | Explicit at-most-two-field grid/cost/tie order, one/two-field minima, blocked and no-solution cases | OFFLINE_VERIFIED_IN_DECLARED_SPACE |
 | Real rule configuration | All3 goal presets, packaged JSON, read-only Compose/ConfigMap setup, readiness fails on invalid rules | STATIC/API_VERIFIED; HUMAN_RUNTIME_PENDING |
 | Internal HTTP contracts | /config,/verdict,/whatif input/output/safe409/422/503 checked in-process | OFFLINE_VERIFIED; CONTAINER_HTTP_PENDING |
@@ -36,3 +36,14 @@ model_calls0. Raw safe output phase-03-verdict-compose.json at
 2026-12-05T14:58:28.5744734Z. These are explicit synthetic engine checks, not
 real source/model evaluation. K8sConfigMap/HTTP and Phase3 issue/PR pending.
 Keep image tag7af276824aaf when committing evidence-only docs. No Phase4 approval.
+
+Final scoped Phase3 runtime checkpoint2026-12-05: actual7af276824aaf image
+load/render/server dry-run/staged apply, verdict-rulesConfigMap creation,
+migrate-app-7af276824aaf-20261205200219 Complete, six thin podsReady and2GiPVCBound
+observed. Actual pod HTTP smoke passed70.5GO/BORDERLINE,14scenarios,69.8667,
+73.5, thin abstention and whatifFOUND; configverdict-defaults-v1, model_calls0.
+Raw result phase-03-verdict-k8s.json, metadata phase-03-k8s.json. These remain
+synthetic engine checks, not actual model/evidence accuracy. Owned Phase3 code,
+offline checks, Compose and K8s internal engine/config checks complete. Remaining
+phase task: issue/PR/merge, with agreed batch review pending; real human
+calibration remains joint Phase6 work. No Phase4 approval or implementation.

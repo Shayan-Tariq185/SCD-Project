@@ -13,7 +13,7 @@ until project completion. No Phase4 approval.
 | 0 | APPROVED_WITH_GAPS | Earlier named partner/provenance gaps carried forward |
 | 1 | APPROVED_WITH_GAPS | Owned thin runtime verified; PR5 merged; partner CI/reviews pending |
 | 2 | APPROVED_WITH_GAPS | Accounts/persistence/Compose/K8s/browser checked; Linux mypy39 passed; PR7 merged; live cache producers/batch review pending |
-| 3 | AWAITING_USER_VERIFICATION | Engine/calibration harness ready;88tests, lint, human Linux mypy49, package/static checks pass; new container HTTP/ConfigMap checks and PR pending |
+| 3 | AWAITING_USER_VERIFICATION | Engine/calibration harness ready;88tests, lint, human Linux mypy49, package/static checks pass; Compose/K8s engine/config checks passed; phase issue/PR pending |
 | 4 | NOT_STARTED | Agent execution, durable budget/resume and real integration await approval |
 | 5 | NOT_STARTED | Thin deployment exists; full Jenkins/platform integration pending |
 | 6 | NOT_STARTED | Genuine joint evaluation/holdout/full-system acceptance pending |
@@ -404,3 +404,14 @@ model_calls0. Raw safe output phase-03-verdict-compose.json at
 2026-12-05T14:58:28.5744734Z. These are explicit synthetic engine checks, not
 real source/model evaluation. K8sConfigMap/HTTP and Phase3 issue/PR pending.
 Keep image tag7af276824aaf when committing evidence-only docs. No Phase4 approval.
+
+Final scoped Phase3 runtime checkpoint2026-12-05: actual7af276824aaf image
+load/render/server dry-run/staged apply, verdict-rulesConfigMap creation,
+migrate-app-7af276824aaf-20261205200219 Complete, six thin podsReady and2GiPVCBound
+observed. Actual pod HTTP smoke passed70.5GO/BORDERLINE,14scenarios,69.8667,
+73.5, thin abstention and whatifFOUND; configverdict-defaults-v1, model_calls0.
+Raw result phase-03-verdict-k8s.json, metadata phase-03-k8s.json. These remain
+synthetic engine checks, not actual model/evidence accuracy. Owned Phase3 code,
+offline checks, Compose and K8s internal engine/config checks complete. Remaining
+phase task: issue/PR/merge, with agreed batch review pending; real human
+calibration remains joint Phase6 work. No Phase4 approval or implementation.

@@ -33,7 +33,7 @@
   "human_runtime": {
     "phase3_images": "SIX_BUILT_7af276824aaf",
     "compose_engine_http": "PASS_ACTUAL_CONTAINER_HTTP_SYNTHETIC_ENGINE_INPUTS",
-    "kubernetes_rules_http": "NOT_RUN",
+    "kubernetes_rules_http": "PASS_SERVER_VALIDATION_CONFIGMAP_MIGRATION_ROLLOUT_AND_CONTAINER_HTTP",
     "real_partner_integration": "PENDING",
     "phase3_issue_pr": "PENDING"
   },

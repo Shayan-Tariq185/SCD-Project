@@ -42,3 +42,14 @@ model_calls0. Raw safe output phase-03-verdict-compose.json at
 2026-12-05T14:58:28.5744734Z. These are explicit synthetic engine checks, not
 real source/model evaluation. K8sConfigMap/HTTP and Phase3 issue/PR pending.
 Keep image tag7af276824aaf when committing evidence-only docs. No Phase4 approval.
+
+Final scoped Phase3 runtime checkpoint2026-12-05: actual7af276824aaf image
+load/render/server dry-run/staged apply, verdict-rulesConfigMap creation,
+migrate-app-7af276824aaf-20261205200219 Complete, six thin podsReady and2GiPVCBound
+observed. Actual pod HTTP smoke passed70.5GO/BORDERLINE,14scenarios,69.8667,
+73.5, thin abstention and whatifFOUND; configverdict-defaults-v1, model_calls0.
+Raw result phase-03-verdict-k8s.json, metadata phase-03-k8s.json. These remain
+synthetic engine checks, not actual model/evidence accuracy. Owned Phase3 code,
+offline checks, Compose and K8s internal engine/config checks complete. Remaining
+phase task: issue/PR/merge, with agreed batch review pending; real human
+calibration remains joint Phase6 work. No Phase4 approval or implementation.

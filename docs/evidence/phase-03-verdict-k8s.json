@@ -1,0 +1,18 @@
+{
+    "status":  "PASS",
+    "phase":  3,
+    "engine":  "m11-v1",
+    "kind":  "SYNTHETIC_ENGINE_HTTP_SMOKE_NOT_REAL_EVIDENCE_EVALUATION",
+    "baseline_score":  70.5,
+    "baseline_verdict":  "GO",
+    "baseline_stability":  "BORDERLINE",
+    "feasibility_minus20_score":  69.86666666666666,
+    "competition_plus1_score":  73.5,
+    "sensitivity_scenarios":  14,
+    "thin_evidence":  "INSUFFICIENT_EVIDENCE",
+    "whatif":  "FOUND",
+    "config_version":  "verdict-defaults-v1",
+    "model_calls":  0,
+    "target":  "k8s",
+    "timestamp":  "2026-12-05T15:03:44.9206350Z"
+}

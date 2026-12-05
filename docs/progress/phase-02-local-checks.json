@@ -47,13 +47,15 @@
     "compose_accounts_restart": "PASS_HTTP_SUMMARY_AND_RESTART_SCREENSHOTS",
     "browser_relogin_E12": "USER_SUPPLIED_SIGNED_IN_PROFILE_SCREENSHOT_VERSION_2_CAPACITY_80_AFTER_RELOGIN_INSTRUCTIONS",
     "kubernetes_phase2": "NOT_RUN",
-    "actual_partner_ci_review": "PENDING"
+    "actual_partner_ci_review": "PENDING",
+    "browser_idea_versions": "PASS_CORRECTED_V1_V2_VISIBLE",
+    "browser_saved_conversation": "PASS_VERSION_2_REPLY_VISIBLE"
   },
   "cache_limit": "Trusted adapter and fixture hit/version tests only; live retrieval/verdict producers unavailable",
   "approval_limit": "Owned durable decisions tested with trusted seeded records; no real budget reservation or agent execution",
   "phase3": "NOT_AUTHORIZED_NOT_STARTED",
   "ui_history_label_fix": {
-    "status": "OFFLINE_PASS_RUNTIME_REBUILD_PENDING",
+    "status": "OFFLINE_PASS_AND_CORRECTED_BROWSER_SCREENSHOT",
     "cause": "Snapshot record version is always 1; displayed idea_version instead",
     "regression_test": "Two immutable snapshots with record version 1 display idea revisions 1 and 2"
   }

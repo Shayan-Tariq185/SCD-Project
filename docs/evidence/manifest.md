@@ -65,3 +65,18 @@ retained profile and conversation with no intervening save. Actual safe result
 is docs/evidence/phase-02-http.json (2026-12-05T11:49:02.1816927Z).
 No model calls. Browser refresh/re-login E12, Phase2 K8s, Python type-check,
 partner CI/review and Phase2 PR still pending. No Phase3 approval.
+
+Browser follow-up 2026-12-05: corrected UI screenshot shows idea history
+Version1 and Version2 with original/reduced-scope descriptions. Subsequent
+Pending work screenshot shows stored clarification version2 and the supplied
+80-hour-team/small-MVP reply. CLARIFYING/no execution and no pending approvals
+are expected. Chat screenshots inspected; local image files not inferred.
+Phase2 K8s update, Python type check and partner CI/review/PR remain pending.
+Application history fix was committed/pushed as2ec7f49 per supplied terminal;
+retain that source image tag when committing evidence-only documentation.
+
+Screenshot storage preference confirmed by user: captures are being saved in a
+separate local laptop folder and will be copied into repository evidence at
+project completion. Mark saved externally per user / pending repository copy;
+no need to request copies after every check. Original files/paths not inspected.
+K8s resumed2026-12-05: node scd Ready on1.37.0; phase2 update not yet applied.

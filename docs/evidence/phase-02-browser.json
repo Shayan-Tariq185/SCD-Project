@@ -8,9 +8,18 @@
     "hours_per_person_per_week": 10,
     "weeks_available": 4,
     "team_size": 2,
-    "total_capacity_hours": 80
+    "total_capacity_hours": 80,
+    "idea_history_versions": [
+      1,
+      2
+    ],
+    "conversation_version": 2,
+    "saved_clarification_visible": true,
+    "run_state": "CLARIFYING",
+    "approval_requests": "No pending approval requests"
   },
-  "limit": "Screenshot establishes visible restored profile; intermediate refresh/logout/login actions are not independently recorded. Local image file not confirmed.",
-  "idea_history_and_conversation_browser": "IDEA_V2_AND_BOTH_DESCRIPTIONS_OBSERVED_HISTORY_LABEL_BUG_FIXED_IN_SOURCE; CONVERSATION_NOT_YET_SHOWN",
-  "kubernetes_phase2": "PENDING"
+  "limit": "Screenshots inspected in chat. Refresh steps are user-supplied context, not independently recorded. Local image files require separate confirmation.",
+  "idea_history_and_conversation_browser": "PASS_USER_SUPPLIED_SCREENSHOTS_AFTER_REFRESH_CHECK_INSTRUCTIONS",
+  "kubernetes_phase2": "PENDING",
+  "ui_history_label_fix": "CORRECTED_VERSION_1_AND_VERSION_2_OBSERVED_IN_BROWSER"
 }

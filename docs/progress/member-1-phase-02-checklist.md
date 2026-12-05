@@ -50,3 +50,12 @@ instead of idea_version; corrected App/API types and added regression test.
 16 UI tests, TypeScript and production build pass. Backend/data unchanged;
 existing saved snapshots need no edits or migration. Updated UI image/browser
 verification pending. Conversation restoration not visible in this screenshot.
+
+Browser follow-up 2026-12-05: corrected UI screenshot shows idea history
+Version1 and Version2 with original/reduced-scope descriptions. Subsequent
+Pending work screenshot shows stored clarification version2 and the supplied
+80-hour-team/small-MVP reply. CLARIFYING/no execution and no pending approvals
+are expected. Chat screenshots inspected; local image files not inferred.
+Phase2 K8s update, Python type check and partner CI/review/PR remain pending.
+Application history fix was committed/pushed as2ec7f49 per supplied terminal;
+retain that source image tag when committing evidence-only documentation.

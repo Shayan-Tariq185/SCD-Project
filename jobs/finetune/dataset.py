@@ -76,7 +76,6 @@ def grouped_split(
 
     train_ids = set(idea_ids[:n_train])
     val_ids = set(idea_ids[n_train : n_train + n_val])
-    test_ids = set(idea_ids[n_train + n_val :])
 
     splits: dict[str, list[DatasetRow]] = {"train": [], "validation": [], "test": []}
     for gid, group_rows in by_idea.items():

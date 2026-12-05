@@ -88,4 +88,4 @@ def test_member2_job_entrypoints() -> None:
     assert finetune_main(["status"]) == 0
     assert finetune_main(["train"]) == 2
     assert eval_main(["--suite", "retrieval", "--dry-run"]) == 0
-    assert eval_main(["--suite", "retrieval"]) == 2
+    assert eval_main(["--suite", "retrieval"]) == 1

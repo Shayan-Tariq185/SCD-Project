@@ -5,6 +5,7 @@ import os
 from contracts.models import Evidence, Nonempty, Profile, WireModel
 from scd_shared.readiness import check_http
 from scd_shared.runtime import make_app
+from services.validators.src.agents import run_parallel_validation
 
 
 class ValidateRequest(WireModel):
@@ -31,10 +32,19 @@ app = make_app("validators", ready)
 
 @app.post("/validate")
 async def validate_idea(payload: ValidateRequest) -> dict[str, object]:
-    """Phase 1 development fixture stub; 4 concurrent M9 agents arrive in Phase 5."""
-    return {
-        "fixture": True,
-        "status": "SYNTHETIC_FIXTURE",
-        "run_id": payload.run_id,
-        "agent_replies": [],
-    }
+    if os.getenv("FIXTURE_MODE", "false").lower() == "true" and not payload.evidence:
+        return {
+            "fixture": True,
+            "status": "SYNTHETIC_FIXTURE",
+            "run_id": payload.run_id,
+            "agent_replies": [],
+        }
+
+    result = await run_parallel_validation(
+        run_id=payload.run_id,
+        idea_title=payload.idea_title,
+        idea_description=payload.idea_description,
+        profile=payload.profile,
+        evidence=payload.evidence,
+    )
+    return {"fixture": False, "status": "OK", **result}

@@ -1,29 +1,28 @@
 # Member 1 persistent progress
 
 Updated: 2026-12-05 (Asia/Karachi).
-Current phase: **3**. Status: **AWAITING_USER_VERIFICATION**.
-User explicitly approved Phase3. PR7 merged per user; supplied sync verifies
-member-1/dev89e5d86. Partner agrees to delayed batch PR review per user; no actual
-review is invented. Main protected, dev intentionally unprotected. Ten existing
-AI-assisted queries unchanged. Screenshots stay in user's separate local folder
-until project completion. No Phase4 approval.
+Current phase: **4**. Status: **LOCAL_CHECKS_PASSED_AWAITING_RUNTIME_AND_LIVE_INTEGRATION**.
+User explicitly approved Phase4 after the supplied PR9 merged screenshot. Human fetch/merge reported already up to date; source e38a4b0 was pushed. Main protected, dev intentionally
+unprotected; agreed deferred partner batch review remains pending. Existing ten
+AI-assisted query strings unchanged. Screenshots remain in the separate local
+folder until final copy. No Phase5 approval.
 
 | Phase | Current status | Actual result / dependency |
 |---|---|---|
-| 0 | APPROVED_WITH_GAPS | Earlier named partner/provenance gaps carried forward |
-| 1 | APPROVED_WITH_GAPS | Owned thin runtime verified; PR5 merged; partner CI/reviews pending |
-| 2 | APPROVED_WITH_GAPS | Accounts/persistence/Compose/K8s/browser checked; Linux mypy39 passed; PR7 merged; live cache producers/batch review pending |
-| 3 | AWAITING_USER_VERIFICATION | Engine/calibration harness ready;88tests, lint, human Linux mypy49, package/static checks pass; Compose/K8s engine/config checks passed; phase issue/PR pending |
-| 4 | NOT_STARTED | Agent execution, durable budget/resume and real integration await approval |
-| 5 | NOT_STARTED | Thin deployment exists; full Jenkins/platform integration pending |
-| 6 | NOT_STARTED | Genuine joint evaluation/holdout/full-system acceptance pending |
-| 7 | NOT_STARTED | Final report/demo/release pending |
+| 0 | APPROVED_WITH_GAPS | Source/environment/query evidence recorded; partner gaps carried |
+| 1 | APPROVED_WITH_GAPS | Owned thin runtime verified; PR5 merged; partner CI/review pending |
+| 2 | APPROVED_WITH_GAPS | Accounts/persistence/Compose/K8s/browser and Linux mypy39; PR7 merged |
+| 3 | APPROVED_WITH_GAPS | M11/calibration tools;88tests, mypy49, Compose/K8s synthetic engine checks; PR9 merged |
+| 4 | LOCAL_CHECKS_PASSED_AWAITING_RUNTIME_AND_LIVE_INTEGRATION | M3/M8 and UI;107backend/19UI tests, lint, build, human mypy56; Compose/K8s migration/rollout/HTTP/restart replay and Compose browser passed; K8s browser also passed; independent SSE/policy tests and real partner integration remain pending |
+| 5 | NOT_STARTED | Jenkins/full platform integration needs separate approval |
+| 6 | NOT_STARTED | Genuine joint evaluation/calibration/holdout acceptance |
+| 7 | NOT_STARTED | Final report/demo/release |
 
-Current references: [Phase3 checklist](member-1-phase-03-checklist.md),
-[gate review](phase-03-gate-review.md), [runbook](../phase-3-runbook.md),
-[handoff](../handoffs/member-1-phase-03.md), [demo](../demo/member-1/phase-03.md).
-Historical entries below preserve earlier pending states; this header/latest
-phase checklist define current status. No retrospective review/evidence invented.
+Current references: [Phase4 checklist](member-1-phase-04-checklist.md),
+[gate review](phase-04-gate-review.md), [runbook](../phase-4-runbook.md),
+[handoff](../handoffs/member-1-phase-04.md), [demo](../demo/member-1/phase-04.md).
+Earlier historical entries preserve their then-current status; this header and
+latest checklist define current status. No retrospective evidence/review invented.
 
 ## Historical log (preserved)
 

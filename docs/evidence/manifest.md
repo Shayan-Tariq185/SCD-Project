@@ -142,3 +142,69 @@ synthetic engine checks, not actual model/evidence accuracy. Owned Phase3 code,
 offline checks, Compose and K8s internal engine/config checks complete. Remaining
 phase task: issue/PR/merge, with agreed batch review pending; real human
 calibration remains joint Phase6 work. No Phase4 approval or implementation.
+
+## Phase4 checkpoint (2026-12-05)
+
+Actual offline metadata: progress/phase-04-local-checks.json:107backend/19UI
+tests, Ruff, UI build, PowerShell parser, offline PostgreSQL DDL and wheel checks.
+Human Docker Linux mypy passed56sourcefiles after4annotation fixes. The checker
+image is not an application deployment image. No Phase4 runtime source tag,
+persistent migration, Compose/K8s workflow/browser or real model result supplied.
+Expected future raw summaries: phase-04-workflow-compose.json and
+phase-04-workflow-k8s.json, created only by successful human smoke runs. They use
+synthetic replay and are not live U1-U10 acceptance. Screenshots remain separately
+local per user. No screenshot copy/path or partner review is invented.
+
+## Human Compose verification, 2026-12-05
+
+Commit e38a4b0 was pushed on member-1; human fetch/merge reported already up to
+date with origin/dev. Six owned images use tag e38a4b0e9e06. Compose migration
+exited0 and all owned services plus PostgreSQL/Redis were healthy in supplied
+screenshots. Actual workflow HTTP smoke passed after an orchestrator restart:
+persisted clarification, ownership/CSRF, duplicate-start idempotency, approval
+resume, zero-spend decline and rescored version2. Baseline70.5; mode=replay;
+model_calls=0. Safe raw evidence: docs/evidence/phase-04-workflow-compose.json,
+UTC2026-12-05T16:55:11.7616600Z. This is synthetic replay, not live acceptance.
+Browser/SSE, Kubernetes and real partner integration remain pending.
+
+
+Browser checkpoint2026-12-05 (supplied screenshots): zero-use WAITING_APPROVAL,
+completed validation70.5GO/BORDERLINE with6simulated requests and ordered activity,
+synthetic evidence links, revised idea v2 with immutable v1 visible after refresh,
+six-dimension comparison, and completed Discover proposal70.5GO/BORDERLINE with
+10simulated requests/0held/$0. Metadata: docs/evidence/phase-04-browser.json.
+Equal revision/comparison scores are expected from fixed replay. Browser challenge
+and independent SSE transport/reconnect verification remain pending; a rendered
+activity panel alone cannot distinguish SSE from polling. Screenshots remain in
+the separate local folder; no repository image/path is invented. K8s/live gates open.
+
+
+Browser challenge checkpoint2026-12-05: supplied screenshots show completed
+Coursework Deadline Planner challenge, workflow revision10,1simulated request,
+0held/$0, unchanged70.5GO/BORDERLINE and objection text. Expected replay critic
+has no supported objections; real M12 accuracy remains pending. An earlier
+attempt on the discovery run correctly returned409 rather than revising it.
+Metadata updated in phase-04-browser.json. All guided Compose browser interactions
+have now been observed; independent SSE wire/reconnect, Kubernetes and live
+partner acceptance remain open. Screenshots remain separately local.
+
+
+Kubernetes checkpoint2026-12-05: human supplied staged application apply and all
+owned rollouts successful, six owned pods1/1Running, PostgreSQLPVC Bound2Gi and
+new app migration Completed. Images e38a4b0e9e06; migration job
+migrate-app-e38a4b0e9e06-20261205221724. Actual ingress workflow smoke PASS after
+orchestrator restart: clarification persistence, approval resume/decline,
+idempotency, ownership/CSRF and rescored version2. Baseline70.5; model_calls0;
+mode=replay. Raw phase-04-workflow-k8s.json at2026-12-05T17:20:24.6126549Z;
+deployment metadata phase-04-k8s.json. Kubernetes browser observation, independent
+SSE wire/reconnect and network-policy denial tests remain unverified. No real
+source/model/critic/M5/M13 integration or Phase5 work is claimed.
+
+
+Kubernetes browser checkpoint2026-12-05: supplied127.0.0.1 screenshot shows
+Coursework Deadline Planner COMPLETED (workflow revision22),70.5GO/BORDERLINE,
+6simulated requests,0held,24cap,$0 and explicit synthetic/no-model label. Metadata
+updated in phase-04-k8s.json. Guided owned Compose and Kubernetes HTTP/restart/
+browser replay checks are observed. Independent SSE wire/reconnect and explicit
+network-policy denial tests remain open, alongside real partner integration and
+agreed batch review. No Phase5 implementation or live model quality is claimed.

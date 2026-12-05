@@ -23,3 +23,13 @@ The source requirements are the two PDFs in `reference/` and
 
 For a verified empty remote, the initial seed commit contains only this README
 and `.gitignore`. All other work enters `dev` through a reviewed `member-1` PR.
+
+## Phase4 owned workflow checkpoint
+
+M3 durable state/budgets/receipts, bounded M8 debate and interactive workflow UI
+are implemented locally. Compose/Minikube explicitly use labelled synthetic
+replay; live partner/model/evidence/trace acceptance remains pending. Offline107
+backend/19UI tests, lint, UI build and human Linux mypy56 pass. Human app runtime
+checks are next. See [Phase4 runbook](docs/phase-4-runbook.md),
+[demo](docs/demo/member-1/phase-04.md) and [handoff](docs/handoffs/member-1-phase-04.md).
+No Phase5 work is authorized.

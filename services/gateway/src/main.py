@@ -3,7 +3,7 @@ import re
 
 import httpx
 from fastapi import HTTPException, Request
-from fastapi.responses import Response
+from fastapi.responses import Response, StreamingResponse
 from pydantic import ValidationError
 
 from contracts.models import Profile, ThinRequest, ThinResult
@@ -30,6 +30,7 @@ PUBLIC_PATH = re.compile(
     r"^(?:auth/(?:register|login|logout|session)|me/profile|ideas(?:/[a-zA-Z0-9_-]{1,64}"
     r"(?:/versions)?)?|runs(?:/[a-zA-Z0-9_-]{1,64}(?:/conversation)?)?|"
     r"approvals(?:/[a-zA-Z0-9_-]{1,64}/decision)?|verdict-references)$")
+WORKFLOW_PATH = re.compile(r"^(?:discover|workflows(?:/[a-f0-9]{32}(?:/(?:events|answer|approval|cancel|challenge|whatif))?)?)$")
 
 
 @app.post("/dev/roundtrip", response_model=ThinResult)
@@ -57,18 +58,40 @@ async def roundtrip(payload: ThinRequest, request: Request):
 
 @app.api_route("/{path:path}", methods=["GET", "POST", "PUT"])
 async def account_proxy(path: str, request: Request):
-    if not PUBLIC_PATH.fullmatch(path):
+    workflow = WORKFLOW_PATH.fullmatch(path) is not None
+    if not workflow and not PUBLIC_PATH.fullmatch(path):
         raise HTTPException(404, "Route not found")
     body = await request.body()
     if len(body) > 32000:
         raise HTTPException(422, "Request is too large")
     headers = {"x-request-id": request.state.request_id}
-    for name in ("cookie", "content-type", "x-csrf-token", "x-scd-client", "origin", "sec-fetch-site"):
+    for name in ("cookie", "content-type", "x-csrf-token", "x-scd-client", "origin", "sec-fetch-site", "idempotency-key", "last-event-id"):
         if name in request.headers:
             headers[name] = request.headers[name]
     try:
+        base = os.getenv("ORCHESTRATOR_URL", "http://orchestrator:8000") if workflow else upstreams()["profile"]
+        route = path.replace("workflows", "runs", 1) if workflow else path
+        if workflow and path.endswith("/events") and request.method == "GET":
+            http = httpx.AsyncClient(timeout=40, trust_env=False, follow_redirects=False)
+            try:
+                result = await http.send(http.build_request("GET", f'{base}/{route}', headers=headers), stream=True)
+            except Exception:
+                await http.aclose()
+                raise
+
+            async def chunks():
+                try:
+                    async for chunk in result.aiter_bytes():
+                        yield chunk
+                finally:
+                    await result.aclose()
+                    await http.aclose()
+
+            return StreamingResponse(chunks(), status_code=result.status_code,
+                media_type=result.headers.get("content-type", "text/event-stream"),
+                headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
         async with client() as http:
-            result = await http.request(request.method, f'{upstreams()["profile"]}/{path}',
+            result = await http.request(request.method, f'{base}/{route}',
                                         content=body, headers=headers)
         response = Response(result.content, status_code=result.status_code,
                             media_type="application/json", headers={"Cache-Control": "no-store"})

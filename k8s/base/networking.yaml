@@ -42,7 +42,7 @@ spec:
       ports: [{port: 8000}]
   egress:
     - to:
-        - podSelector: {matchExpressions: [{key: app, operator: In, values: [profile, verdict]}]}
+        - podSelector: {matchExpressions: [{key: app, operator: In, values: [profile, verdict, orchestrator]}]}
       ports: [{port: 8000}]
 ---
 apiVersion: networking.k8s.io/v1
@@ -67,7 +67,7 @@ spec:
   podSelector: {matchLabels: {app: verdict}}
   policyTypes: [Ingress]
   ingress:
-    - from: [{podSelector: {matchLabels: {app: gateway}}}]
+    - from: [{podSelector: {matchExpressions: [{key: app, operator: In, values: [gateway, orchestrator]}]}}]
       ports: [{port: 8000}]
 ---
 apiVersion: networking.k8s.io/v1
@@ -77,7 +77,7 @@ spec:
   podSelector: {matchLabels: {app: postgres}}
   policyTypes: [Ingress]
   ingress:
-    - from: [{podSelector: {matchLabels: {app: profile}}}]
+    - from: [{podSelector: {matchExpressions: [{key: app, operator: In, values: [profile, orchestrator]}]}}]
       ports: [{port: 5432}]
 ---
 apiVersion: networking.k8s.io/v1
@@ -87,8 +87,38 @@ spec:
   podSelector: {matchLabels: {app: redis}}
   policyTypes: [Ingress]
   ingress:
-    - from: [{podSelector: {matchLabels: {app: profile}}}]
+    - from: [{podSelector: {matchExpressions: [{key: app, operator: In, values: [profile, orchestrator]}]}}]
       ports: [{port: 6379}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: orchestrator-path, labels: {scd.stage: foundation}}
+spec:
+  podSelector: {matchLabels: {app: orchestrator}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{podSelector: {matchExpressions: [{key: app, operator: In, values: [gateway, tools]}]}}]
+      ports: [{port: 8000}]
+  egress:
+    - to: [{podSelector: {matchLabels: {app: postgres}}}]
+      ports: [{port: 5432}]
+    - to: [{podSelector: {matchLabels: {app: redis}}}]
+      ports: [{port: 6379}]
+    - to: [{podSelector: {matchExpressions: [{key: app, operator: In, values: [ideation, verdict, kb, analyst, validators, critic, agentops]}]}}]
+      ports: [{port: 8000}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ideation-path, labels: {scd.stage: foundation}}
+spec:
+  podSelector: {matchLabels: {app: ideation}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: orchestrator}}}]
+      ports: [{port: 8000}]
+  egress:
+    - to: [{podSelector: {matchLabels: {app: tools}}}]
+      ports: [{port: 8000}]
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress

@@ -8,6 +8,9 @@ COPY contracts/ contracts/
 COPY scd_shared/ scd_shared/
 COPY services/__init__.py services/__init__.py
 COPY services/orchestrator/ services/orchestrator/
+COPY services/profile/ services/profile/
+COPY services/verdict/ services/verdict/
+COPY services/ideation/ services/ideation/
 RUN pip wheel --no-deps --no-build-isolation --wheel-dir /wheels .
 RUN pip install --no-deps --prefix=/install /wheels/*.whl
 

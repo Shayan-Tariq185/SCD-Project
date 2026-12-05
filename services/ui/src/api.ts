@@ -44,7 +44,8 @@ export async function api<T>(path: string, method = 'GET', payload?: unknown): P
   let response: Response;
   try {
     response = await fetch(`${base}${path}`, {method, credentials: 'same-origin',
-      headers: {'Content-Type': 'application/json', 'X-SCD-Client': 'web', 'X-CSRF-Token': csrf},
+      headers: {'Content-Type': 'application/json', 'X-SCD-Client': 'web', 'X-CSRF-Token': csrf,
+        ...(method === 'POST' ? {'Idempotency-Key': crypto.randomUUID()} : {})},
       signal: AbortSignal.timeout(15000), body: payload === undefined ? undefined : JSON.stringify(payload)});
   } catch { throw new Error('Cannot reach the application. Check the connection and try again.'); }
   let body: unknown;

@@ -50,7 +50,7 @@ it('shows an empty history and keeps real drafts separate from examples', async 
   fireEvent.click(screen.getByRole('button', {name: 'History'}));
   expect(screen.getByText(/No saved ideas yet/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', {name: 'Discover'}));
-  expect(screen.getByText(/Retrieval and agent execution are pending/)).toBeInTheDocument();
+  expect(screen.getByText(/Save a draft here, then run the workflow below/)).toBeInTheDocument();
 });
 
 it('labels immutable snapshots using idea_version rather than their storage record version', async () => {

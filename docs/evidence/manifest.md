@@ -80,3 +80,24 @@ separate local laptop folder and will be copied into repository evidence at
 project completion. Mark saved externally per user / pending repository copy;
 no need to request copies after every check. Original files/paths not inspected.
 K8s resumed2026-12-05: node scd Ready on1.37.0; phase2 update not yet applied.
+
+K8s Phase2 checkpoint2026-12-05: rendered/loaded source2ec7f4936360,
+server dry-run and foundation apply passed; migration
+migrate-app-2ec7f4936360-20261205170629 completed. All six thin podsReady,
+existing2GiPVCBound. Real ingress smoke at127.0.0.1 passed auth/ownership,
+CSRF/logout and reports profile/conversation version2 retained after the human
+restart pause (separate restart rollout screenshot not supplied in this run).
+Safe raw summary archived as phase-02-k8s-http.json; previous Compose result
+transcribed to phase-02-compose-http.json with explicit provenance. Browser
+K8s check, Phase2 issue/PR, blocked mypy and partner CI/review remain pending.
+Screenshots saved in user's separate local folder per user, repo copy deferred.
+No Phase3 approval or implementation.
+
+Final scoped runtime checkpoint2026-12-05: human Kubernetes browser check
+shows saved profile version1, Python/React, Education,10h/person/week,4weeks,
+2people and80-hour capacity after refresh instructions. Compose and Kubernetes
+account/persistence smoke, actual app migration/rollout and browser checks have
+now been observed. This does not verify full retrieval/verdict cache producers,
+real agent budget execution, Python type check or partner CI/review. Phase2
+issue/PR and explicit gate disposition still pending; no Phase3 started.
+See phase-02-gate-review.md. Screenshots remain externally saved per user.

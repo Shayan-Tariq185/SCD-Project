@@ -108,3 +108,12 @@ Implementation references checked 2026-12-05:
 [Python scrypt](https://docs.python.org/3.12/library/hashlib.html#hashlib.scrypt),
 [OWASP password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html),
 [OWASP sessions](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+
+Final scoped runtime checkpoint2026-12-05: human Kubernetes browser check
+shows saved profile version1, Python/React, Education,10h/person/week,4weeks,
+2people and80-hour capacity after refresh instructions. Compose and Kubernetes
+account/persistence smoke, actual app migration/rollout and browser checks have
+now been observed. This does not verify full retrieval/verdict cache producers,
+real agent budget execution, Python type check or partner CI/review. Phase2
+issue/PR and explicit gate disposition still pending; no Phase3 started.
+See phase-02-gate-review.md. Screenshots remain externally saved per user.

@@ -2,7 +2,7 @@
   "phase": 2,
   "date": "2026-12-05",
   "timezone": "Asia/Karachi",
-  "source_commit": "2983d4366257",
+  "source_commit": "2983d4366257_backend; 2ec7f4936360_UI_HISTORY_FIX",
   "scope": "Bounded offline checks; no external services or persistent migrations",
   "backend_pytest": {
     "status": "PASS",
@@ -46,10 +46,11 @@
     "new_images": "SIX_BUILT_2983d4366257",
     "compose_accounts_restart": "PASS_HTTP_SUMMARY_AND_RESTART_SCREENSHOTS",
     "browser_relogin_E12": "USER_SUPPLIED_SIGNED_IN_PROFILE_SCREENSHOT_VERSION_2_CAPACITY_80_AFTER_RELOGIN_INSTRUCTIONS",
-    "kubernetes_phase2": "NOT_RUN",
+    "kubernetes_phase2": "PASS_MIGRATION_ROLLOUT_INGRESS_ACCOUNTS_SMOKE",
     "actual_partner_ci_review": "PENDING",
     "browser_idea_versions": "PASS_CORRECTED_V1_V2_VISIBLE",
-    "browser_saved_conversation": "PASS_VERSION_2_REPLY_VISIBLE"
+    "browser_saved_conversation": "PASS_VERSION_2_REPLY_VISIBLE",
+    "kubernetes_browser_profile": "SAVED_VERSION_1_CAPACITY_80_SCREENSHOT_OBSERVED"
   },
   "cache_limit": "Trusted adapter and fixture hit/version tests only; live retrieval/verdict producers unavailable",
   "approval_limit": "Owned durable decisions tested with trusted seeded records; no real budget reservation or agent execution",

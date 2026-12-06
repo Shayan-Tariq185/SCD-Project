@@ -1,0 +1,20 @@
+{
+  "phase": 5,
+  "date": "2026-12-06",
+  "source": "Human-supplied Jenkins console log ending Finished: SUCCESS",
+  "job": "scd-dev",
+  "build_number": null,
+  "commit": "aae21b439d78b5de2352a5b10643fe5b5124cf98",
+  "mode": "owned-replay",
+  "result": "SUCCESS",
+  "backend_tests": 129,
+  "backend_seconds": 20.73,
+  "mypy_source_files": 60,
+  "delivery_stage": "COMPLETED_SUCCESSFULLY",
+  "scope": "Six owned images built, high/critical scan gates passed, GHCR pushes, digest-based rendering, staged deployment and authenticated workflow/SSE smoke passed through the configured pipeline",
+  "nightly": "SKIPPED",
+  "full_live_acceptance": false,
+  "artifact_followup": "Verified and saved phase-05-delivery.json, phase-05-authenticated-smoke.json and phase-05-image-manifest.json; commits match",
+  "rollback": "This successful run does not independently demonstrate a controlled failed deployment with successful rollback",
+  "latency_scope": "Eight HTTP requests in a single replay smoke; not a load benchmark"
+}

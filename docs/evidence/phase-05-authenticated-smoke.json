@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "kind": "AUTHENTICATED_WORKFLOW_SMOKE_ONLY",
+  "mode": "replay",
+  "run_id": "65061a32f13b48219fd751007c7f0dad",
+  "spent": {
+    "requests": 6,
+    "tokens": 0,
+    "pages": 0,
+    "steps": 6,
+    "cost_usd": 0.0
+  },
+  "sse": {
+    "status": "PASS",
+    "first_sequence": "65061a32f13b48219fd751007c7f0dad:1",
+    "resume_after": "65061a32f13b48219fd751007c7f0dad:3",
+    "last_sequence": "65061a32f13b48219fd751007c7f0dad:22"
+  },
+  "latency_ms": {
+    "request_count": 8,
+    "median": 45.57,
+    "p95_nearest_rank": 1828.76,
+    "max": 1828.76
+  },
+  "workflow_elapsed_ms": 2351.71,
+  "private_credentials_saved": false
+}

@@ -4,10 +4,12 @@ import asyncio
 import copy
 import importlib
 import io
+import json
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import httpx
 import pytest
 from alembic.migration import MigrationContext
 from alembic.operations import Operations
@@ -196,6 +198,97 @@ def test_call_http_contract_checks_credentials_and_rejects_duplicate_dispatch(wo
         })
         assert response.status_code == 200 and response.json()["state"] == "SETTLED"
     assert store.get(run["id"])["reserved"]["requests"] == 1
+
+
+@pytest.mark.parametrize("native_mode", ["valid", "invalid_json", "unknown_outcome", "budget_denied"])
+def test_reserved_model_chain_over_http_contracts(world, monkeypatch, native_mode):
+    """M9 -> M10 -> M5 -> M3, with real routes/ledger and fake model/provider only."""
+    from services.orchestrator.src import main as coordinator_api
+    from services.scorer.src import main as scorer_api
+    from services.scorer.src import reserved_inference
+    from services.tools.src import hosted
+    from services.tools.src import main as tools_api
+    from services.validators.src import main as validators_api
+
+    layer, store = world
+    run = start(layer, customer="Students", caps=Caps(tokens=100000))
+    store.lease(run["id"], "test")
+    store.checkpoint(run["id"], "test", "RETRIEVING")
+    grant = store.reserve(run["id"], {
+        "candidate0:demand": usage(requests=4, tokens=1 if native_mode == "budget_denied" else 10240,
+                                   steps=1).model_dump()
+    })["candidate0:demand"]
+    credential = {key: value for key, value in grant.items() if key != "state"}
+    monkeypatch.delenv("FIXTURE_MODE", raising=False)
+    monkeypatch.setenv("HOSTED_FREE_TIER_CONFIRMED", "true")
+    monkeypatch.setenv("HOSTED_API_KEY", "offline-fake-not-a-credential")
+    monkeypatch.setenv("SCORER_MODEL_ID", "offline-tuned-model")
+    calls = []
+    evidence = example_request().evidence
+
+    def output():
+        return json.dumps({"score": 3.0, "confidence": 0.8,
+                           "evidence_ids": [evidence[0].evidence_id],
+                           "reason": "Synthetic response for route/budget mechanics"})
+
+    class FakeModel:
+        def create_chat_completion(self, **kwargs):
+            calls.append("native")
+            if native_mode == "unknown_outcome":
+                raise TimeoutError("Synthetic uncertain execution")
+            return {"choices": [{"message": {"content": output() if native_mode == "valid" else "bad-json"}}],
+                    "usage": {"prompt_tokens": 20, "completion_tokens": 10, "total_tokens": 30}}
+
+    async def fake_provider(model, method, contents, api_key):
+        calls.append(method)
+        if method == "countTokens":
+            return {"totalTokens": 100}
+        return {"candidates": [{"content": {"parts": [{"text": output()}]}}],
+                "usageMetadata": {"totalTokenCount": 150}}
+
+    monkeypatch.setattr(reserved_inference, "_load_local_gguf", lambda _: FakeModel())
+    monkeypatch.setattr(hosted, "provider_post", fake_provider)
+    monkeypatch.setattr(coordinator_api, "coordinator", lambda: layer)
+    original_client = httpx.AsyncClient
+    clients = {"orchestrator": TestClient(coordinator_api.app),
+               "scorer": TestClient(scorer_api.app), "tools": TestClient(tools_api.app)}
+
+    async def transport(request):
+        assert request.url.host in clients, "Offline test attempted an external connection"
+        response = clients[request.url.host].post(request.url.path, json=json.loads(request.content))
+        return httpx.Response(response.status_code, json=response.json())
+
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kwargs: original_client(
+        **kwargs, transport=httpx.MockTransport(transport)
+    ))
+    response = TestClient(validators_api.app).post("/workflow/demand", json={
+        "reservation": credential,
+        "context": {"run_id": run["id"], "profile": run["profile"], "idea": run["idea"],
+                    "versions": {"rubric": "v1", "prompt": "v1"},
+                    "evidence": [item.model_dump(mode="json") for item in evidence]},
+    })
+    if native_mode == "unknown_outcome":
+        assert response.status_code == 409  # Final receipt cannot refund an uncertain native call.
+        assert calls == ["native"]
+        assert store.get(run["id"])["reserved"]["requests"] == 4
+        assert store.operation(run["id"], "candidate0:demand")["state"] == "CLAIMED"
+        return
+    assert response.status_code == 200, response.text
+    body = response.json()
+    if native_mode == "valid":
+        assert calls == ["native"]
+        assert body["actual"] == usage(requests=1, tokens=30, steps=1).model_dump()
+        assert body["output"]["scores"][0]["model"] == "offline-tuned-model"
+    elif native_mode == "invalid_json":
+        assert calls == ["native", "native", "countTokens", "generateContent"]
+        assert body["actual"] == usage(requests=4, tokens=210, steps=1).model_dump()
+        assert body["output"]["scores"][0]["model"] == "gemini-3.5-flash-lite"
+    else:
+        assert calls == []
+        assert body["output"]["scores"][0]["status"] == "ABSTAINED"
+        assert body["actual"] == usage(steps=1).model_dump()
+    assert store.get(run["id"])["spent"] == body["actual"]
+    assert store.operation(run["id"], "candidate0:demand")["state"] == "SETTLED"
 
 
 def test_clarification_survives_new_coordinator_and_completes(world):

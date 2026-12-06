@@ -20,6 +20,7 @@ from services.profile.src.accounts_repository import (
     VerdictReference,
 )
 
+from .providers import LIVE_DISPATCH_SECONDS
 from .store import TERMINAL, Store, digest
 
 AGENTS = ("demand", "competition", "feasibility", "risk")
@@ -99,7 +100,8 @@ class Coordinator:
             # Live M5 must claim this capability BEFORE spending, then settle actual usage.
             credential = {key: value for key, value in grant.items() if key != "state"}
             result = await asyncio.wait_for(
-                self.provider.dispatch(name.split(":")[-1], context, credential), 35
+                self.provider.dispatch(name.split(":")[-1], context, credential),
+                LIVE_DISPATCH_SECONDS if self.provider.mode == "live" else 35,
             )
             if self.provider.mode == "replay":
                 self.store.receipt(grant, result["actual"], result["output"])
@@ -110,7 +112,18 @@ class Coordinator:
             raise
 
     async def batch(self, run_id, operations, context):
-        grants = self.store.reserve(run_id, {op: ALLOWANCE for op in operations})
+        allowances = {op: ALLOWANCE for op in operations}
+        if self.provider.mode == "live":
+            for op in operations:
+                role = op.rsplit(":", 1)[-1]
+                if role in AGENTS:
+                    dimensions = 2 if role in {"competition", "feasibility"} else 1
+                    # Per dimension: native attempt + JSON retry + hosted count + generation.
+                    # Held capacity is returned only after actual per-call receipts.
+                    allowances[op] = usage(
+                        requests=4 * dimensions, tokens=10240 * dimensions, steps=1
+                    ).model_dump()
+        grants = self.store.reserve(run_id, allowances)
         if grants is None:
             return None
         results = await asyncio.gather(

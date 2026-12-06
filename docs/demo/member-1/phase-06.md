@@ -51,8 +51,9 @@ two concurrent 200-token attempts. A settled 80-token attempt frees the unused
 part for a later attempt. A timeout retains the held amount until reconciled.
 The final operation receipt must match its settled calls plus one operation step;
 under-reporting is rejected. Private call receipts survive output publication.
-These endpoints still need M5/M10/M9 integration before real provider spending is
-protected by this ledger. No live enforcement is claimed from offline tests.
+New local M5/M10/M9 code now uses these endpoints, with offline route-chain tests.
+Real provider/model enforcement still needs human deployment and live verification.
+The previous working replay deployment has not been replaced by these source edits.
 
 The present proven release runs the owned modules. Partner Dockerfiles alone do
 not create Deployments, Services, NetworkPolicies or PVCs. The full handoff must
@@ -61,6 +62,20 @@ ingestion CronJob before a full rollout can be accepted. A Service DNS name also
 depends on namespace: Jenkins uses ui.idea-validator.svc, not ui in cicd.
 
 ## 5. Checks actually run and next human checks
+
+Latest provider-wiring checks:177tests passed in66.09s, one existing Starlette
+warning; Ruff passed. The40focused tests include the real service HTTP route
+chain with fake model/provider responses, actual ephemeral ledger transactions,
+denied budgets, charged invalid-JSON retries and unresolved-outcome retention.
+This new source passed the human Linux checker on112source files. The109file
+pass remains the historical preceding call-ledger checkpoint. Detailed continuation handoff: ../../../context.md.
+
+Walkthrough: M9 claims its operation; M10 authorizes a native attempt with M3,
+runs the model, settles actual tokens and validates the output. Invalid JSON may
+retry with another charged attempt. Hosted fallback goes through M5; counting and
+generation each need authorization. M9 totals settled usage and M3 checks the
+final operation receipt against its own call ledger. Missing usage stops the path
+and holds the allowance for reconciliation. No live provider call ran in tests.
 
 Final first-batch checkpoint: 156 tests passed (26.84s, one existing warning),
 including seven bridge/effort/trace regression tests; Ruff passed. The final batch

@@ -155,3 +155,18 @@ bounded offline checks:162tests in31.97s, one existing warning, RuffPASS. Human
 Linux typecheck passed109source files, confirmed by the supplied console output.
 M5/M10/M9 provider integration is still open;
 no hosted inference, real training, live budget acceptance or approval fabricated.
+
+## 2026-12-06 - Budgeted provider wiring and persistent AI handoff
+
+Assistant wired M9 workflow agent routes to budgeted M10 native inference and M5
+hosted fallback. Added per-attempt receipt helpers, required live service grants,
+configured/free-tier model guard, separately authorized token counting/generation,
+strict actual usage/provenance and uncertain-outcome handling. Live-only allowances
+and bounded timeouts were updated; replay behavior remains explicit. Consulted
+official Gemini token-count/generation API documentation; no provider calls ran.
+Offline checks:177tests in66.09s, RuffPASS; human Linux mypy112PASS confirmed
+by actual console output. This source has not been committed/deployed yet.
+The user requested an extensive context.md for switching AI assistants; created
+it at the authoritative repository root with facts, command boundaries, current
+edits, partner tasks, missing artifacts, evidence distinctions and next actions.
+No credentials, fabricated human results, Git/infra operations or live acceptance.

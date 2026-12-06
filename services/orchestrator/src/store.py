@@ -324,13 +324,13 @@ class Store:
                         actual=None,
                         output=None,
                         token_hash="",
-                        expires_at=time.time() + 180,
+                        expires_at=time.time() + 300,
                     )
                     db.add(reservation)
                     for r in RESOURCES:
                         row.payload["reserved"][r] += allowance[r]
                 reservation.token_hash = digest(token)
-                reservation.expires_at = time.time() + 180
+                reservation.expires_at = time.time() + 300
                 grants[op] = {
                     "state": "RESERVED",
                     "run_id": run_id,

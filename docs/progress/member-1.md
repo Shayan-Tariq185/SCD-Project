@@ -9,7 +9,9 @@ Merged partner source baseline passed149offline tests/Ruff and human Linux mypy1
 PR23 was merged by the human; member-1 fast-forwarded to dev at1cee418 and was clean.
 First bridge batch passed156offline tests and human Linux mypy109. The new
 per-call budget ledger passes162offline tests, Ruff and human Linux mypy109.
-Full live deployment is not ready; M5/M10/M9 still need the per-call ledger wiring.
+New local M5/M10/M9 provider wiring passes177offline tests/Ruff and human Linux
+mypy112. Commit/PR and live verification are pending. Full live deployment
+is not ready. Read ../../context.md for the detailed continuation handoff.
 Real corpus/dataset/training/export/evaluation remain in progress with Member 2.
 Main protected, dev intentionally unprotected; final main release not approved.
 Ten query strings unchanged; screenshots remain separately local.

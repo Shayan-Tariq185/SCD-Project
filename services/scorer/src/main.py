@@ -3,9 +3,14 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from fastapi import HTTPException
+
 from contracts.models import Dimension, Evidence, Nonempty, WireModel
+from contracts.workflows import ReservationCredential
 from scd_shared.runtime import make_app
+from scd_shared.spending import SpendingError
 from services.scorer.src.inference import score_with_retry_and_fallback
+from services.scorer.src.reserved_inference import ReservedInference
 
 
 class ScoreRequest(WireModel):
@@ -14,6 +19,7 @@ class ScoreRequest(WireModel):
     rubric_version: Nonempty = "v1"
     prompt_version: Nonempty = "v1"
     evidence: list[Evidence] = []
+    reservation: ReservationCredential | None = None
 
 
 async def ready() -> dict[str, bool]:
@@ -39,13 +45,20 @@ async def score_dimension(payload: ScoreRequest) -> dict[str, object]:
             "evidence_ids": [],
         }
 
-    model_id = os.getenv("SCORER_MODEL_ID", "qwen2.5-1.5b-qlora-v1")
-    outcome = await score_with_retry_and_fallback(
-        dimension=payload.dimension,
-        idea_text=payload.idea_text,
-        evidence=payload.evidence,
-        rubric_version=payload.rubric_version,
-        prompt_version=payload.prompt_version,
-        model_id=model_id,
-    )
-    return {"fixture": False, **outcome}
+    if payload.reservation is None:
+        raise HTTPException(403, "A workflow reservation is required before model inference")
+    runner = ReservedInference(payload.reservation)
+    try:
+        outcome = await score_with_retry_and_fallback(
+            dimension=payload.dimension,
+            idea_text=payload.idea_text,
+            evidence=payload.evidence,
+            rubric_version=payload.rubric_version,
+            prompt_version=payload.prompt_version,
+            model_id=os.getenv("SCORER_MODEL_ID", "qwen2.5-1.5b-qlora-v1"),
+            local_infer=runner.local,
+            hosted_infer=runner.hosted,
+        )
+    except SpendingError as exc:
+        raise HTTPException(503, "Model budget/usage unresolved; operation requires inspection") from exc
+    return {"fixture": False, **outcome, "usage": runner.actual.model_dump(mode="json")}

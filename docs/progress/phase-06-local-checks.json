@@ -46,5 +46,19 @@
   "real_artifacts": "USER_CONFIRMED_STILL_IN_PROGRESS_BY_MEMBER_2",
   "complete_live_integration": "PENDING",
   "tuning_and_holdout_confusion_matrices": "PENDING_REAL_HUMAN_LABELS",
-  "final_release_approved": false
+  "final_release_approved": false,
+  "budget_provider_wiring_checks": {
+    "offline_tests": 177,
+    "seconds": 66.09,
+    "warnings": 1,
+    "ruff": "PASS",
+    "focused_tests": 40,
+    "focused_seconds": 5.82,
+    "linux_typecheck": "PASS",
+    "commit_and_deployment": "PENDING",
+    "scope": "Real service route chain and ephemeral ledger; fake native/hosted outputs; no live provider or training",
+    "linux_source_files": 112,
+    "linux_evidence": "docs/evidence/phase-06-provider-typecheck.json"
+  },
+  "continuation_handoff": "context.md"
 }

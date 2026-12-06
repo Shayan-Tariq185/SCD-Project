@@ -50,8 +50,9 @@ Do not treat pushed scripts, successful fixtures, or planned report text as resu
   duplicate authorization returns authorized=false. Uncertain calls retain their
   allowance. Final operation usage must equal settled call totals plus one operation
   step. Call receipts remain in private reservation storage after output publication.
-  M5/M10/M9 still need to use these endpoints; their existence alone does not enforce
-  budgets at the provider boundary. The existing live-mode gate must remain closed.
+  New local M5/M10/M9 wiring now uses these endpoints and passes offline route-chain
+  tests. It is not yet committed/deployed or tested with a real model/provider.
+  The capability/artifact and full-deployment gates must remain closed until verified.
 - M9 currently estimates effort as 75% of the user's available hours. This is not
   evidence of project effort and must not determine a real feasibility verdict.
 - Scorer Dockerfile lacks the llama_cpp dependency; readiness only checks file
@@ -68,6 +69,16 @@ Do not treat pushed scripts, successful fixtures, or planned report text as resu
   Complete the controlled rollback with a recorded restored image and smoke pass.
 
 ## Joint acceptance and submission
+
+Current continuation context: ../../context.md (repository root). Provider-wiring
+batch now passes177offline tests in66.09s plus Ruff and human Linux mypy112. M9 has /workflow/{agent}; scorer service calls require a reservation and
+native attempts settle actual model counters. M5 requires matching operation scope,
+configured model and HOSTED_FREE_TIER_CONFIRMED=true (human-confirmed free quota and
+billing disabled), separately authorizes counting/generation and requires actual
+usage metadata. Missing receipts/timeouts retain allowances. Token-count API
+requests count against request caps; generated-model token usage is accounted
+from provider counters. Real inference, full serving, critic/debate adapters,
+capabilities, fetch budgeting and trace-metrics integration remain pending.
 
 Integration batch checkpoint: /workflow/search and /workflow/gaps are now added
 with scoped claim/settle checks; M13 /workflow/traces now atomically deduplicates

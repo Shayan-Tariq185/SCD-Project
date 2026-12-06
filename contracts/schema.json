@@ -1878,6 +1878,98 @@
       "title": "Reservation",
       "type": "object"
     },
+    "ReservationCall": {
+      "additionalProperties": false,
+      "properties": {
+        "allowance": {
+          "$ref": "#/$defs/Usage"
+        },
+        "call_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Call Id",
+          "type": "string"
+        },
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "reservation_id": {
+          "title": "Reservation Id",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "token": {
+          "format": "password",
+          "title": "Token",
+          "type": "string",
+          "writeOnly": true
+        }
+      },
+      "required": [
+        "run_id",
+        "owner_id",
+        "operation_id",
+        "reservation_id",
+        "token",
+        "call_id",
+        "allowance"
+      ],
+      "title": "ReservationCall",
+      "type": "object"
+    },
+    "ReservationCallSettlement": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "$ref": "#/$defs/Usage"
+        },
+        "call_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Call Id",
+          "type": "string"
+        },
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "reservation_id": {
+          "title": "Reservation Id",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "token": {
+          "format": "password",
+          "title": "Token",
+          "type": "string",
+          "writeOnly": true
+        }
+      },
+      "required": [
+        "run_id",
+        "owner_id",
+        "operation_id",
+        "reservation_id",
+        "token",
+        "call_id",
+        "actual"
+      ],
+      "title": "ReservationCallSettlement",
+      "type": "object"
+    },
     "ReservationCredential": {
       "additionalProperties": false,
       "properties": {

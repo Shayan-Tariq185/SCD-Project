@@ -1,0 +1,12 @@
+{
+  "phase": 6,
+  "date": "2026-12-06",
+  "executor": "Human-run Linux Docker checker",
+  "source": "User-supplied console attachment 05c25d2b-4afc-4cfb-b479-20c7c6fffd08/Pasted text.txt",
+  "image": "scd/typecheck:integration",
+  "image_manifest_list_sha256": "1069ad21d138a28598d4f0a5832a8065809ea48e45de8efdfa5a0e4370bb6c83",
+  "result": "Success: no issues found in 109 source files",
+  "status": "PASS",
+  "live_inference_verified": false,
+  "scope": "Call-budget ledger source checkpoint; no provider execution or deployment claimed"
+}

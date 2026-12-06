@@ -48,6 +48,13 @@ def zero():
     return dict.fromkeys(RESOURCES, 0)
 
 
+def operation_output(reservation):
+    value = reservation.output
+    if value is not None and "_spending_calls" in value:
+        return value.get("_operation_output")
+    return value
+
+
 class Store:
     # SQLite tests need serialization; PostgreSQL also locks the run row across processes.
     _lock = RLock()
@@ -303,7 +310,7 @@ class Store:
             for op, allowance in operations.items():
                 reservation = existing.get(op)
                 if reservation and reservation.state != "RESERVED":
-                    grants[op] = {"state": reservation.state, "output": reservation.output}
+                    grants[op] = {"state": reservation.state, "output": operation_output(reservation)}
                     continue
                 token = secrets.token_urlsafe(32)
                 if reservation is None:
@@ -335,19 +342,73 @@ class Store:
             self.event(db, row, "budget", "Operation allowances reserved atomically")
             return grants
 
+    @staticmethod
+    def capability(db, row, grant):
+        reservation = db.get(WorkflowReservation, grant["reservation_id"])
+        if (
+            reservation is None
+            or reservation.run_id != row.id
+            or reservation.owner_id != grant["owner_id"]
+            or reservation.operation_id != grant["operation_id"]
+            or not secrets.compare_digest(reservation.token_hash, digest(grant["token"]))
+        ):
+            raise HTTPException(403, "Invalid operation capability")
+        return reservation
+
+    def spending_call(self, grant, call_id, *, allowance=None, actual=None):
+        """Authorize each attempt atomically inside a claimed operation's allowance.
+
+        A repeated authorization never permits a second dispatch. An attempt with
+        an uncertain outcome keeps its full allowance held until a real receipt
+        arrives. The ledger is private reservation data, not public run output.
+        """
+        if (allowance is None) == (actual is None):
+            raise HTTPException(422, "Supply either an allowance or actual usage")
+        amount = Usage.model_validate(allowance if allowance is not None else actual).model_dump()
+        with self.transaction(grant["run_id"]) as (db, row):
+            reservation = self.capability(db, row, grant)
+            if reservation.state not in {"CLAIMED", "RECONCILING"}:
+                raise HTTPException(409, "Claim operation before authorizing calls")
+            ledger = copy.deepcopy(reservation.output or {"_spending_calls": {}})
+            calls = ledger["_spending_calls"]
+            entry = calls.get(call_id)
+            if allowance is not None:
+                if amount["requests"] < 1:
+                    raise HTTPException(422, "Each spending call must reserve a request")
+                if entry is not None:
+                    return {"authorized": False, "state": entry["state"]}
+                if row.state in TERMINAL or reservation.expires_at <= time.time():
+                    raise HTTPException(409, "Operation expired or run ended")
+                # One step belongs to the containing operation itself.
+                required = zero()
+                required["steps"] = 1
+                for previous in calls.values():
+                    held = previous["actual"] if previous["state"] == "SETTLED" else previous["allowance"]
+                    for resource in RESOURCES:
+                        required[resource] += held[resource]
+                if any(required[r] + amount[r] > reservation.allowance[r] for r in RESOURCES):
+                    raise HTTPException(409, "Call exceeds remaining operation allowance")
+                calls[call_id] = {"state": "HELD", "allowance": amount, "actual": None}
+                reservation.output = ledger
+                return {"authorized": True, "allowance": amount}
+            if entry is None:
+                raise HTTPException(409, "Authorize call before settlement")
+            if entry["state"] == "SETTLED":
+                if entry["actual"] != amount:
+                    raise HTTPException(409, "Conflicting call receipt")
+                return {"state": "SETTLED"}
+            entry.update(state="SETTLED", actual=amount)
+            reservation.output = ledger
+            if any(amount[r] > entry["allowance"][r] for r in RESOURCES):
+                row.state = "FAILED"
+                self.event(db, row, "error", "Call exceeded allowance; actual usage retained")
+            return {"state": "SETTLED"}
+
     def receipt(self, grant, actual=None, output=None, release=False):
         if actual is not None:
             actual = Usage.model_validate(actual).model_dump()
         with self.transaction(grant["run_id"]) as (db, row):
-            reservation = db.get(WorkflowReservation, grant["reservation_id"])
-            if (
-                reservation is None
-                or reservation.run_id != row.id
-                or reservation.owner_id != grant["owner_id"]
-                or reservation.operation_id != grant["operation_id"]
-                or not secrets.compare_digest(reservation.token_hash, digest(grant["token"]))
-            ):
-                raise HTTPException(403, "Invalid operation capability")
+            reservation = self.capability(db, row, grant)
             if actual is None and not release:
                 if reservation.state != "RESERVED":
                     return {"authorized": False, "state": reservation.state}
@@ -363,11 +424,25 @@ class Store:
                 raise HTTPException(409, "A claimed operation cannot be refunded without a receipt")
             if not release and reservation.state not in {"CLAIMED", "RECONCILING"}:
                 raise HTTPException(409, "Claim before settlement")
+            calls = (reservation.output or {}).get("_spending_calls")
+            if calls is not None and not release:
+                total = zero()
+                total["steps"] = 1
+                for call in calls.values():
+                    if call["state"] != "SETTLED":
+                        raise HTTPException(409, "Uncertain call must be reconciled before settlement")
+                    for resource in RESOURCES:
+                        total[resource] += call["actual"][resource]
+                if total != actual:
+                    raise HTTPException(409, "Operation receipt must match authoritative call usage")
             for r in RESOURCES:
                 row.payload["reserved"][r] -= reservation.allowance[r]
                 row.payload["spent"][r] += 0 if release else actual[r]
             reservation.actual = zero() if release else actual
-            reservation.output = output
+            reservation.output = (
+                {"_spending_calls": calls, "_operation_output": output}
+                if calls is not None else output
+            )
             reservation.state = "RELEASED" if release else "SETTLED"
             if actual and any(actual[r] > reservation.allowance[r] for r in RESOURCES):
                 row.state = "FAILED"
@@ -385,7 +460,7 @@ class Store:
                     WorkflowReservation.operation_id == operation_id,
                 )
             )
-            return {"state": row.state, "output": row.output} if row else None
+            return {"state": row.state, "output": operation_output(row)} if row else None
 
     def save_output(self, run_id, operation_id, output):
         with self.transaction(run_id) as (db, run):
@@ -397,7 +472,11 @@ class Store:
             )
             if row is None or row.state != "SETTLED":
                 raise HTTPException(409, "An authoritative usage receipt is required")
-            row.output = output
+            calls = (row.output or {}).get("_spending_calls")
+            row.output = (
+                {"_spending_calls": calls, "_operation_output": output}
+                if calls is not None else output
+            )
             self.event(db, run, "operation", f"Completed {operation_id}")
             trace = {
                 "run_id": run.id,

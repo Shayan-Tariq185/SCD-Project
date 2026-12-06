@@ -134,3 +134,13 @@ class ReservationCredential(WireModel):
 
 class ReservationSettlement(ReservationCredential):
     actual: Usage
+
+
+class ReservationCall(ReservationCredential):
+    call_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9_-]{1,64}$")]
+    allowance: Usage
+
+
+class ReservationCallSettlement(ReservationCredential):
+    call_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9_-]{1,64}$")]
+    actual: Usage

@@ -141,3 +141,17 @@ expanded the checker image and wrote integration handoff/demo/progress notes.
 These are offline interface/mechanics checks, not real trained-model acceptance.
 Human reviewer identities/hours and missing results remain unfilled. Assistant
 has not run Git, Docker, downloads, real ingestion/training/hosted calls or migrations.
+
+## 2026-12-06 - Phase 6 call budget ledger
+
+After the human merged PR23 and synchronized member-1/dev at1cee418, assistant
+added internal per-attempt authorization/settlement contracts and durable private
+call bookkeeping in the existing reservation JSON. No persistent migration is
+needed. Concurrent attempts share the parent allowance; duplicate dispatch,
+forged capabilities, expired grants and understated final receipts are rejected.
+Uncertain calls retain their allowance; actual overages stop further dispatch.
+Generated schema and demo/handoff/progress notes were updated. Assistant ran only
+bounded offline checks:162tests in31.97s, one existing warning, RuffPASS. Human
+Linux typecheck passed109source files, confirmed by the supplied console output.
+M5/M10/M9 provider integration is still open;
+no hosted inference, real training, live budget acceptance or approval fabricated.

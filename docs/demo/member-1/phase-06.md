@@ -45,6 +45,15 @@ jobs and rubrics so missing paths do not masquerade as a successful narrow check
 
 ## 4. Kubernetes objects in our app, with a worked example
 
+The second integration batch adds per-call authorization and receipts inside an
+already claimed operation. For example, a 200-token allowance cannot authorize
+two concurrent 200-token attempts. A settled 80-token attempt frees the unused
+part for a later attempt. A timeout retains the held amount until reconciled.
+The final operation receipt must match its settled calls plus one operation step;
+under-reporting is rejected. Private call receipts survive output publication.
+These endpoints still need M5/M10/M9 integration before real provider spending is
+protected by this ledger. No live enforcement is claimed from offline tests.
+
 The present proven release runs the owned modules. Partner Dockerfiles alone do
 not create Deployments, Services, NetworkPolicies or PVCs. The full handoff must
 add each partner workload, model/snapshot/trace persistence, bounded Jobs and the
@@ -65,6 +74,12 @@ Next: final merged typecheck, complete protocol/deployment, real artifact import
 U1-U10 and fresh/cache comparison, resource/policy and controlled rollback checks.
 
 ## 6. Limits, dependencies and failure handling
+
+Second batch actual checks: 162 tests passed in31.97s with one existing Starlette
+deprecation warning; Ruff passed. Six added tests cover parallel allowance races,
+duplicate/forged requests, exact usage reconciliation, expiry, restart uncertainty
+and provider overages. The human supplied the updated Linux result: Success, no
+issues found in109source files. This confirms type checking, not live inference.
 
 Training needs actual grouped data and reviewer provenance. Each human must review
 their own required held-out records. Calibration tuning/holdout IDs must be separate

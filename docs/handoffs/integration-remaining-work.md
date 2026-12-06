@@ -45,6 +45,13 @@ Do not treat pushed scripts, successful fixtures, or planned report text as resu
 - M5 accepts a reservation field but currently never claims or settles it. Wire
   authoritative claim-before-spend and actual usage before enabling live hosted
   traffic. Do not route around the coordinator's approval/budget gate.
+  The orchestrator now provides authorize-call and settle-call endpoints inside
+  an already claimed operation. Authorization is atomic across concurrent attempts;
+  duplicate authorization returns authorized=false. Uncertain calls retain their
+  allowance. Final operation usage must equal settled call totals plus one operation
+  step. Call receipts remain in private reservation storage after output publication.
+  M5/M10/M9 still need to use these endpoints; their existence alone does not enforce
+  budgets at the provider boundary. The existing live-mode gate must remain closed.
 - M9 currently estimates effort as 75% of the user's available hours. This is not
   evidence of project effort and must not determine a real feasibility verdict.
 - Scorer Dockerfile lacks the llama_cpp dependency; readiness only checks file
@@ -65,7 +72,7 @@ Do not treat pushed scripts, successful fixtures, or planned report text as resu
 Integration batch checkpoint: /workflow/search and /workflow/gaps are now added
 with scoped claim/settle checks; M13 /workflow/traces now atomically deduplicates
 outbox retries and rejects conflicting event content. The 75%-of-capacity effort
-estimate has been removed; only a finite numeric estimated_effort_hours model
+  estimate has been removed; only a finite numeric estimated_effort_hours model
 feature is used, otherwise effort stays unknown. These changes have offline
 tests, not deployed live acceptance. Other protocol/data/deployment gaps above
 remain open. Do not switch live mode on the strength of these bridge tests.

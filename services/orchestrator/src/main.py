@@ -11,6 +11,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from contracts.workflows import (
+    ReservationCall,
+    ReservationCallSettlement,
     ReservationCredential,
     ReservationSettlement,
     WorkflowAnswer,
@@ -239,4 +241,22 @@ async def settle(payload: ReservationSettlement):
     return coordinator().store.receipt(
         {**payload.model_dump(), "token": payload.token.get_secret_value()},
         payload.actual.model_dump(),
+    )
+
+
+@app.post("/internal/reservations/authorize-call")
+async def authorize_call(payload: ReservationCall):
+    return coordinator().store.spending_call(
+        {**payload.model_dump(), "token": payload.token.get_secret_value()},
+        payload.call_id,
+        allowance=payload.allowance.model_dump(),
+    )
+
+
+@app.post("/internal/reservations/settle-call")
+async def settle_call(payload: ReservationCallSettlement):
+    return coordinator().store.spending_call(
+        {**payload.model_dump(), "token": payload.token.get_secret_value()},
+        payload.call_id,
+        actual=payload.actual.model_dump(),
     )

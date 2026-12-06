@@ -6,7 +6,10 @@ Member 2 merge. Owned Jenkins image scans/GHCR publication/staged deployment and
 authenticated replay/SSE smoke passed at aae21b439d78b5de2352a5b10643fe5b5124cf98.
 Receipts are saved in docs/evidence; idle CI measurements are recorded separately.
 Merged partner source baseline passed149offline tests/Ruff and human Linux mypy108.
-New protocol bridge changes are being verified; full live deployment is not ready.
+PR23 was merged by the human; member-1 fast-forwarded to dev at1cee418 and was clean.
+First bridge batch passed156offline tests and human Linux mypy109. The new
+per-call budget ledger passes162offline tests, Ruff and human Linux mypy109.
+Full live deployment is not ready; M5/M10/M9 still need the per-call ledger wiring.
 Real corpus/dataset/training/export/evaluation remain in progress with Member 2.
 Main protected, dev intentionally unprotected; final main release not approved.
 Ten query strings unchanged; screenshots remain separately local.
@@ -26,8 +29,8 @@ Earlier entries below are historical and retain their then-current statements.
 | 2 | APPROVED_WITH_GAPS | Accounts/persistence/Compose/K8s/browser and Linux mypy39; PR7 merged |
 | 3 | APPROVED_WITH_GAPS | M11/calibration tools;88tests, mypy49, Compose/K8s synthetic engine checks; PR9 merged |
 | 4 | LOCAL_CHECKS_PASSED_AWAITING_RUNTIME_AND_LIVE_INTEGRATION | M3/M8 and UI;107backend/19UI tests, lint, build, human mypy56; Compose/K8s migration/rollout/HTTP/restart replay and Compose browser passed; K8s browser also passed; independent SSE/policy tests and real partner integration remain pending |
-| 5 | IN_PROGRESS | Explicitly authorized; Jenkins/platform/gates/diagnostics prepared; actual CI/runtime/full partner handoff pending |
-| 6 | NOT_STARTED | Genuine joint evaluation/calibration/holdout acceptance |
+| 5 | OWNED_REPLAY_DELIVERY_PASSED_FULL_SYSTEM_PENDING | Actual Jenkins scans/publication/deployment/authenticated replay/SSE passed; full partner delivery, nightly and controlled rollback proof pending |
+| 6 | IN_PROGRESS | Protocol adapters and call-budget ledger tested offline; real assets, provider wiring, full deployment and genuine joint evaluation/calibration pending |
 | 7 | NOT_STARTED | Final report/demo/release |
 
 Current references: [Phase4 checklist](member-1-phase-04-checklist.md),

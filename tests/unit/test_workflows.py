@@ -76,6 +76,128 @@ def start(layer, **kwargs):
     )
 
 
+def spending_grant(world, **allowance):
+    layer, store = world
+    run = start(layer, customer="Students")
+    store.lease(run["id"], "test")
+    store.checkpoint(run["id"], "test", "RETRIEVING")
+    grant = store.reserve(run["id"], {"model": usage(**allowance).model_dump()})["model"]
+    store.receipt(grant)
+    return store, run, grant
+
+
+def test_parallel_calls_cannot_exceed_operation_budget(world):
+    store, run, grant = spending_grant(world, requests=1, tokens=200, steps=1)
+
+    def authorize(number):
+        try:
+            return store.spending_call(
+                grant, str(number), allowance=usage(requests=1, tokens=200).model_dump()
+            )["authorized"]
+        except HTTPException as exc:
+            assert exc.status_code == 409
+            return False
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        assert sum(executor.map(authorize, range(4))) == 1
+    assert store.get(run["id"])["spent"]["requests"] == 0
+    assert store.get(run["id"])["reserved"]["tokens"] == 200
+
+
+def test_call_receipts_release_only_unused_allowance_and_reconcile_exactly(world):
+    store, run, grant = spending_grant(world, requests=2, tokens=300, steps=1)
+    first = usage(requests=1, tokens=200).model_dump()
+    assert store.spending_call(grant, "first", allowance=first)["authorized"]
+    assert not store.spending_call(grant, "first", allowance=first)["authorized"]
+    with pytest.raises(HTTPException):
+        store.spending_call(grant, "retry", allowance=first)
+    observed = usage(requests=1, tokens=80).model_dump()
+    assert store.spending_call(grant, "first", actual=observed)["state"] == "SETTLED"
+    assert store.spending_call(grant, "first", actual=observed)["state"] == "SETTLED"
+    with pytest.raises(HTTPException):
+        store.spending_call(grant, "first", actual=first)
+    assert store.spending_call(grant, "retry", allowance=first)["authorized"]
+    with pytest.raises(HTTPException):
+        store.receipt(grant, usage(requests=1, tokens=80, steps=1).model_dump())
+    store.spending_call(grant, "retry", actual=observed)
+    with pytest.raises(HTTPException):
+        store.receipt(grant, usage(steps=1).model_dump())
+    total = usage(requests=2, tokens=160, steps=1).model_dump()
+    store.receipt(grant, total)
+    assert store.get(run["id"])["spent"] == total
+    assert store.get(run["id"])["reserved"] == usage().model_dump()
+    store.save_output(run["id"], "model", {"scores": []})
+    assert store.operation(run["id"], "model")["output"] == {"scores": []}
+    with Session(store.engine) as db:
+        reservation = db.get(WorkflowReservation, grant["reservation_id"])
+        assert reservation.output["_spending_calls"]["retry"]["actual"] == observed
+
+
+def test_call_scope_expiry_and_claim_are_required(world):
+    store, run, grant = spending_grant(world, requests=1, tokens=100, steps=1)
+    allowance = usage(requests=1, tokens=50).model_dump()
+    for field in ("owner_id", "operation_id", "token"):
+        with pytest.raises(HTTPException) as exc:
+            store.spending_call({**grant, field: "forged"}, "call", allowance=allowance)
+        assert exc.value.status_code == 403
+    with Session(store.engine) as db, db.begin():
+        reservation = db.get(WorkflowReservation, grant["reservation_id"])
+        reservation.expires_at = 0
+    with pytest.raises(HTTPException) as exc:
+        store.spending_call(grant, "call", allowance=allowance)
+    assert exc.value.status_code == 409
+    assert "_spending_calls" not in str(store.get(run["id"]))
+
+
+def test_uncertain_call_remains_held_across_store_restart(world):
+    store, run, grant = spending_grant(world, requests=2, tokens=200, steps=1)
+    allowance = usage(requests=1, tokens=100).model_dump()
+    store.spending_call(grant, "call", allowance=allowance)
+    store.uncertain(run["id"], "model")
+    restarted = Store(store.engine)
+    with pytest.raises(HTTPException):
+        restarted.receipt(grant, usage(steps=1).model_dump())
+    with pytest.raises(HTTPException):
+        restarted.spending_call(grant, "retry", allowance=allowance)
+    restarted.spending_call(grant, "call", actual=allowance)
+    restarted.receipt(grant, usage(requests=1, tokens=100, steps=1).model_dump())
+    assert restarted.get(run["id"])["spent"]["tokens"] == 100
+
+
+def test_provider_call_overage_is_retained_and_stops_further_dispatch(world):
+    store, run, grant = spending_grant(world, requests=2, tokens=200, steps=1)
+    store.spending_call(grant, "call", allowance=usage(requests=1, tokens=50).model_dump())
+    store.spending_call(grant, "call", actual=usage(requests=1, tokens=60).model_dump())
+    assert store.get(run["id"])["state"] == "FAILED"
+    with pytest.raises(HTTPException):
+        store.spending_call(grant, "retry", allowance=usage(requests=1, tokens=50).model_dump())
+    store.receipt(grant, usage(requests=1, tokens=60, steps=1).model_dump())
+    assert store.get(run["id"])["spent"]["tokens"] == 60
+
+
+def test_call_http_contract_checks_credentials_and_rejects_duplicate_dispatch(world):
+    from services.orchestrator.src.main import app
+
+    layer, _ = world
+    store, run, grant = spending_grant(world, requests=1, tokens=100, steps=1)
+    credential = {key: value for key, value in grant.items() if key != "state"}
+    with patch("services.orchestrator.src.main.coordinator", return_value=layer):
+        client = TestClient(app)
+        request = {**credential, "call_id": "native-attempt-1",
+                   "allowance": usage(requests=1, tokens=100).model_dump()}
+        assert client.post("/internal/reservations/authorize-call", json=request).json()["authorized"]
+        assert not client.post("/internal/reservations/authorize-call", json=request).json()["authorized"]
+        assert client.post(
+            "/internal/reservations/authorize-call", json={**request, "token": "forged"}
+        ).status_code == 403
+        response = client.post("/internal/reservations/settle-call", json={
+            **credential, "call_id": "native-attempt-1",
+            "actual": usage(requests=1, tokens=45).model_dump(),
+        })
+        assert response.status_code == 200 and response.json()["state"] == "SETTLED"
+    assert store.get(run["id"])["reserved"]["requests"] == 1
+
+
 def test_clarification_survives_new_coordinator_and_completes(world):
     layer, store = world
     run = start(layer)

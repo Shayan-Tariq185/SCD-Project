@@ -231,3 +231,9 @@ entry's then-current absence of runtime evidence; it does not prove full live wo
 progress/phase-06-local-checks.json records merged-source offline tests and human
 Linux typecheck108. New bridge tests use synthetic HTTP inputs and fake authoritative
 receipts only. Real corpus/model/training/evaluation artifacts remain pending.
+
+Phase6 first bridge batch:156offline tests and human Linux mypy109 passed. After
+the human's PR23 merge/sync at1cee418, the call-budget ledger batch passed162tests
+in31.97s and Ruff. Human Linux mypy109passed; sanitized result metadata is saved
+in phase-06-budget-typecheck.json. These are synthetic offline
+concurrency/HTTP/restart checks, not observed M5/M10/M9 live spending enforcement.

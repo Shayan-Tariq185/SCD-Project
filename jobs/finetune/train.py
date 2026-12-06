@@ -33,7 +33,11 @@ def run_training(config_path: Path, *, smoke: bool = False) -> dict[str, Any]:
     bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16)
     tokenizer = AutoTokenizer.from_pretrained(cfg["base_model"], revision=cfg["base_revision"])
     model = AutoModelForCausalLM.from_pretrained(
-        cfg["base_model"], revision=cfg["base_revision"], quantization_config=bnb, device_map="auto"
+        cfg["base_model"],
+        revision=cfg["base_revision"],
+        quantization_config=bnb,
+        torch_dtype=torch.float16,
+        device_map="auto",
     )
     model = prepare_model_for_kbit_training(model)
     lora = LoraConfig(
@@ -59,7 +63,8 @@ def run_training(config_path: Path, *, smoke: bool = False) -> dict[str, Any]:
         "seed": int(cfg["seed"]),
         "logging_steps": 1 if smoke else 10,
         "save_strategy": "epoch",
-        "fp16": True,
+        "fp16": False,
+        "bf16": False,
     }
     sft_params = inspect.signature(SFTConfig.__init__).parameters
     if "max_length" in sft_params:

@@ -139,6 +139,14 @@ Capture E06-E11/E24 at the actual actions. Keep the known-good demo release.
 
 ## 9. Gate and stop
 
+Jenkins owned-replay delivery subsequently finished SUCCESS at
+aae21b439d78b5de2352a5b10643fe5b5124cf98. All six image scan gates, GHCR pushes,
+rendering, staged delivery and configured authenticated workflow/SSE checks ran
+successfully. The console also confirms 129 backend tests and mypy on 60 files.
+Detailed receipt downloads remain to be collected. This is owned synthetic replay;
+partner live integration, controlled rollback proof and full nightly evaluation
+remain separate. See docs/evidence/phase-05-jenkins-delivery-success.json.
+
 The subsequent validation returned to SUCCESS on the same dev commit, with 129
 backend tests, mypy on 60 files, 19 UI tests, lint and production UI build passing.
 The green -> intentional failure -> green sequence is now observed. It covers

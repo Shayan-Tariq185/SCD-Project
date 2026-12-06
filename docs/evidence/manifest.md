@@ -218,9 +218,22 @@ human-run; resource advice is provisional and never auto-applied. Expected
 future E06-E11/E24 must be captured at the real actions. Partner artifacts, live
 nightly reports and baselines are deliberately absent until genuine handoff.
 
-
 ## Member 2 Saved Evidence Artifacts (2026-12-06)
 
 - `docs/evidence/e4.png` & `docs/evidence/allcheckspassed.png`: GitHub Actions PR checks (`Required CI Gate`, `Python Lint & Types`, `Python Unit & Contract Tests`, `UI Tests & Build`, `Kubernetes Manifest Validate`, `Docker Build Matrix` 17 images + Trivy, `Behavior & Retrieval Baseline Gate`).
 - `docs/evidence/e21.png` & `docs/evidence/phase-02-retrieval-sample.json`: 20-query worksheet retrieval evaluation on 15-card sample snapshot (`158be44db886`; Keyword Recall@5=0.80 / nDCG@5=0.7815, Dense Recall@5=0.75 / nDCG@5=0.5948, Hybrid Recall@5=0.75 / nDCG@5=0.7500).
 - `docs/evidence/training_evidence(colab).png`, `data/finetune/manifest.json`, & `artifacts/model-manifest.json`: Colab T4 QLoRA training on `Qwen/Qwen2.5-1.5B-Instruct` (356 train / 124 held-out rows), exported GGUF SHA-256 `ddf87f150e3f4f9cb1582719f5c1ee15fc9c7529a7fbfb4de6e9ecda3de38686`.
+
+## Phase5 observed delivery and Phase6 baseline (2026-12-06)
+
+phase-05-delivery.json, phase-05-authenticated-smoke.json and
+phase-05-image-manifest.json are downloaded real Jenkins receipts for
+aae21b439d78b5de2352a5b10643fe5b5124cf98: owned-replay deliveryPASS, rollbacknotrequired,
+authenticated workflow/SSE reconnectPASS and six matching image digests. The
+green/fail/green validation sequence is builds2/3/4. Idle CI samples and their
+summary are phase-05-resources-cicd*.json. This supersedes the earlier preparation
+entry's then-current absence of runtime evidence; it does not prove full live work.
+
+progress/phase-06-local-checks.json records merged-source offline tests and human
+Linux typecheck108. New bridge tests use synthetic HTTP inputs and fake authoritative
+receipts only. Real corpus/model/training/evaluation artifacts remain pending.

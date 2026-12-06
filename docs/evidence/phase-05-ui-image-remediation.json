@@ -1,0 +1,19 @@
+{
+  "phase": 5,
+  "date": "2026-12-06",
+  "source": "Human-downloaded Jenkins scan-ui.json",
+  "failed_commit": "052aba99fa33957c4d372931e5f14110646d37e1",
+  "registry_login": "SUCCEEDED",
+  "old_runtime_image": "nginxinc/nginx-unprivileged:1.28.0-alpine",
+  "detected_os": "alpine 3.21.5",
+  "scanner_reported_eosl": true,
+  "high_findings": 66,
+  "critical_findings": 3,
+  "delivery": "Stopped at first image scan before pushes/deployment",
+  "replacement_runtime_image": "nginx/nginx-unprivileged:1.30.8-alpine-slim",
+  "upstream_reference": "https://github.com/nginx/docker-nginx-unprivileged/blob/main/stable/alpine-slim/Dockerfile",
+  "reason": "Current upstream stable slim image; avoids unused image-filter, XSLT, GeoIP and njs modules and their dependencies",
+  "cleanup_fix": "Remove only the private mktemp Docker config directory including buildx files; preserve original command exit status",
+  "rescan": "PENDING_HUMAN_JENKINS_BUILD",
+  "security_gate": "HIGH_CRITICAL_EXIT_1_UNCHANGED"
+}

@@ -139,6 +139,25 @@ Capture E06-E11/E24 at the actual actions. Keep the known-good demo release.
 
 ## 9. Gate and stop
 
+The subsequent validation returned to SUCCESS on the same dev commit, with 129
+backend tests, mypy on 60 files, 19 UI tests, lint and production UI build passing.
+The green -> intentional failure -> green sequence is now observed. It covers
+validation and pre-delivery rejection, not an actual image promotion or rollback.
+
+The human also ran NEGATIVE_TEST=true on the same dev commit. All checks passed
+before the intentional invalid-SHA guard raised GateError and Jenkins ended
+FAILURE (exit 1). Delivery and nightly stages were skipped due to that failure.
+This demonstrates a failed gate prevents subsequent delivery; rollback after an
+actual deployment remains separate. See phase-05-jenkins-negative.json in evidence.
+
+Actual Jenkins validation subsequently passed at dev commit
+052aba99fa33957c4d372931e5f14110646d37e1: lint, 129 backend tests, mypy on
+60 source files, 19 UI tests and UI typecheck/production build. npm reported zero
+vulnerabilities. Validation-only delivery and nightly stages were skipped as
+intended. The supplied console log does not identify its build number. Evidence:
+docs/evidence/phase-05-jenkins-validation.json. Negative and restored-green runs
+remain pending; this green validation is not a full delivery acceptance result.
+
 Observed bootstrap checkpoint (2026-12-06): controller 1/1 and agent 2/2 Running;
 the scd-linux node connected after the human replaced its incorrect credential.
 The dind listener conflict was fixed by explicitly passing dockerd before its

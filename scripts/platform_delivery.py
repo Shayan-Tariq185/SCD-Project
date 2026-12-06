@@ -52,10 +52,10 @@ def render(plan, sha):
         raise ValueError("Image manifest does not match checkout")
     with tempfile.TemporaryDirectory(prefix="scd-render-") as directory:
         overlay = Path(directory)
-        # Absolute file references are permitted explicitly; renderer reads only repository resources.
-        resources = [str(ROOT / "k8s/base")]
+        # Kustomize directory roots must be relative even with LoadRestrictionsNone.
+        resources = [os.path.relpath(ROOT / "k8s/base", overlay)]
         if plan["mode"] == "full":
-            resources.append(str(ROOT / plan["partner"]["kustomize_directory"]))
+            resources.append(os.path.relpath(ROOT / plan["partner"]["kustomize_directory"], overlay))
         config = plan["config"]
         data = {
             "apiVersion": "kustomize.config.k8s.io/v1beta1",

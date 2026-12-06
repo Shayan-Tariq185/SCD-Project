@@ -226,6 +226,7 @@
             "name": "builder",
             "image": "docker:29.9.3-dind",
             "args": [
+              "dockerd",
               "--host=tcp://127.0.0.1:2375",
               "--tls=false"
             ],

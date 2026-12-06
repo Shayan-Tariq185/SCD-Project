@@ -308,6 +308,8 @@ def test_ci_rbac_and_daemon_are_scoped_and_controller_has_no_executor():
     )
     assert agent["spec"]["replicas"] == 0
     builder = agent["spec"]["template"]["spec"]["containers"][1]
+    # Explicit dockerd avoids dind prepending its wildcard TCP listener.
+    assert builder["args"][0] == "dockerd"
     assert "--host=tcp://127.0.0.1:2375" in builder["args"]
     assert "setNumExecutors(0)" in (ROOT / "infra/jenkins/00-executors.groovy").read_text()
 

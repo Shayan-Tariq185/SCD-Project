@@ -1,0 +1,23 @@
+{
+  "phase": 3,
+  "date": "2026-12-05",
+  "source": "Human-supplied dry-run/apply/wait/pod/PVC and smoke outputs",
+  "context": "scd",
+  "namespace": "idea-validator",
+  "image_tag": "7af276824aaf",
+  "server_dry_run": "PASS",
+  "rules_configmap": "verdict-rules created in foundation",
+  "migration_job": "migrate-app-7af276824aaf-20261205200219",
+  "migration_status": "Complete",
+  "thin_application_infrastructure_pods_ready": 6,
+  "pvc": {
+    "name": "data-postgres-0",
+    "status": "Bound",
+    "capacity": "2Gi"
+  },
+  "engine_http": "PASS_SYNTHETIC_INPUTS_REAL_POD_HTTP",
+  "config_version": "verdict-defaults-v1",
+  "model_calls": 0,
+  "full_system_accuracy": "NOT_MEASURED",
+  "screenshots": "Saved separately per user; repository copy deferred"
+}

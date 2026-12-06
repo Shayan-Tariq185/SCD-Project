@@ -1,0 +1,23 @@
+{
+  "dimension": "demand_pain",
+  "version": "v1",
+  "direction": "higher_is_better",
+  "features": ["independent_sources", "complaint_frequency", "trend_label"],
+  "abstention_rule": "Abstain when zero independent problem sources or insufficient evidence exist.",
+  "anchors": {
+    "0": "No verifiable user pain or demand; purely hypothetical problem.",
+    "1": "Single isolated complaint with no recurring pattern or urgency.",
+    "2": "Minor annoyance mentioned by 2 sources, easily tolerated with existing habits.",
+    "3": "Clear recurring pain across 3+ independent sources with explicit workarounds.",
+    "4": "Strong, frequent pain across multiple platforms with active requests for a solution.",
+    "5": "Severe, urgent, widespread pain with repeated willingness-to-pay or switching signals."
+  },
+  "examples": [
+    {"score": 0, "idea": "App that changes desktop wallpaper every 7 seconds", "evidence_summary": "No complaints found.", "rationale": "Zero verifiable pain."},
+    {"score": 1, "idea": "Custom XML formatter for niche legacy printer", "evidence_summary": "1 old forum post.", "rationale": "Single isolated mention."},
+    {"score": 2, "idea": "Browser tab counter badge", "evidence_summary": "2 minor posts.", "rationale": "Mild annoyance, low urgency."},
+    {"score": 3, "idea": "CLI to convert architectural CAD layers to SVG", "evidence_summary": "3 HN/SE posts describing manual scripts.", "rationale": "Recurring workflow pain."},
+    {"score": 4, "idea": "Automated PR checklist for student Capstone repos", "evidence_summary": "5 independent threads across GH/SE.", "rationale": "Frequent pain across platforms."},
+    {"score": 5, "idea": "Offline-first medical clinic queue & SMS reminder tool", "evidence_summary": "6+ field reports of missed appointments costing revenue.", "rationale": "Urgent, high-cost recurring pain."}
+  ]
+}

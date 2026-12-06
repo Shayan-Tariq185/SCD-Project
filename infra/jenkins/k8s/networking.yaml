@@ -1,0 +1,46 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ci-default-deny, namespace: cicd}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ci-dns, namespace: cicd}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ci-controller, namespace: cicd}
+spec:
+  podSelector: {matchLabels: {app: jenkins}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: jenkins-agent}}}]
+      ports: [{port: 8080}]
+  egress:
+    - ports: [{port: 443, protocol: TCP}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ci-agent, namespace: cicd}
+spec:
+  podSelector: {matchLabels: {app: jenkins-agent}}
+  policyTypes: [Egress]
+  egress:
+    - to: [{podSelector: {matchLabels: {app: jenkins}}}]
+      ports: [{port: 8080}]
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: idea-validator}}
+          podSelector: {matchLabels: {app: ui}}
+      ports: [{port: 8080}]
+    # CI provisioning/build traffic only; these rules are never applied to application pods.
+    - ports: [{port: 443, protocol: TCP}, {port: 6443, protocol: TCP}, {port: 8443, protocol: TCP}, {port: 80, protocol: TCP}]

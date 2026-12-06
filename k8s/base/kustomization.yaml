@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: idea-validator
+resources:
+  - config.yaml
+  - storage.yaml
+  - workloads.yaml
+  - networking.yaml
+  - ci-access.yaml
+  - migrate-app.yaml
+configMapGenerator:
+  - name: verdict-rules
+    files:
+      - verdict.json=verdict-rules.json
+  - name: postgres-app-init
+    files:
+      - init-app.sh=postgres-init.sh
+generatorOptions:
+  disableNameSuffixHash: true
+  labels:
+    scd.stage: foundation

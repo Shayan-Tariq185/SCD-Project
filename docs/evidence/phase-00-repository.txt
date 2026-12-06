@@ -1,0 +1,42 @@
+Human screenshot reviewed in chat, 2026-12-03 Asia/Karachi.
+Repository: https://github.com/Shayan-Tariq185/SCD-Project
+Child local clone: Project/SCD-Project
+User verified browser Quick setup before clone; clone reported empty repository.
+Seed root commit: fa3bafa (short SHA shown; full SHA not supplied).
+Message: chore(repo): bootstrap project
+Files: README.md and .gitignore only, 2 files / 41 insertions.
+Push: new remote branch main -> main, tracking origin/main, successful.
+Screenshot inspected in chat; no local screenshot file supplied.
+Pending: enforceable main/dev protection, dev/member-1/member-2 creation,
+partner access/review and final required check names after Phase1 workflow.
+
+Follow-up: human screenshot confirms new dev push and origin/dev tracking.
+User reports main/dev protection and member-1 branch/push done. Assistant read
+child .git/HEAD directly: refs/heads/member-1. No Git command executed by assistant.
+Protection screenshots still pending, member-1 push only human-reported,
+Mahrukh access/member-2/review pending. No implementation PR or checks exist yet.
+
+Current decision: user explicitly directs main protected/dev unprotected. Main
+rule-list screenshot inspected; detailed settings confirmed by user, not visually
+verified. Member-1 remote push now verified in supplied pasted output. No dev
+protection evidence requested under this override. Issue/partner review pending.
+
+Later screenshot verifies issue #1: M1: agree Phase 0 architecture and contracts.
+User reports planning work committed/pushed and PR merged into dev. No merged PR
+URL, number or merge SHA supplied yet. Mahrukh's permission to merge was reported;
+substantive contract acknowledgment and actual PR review not independently verified.
+
+Merged PR screenshot supplied:
+https://github.com/Shayan-Tariq185/SCD-Project/pull/2
+Title: docs(phase0): define architecture and shared contracts
+Merged into dev from member-1 by Shayan-Tariq185; 32 changed files.
+Source commit short SHA: fc72ff4. Merge commit short SHA: 13d62e8.
+Screenshot shows Checks 0 and No reviews. Record no actual GitHub review or CI
+success for this PR. Mahrukh verbal agreement is separately reported by Member1.
+Issue #1 linked by Closes #1. Keep member-1 branch.
+
+Follow-up PR3 screenshot verified:
+https://github.com/Shayan-Tariq185/SCD-Project/pull/3
+Title: docs(phase0): record access checks and query review
+Merged member-1 -> dev; merge short SHA3e43def.21 changed files,2 commits.
+Screenshot shows0 checks/No reviews. Merge verified; formal review/CI not claimed.

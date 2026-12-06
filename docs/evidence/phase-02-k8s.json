@@ -1,0 +1,46 @@
+{
+  "phase": 2,
+  "date": "2026-12-05",
+  "source": "Human terminal screenshot",
+  "context": "scd",
+  "minikube_version": "1.39.0",
+  "kubernetes_version": "1.37.0",
+  "containerd_version": "2.3.4",
+  "node_status": "Ready",
+  "enabled_addons": [
+    "storage-provisioner",
+    "default-storageclass",
+    "metrics-server",
+    "ingress"
+  ],
+  "phase2_image_load": "COMPLETED_HUMAN_COMMAND_RETURNED",
+  "phase2_migration": "COMPLETE_migrate-app-2ec7f4936360-20261205170629",
+  "phase2_application_rollout": "PASS_SIX_THIN_PODS_READY",
+  "phase2_accounts_smoke": "PASS_INGRESS_HTTP_127_0_0_1",
+  "screenshots": "User saves in a separate local folder and will copy to repository at project completion; paths not supplied or inspected",
+  "rendered_image_tag": "2ec7f4936360",
+  "server_dry_run": "PASS",
+  "profile_conversation_after_restart": "PASS_REPORTED_BY_HUMAN_RUN_SMOKE; separate restart-rollout output not supplied",
+  "pvc": {
+    "name": "data-postgres-0",
+    "status": "Bound",
+    "capacity": "2Gi",
+    "volume": "pvc-43da2a8b-052c-4040-bf4d-02d6af06ddc9"
+  },
+  "browser_phase2_ingress": {
+    "status": "USER_SUPPLIED_SAVED_PROFILE_SCREENSHOT_AFTER_REFRESH_CHECK_INSTRUCTIONS",
+    "saved_version": 1,
+    "skills": [
+      "Python",
+      "React"
+    ],
+    "interests": [
+      "Education"
+    ],
+    "hours_per_person_per_week": 10,
+    "weeks_available": 4,
+    "team_size": 2,
+    "total_capacity_hours": 80,
+    "limit": "Screenshot inspected in chat; intervening refresh is user-provided context. Screenshot stored outside repo per user."
+  }
+}

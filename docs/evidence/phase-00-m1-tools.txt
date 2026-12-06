@@ -1,0 +1,25 @@
+Member 1 human-run PowerShell output summary, supplied 2026-12-03 Asia/Karachi.
+Source: user attachment 38019b5e-d097-4e9e-873f-028dab993af6/Pasted text.txt.
+No screenshot or command exit codes were supplied; visible output reviewed.
+Git: 2.56.1.windows.1
+gh: initially not recognized; subsequent user screenshots show successful installation and
+    gh version 2.106.0 (2026-11-25) in fresh Windows PowerShell. Version verified.
+Python: 3.12.10
+Node: v26.13.1
+npm: 11.20.0
+Docker client: 29.9.3; context desktop-linux
+Docker server: initially FAILED with missing named pipe; subsequent user screenshot
+shows Docker Desktop 4.99.0, Engine 29.9.3, server linux/amd64. Engine check verified.
+Compose: v5.7.0
+kubectl client: v1.36.1; Kustomize v5.8.1
+Minikube: initially not recognized; user explained prior installation was inside WSL.
+Subsequent Windows installation screenshot shows v1.39.0, commit
+7a9f6a841470a207de8cf4bafccee0969d8ba10; exit guard returned without error.
+Windows client version verified; no cluster started/tested.
+Logical processors: 8
+Physical RAM bytes: 16892956672
+C free bytes: 339472183296
+Next action: human GitHub authentication/access check, then remote ref inspection
+before choosing any bootstrap commands. Member 2 environment remains pending.
+GitHub CLI screenshots were inspected in chat; no local screenshot file path supplied.
+No repository/bootstrap/cluster verification inferred.

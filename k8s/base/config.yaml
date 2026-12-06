@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scaffold-config
+  labels: {scd.stage: foundation}
+data:
+  SCAFFOLD_MODE: "true"
+  COOKIE_SECURE: "false" # Minikube loopback HTTP only; true with HTTPS.
+  PUBLIC_ORIGINS: http://localhost:8080,http://127.0.0.1:8080,http://127.0.0.1
+  APP_DB_HOST: postgres
+  APP_DB_NAME: scd
+  APP_DB_USER: scd_app
+  REDIS_HOST: redis
+  PROFILE_URL: http://profile:8000
+  VERDICT_URL: http://verdict:8000
+  ORCHESTRATOR_URL: http://orchestrator:8000
+  IDEATION_URL: http://ideation:8000
+  WORKFLOW_MODE: replay
+  GATEWAY_UPSTREAM: gateway:8000
+  API_PUBLIC_BASE: /api

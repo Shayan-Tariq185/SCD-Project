@@ -1,0 +1,20 @@
+{
+  "date_local": "2026-12-03",
+  "timezone": "Asia/Karachi",
+  "phase": 1,
+  "python": "3.12.10 (human-created local .venv)",
+  "node": "26.13.1",
+  "checks": [
+    {"command":".\\.venv\\Scripts\\python.exe -m pytest tests services --ignore=services/ui -q","status":"PASS","tests":19,"note":"Includes in-process ASGI round trip with temporary SQLite; no network/Postgres/Redis. One Starlette/httpx deprecation warning."},
+    {"command":".\\.venv\\Scripts\\python.exe -m ruff check .","status":"PASS"},
+    {"command":".\\.venv\\Scripts\\python.exe -m mypy","status":"PASS","source_files":31},
+    {"command":"npm.cmd --prefix services/ui run test -- --run","status":"PASS","tests":3,"vitest":"4.1.12"},
+    {"command":"npm.cmd --prefix services/ui run build","status":"PASS","vite":"7.3.8","note":"TypeScript noEmit and production build"},
+    {"command":".\\.venv\\Scripts\\python.exe -m pip wheel --no-cache-dir --no-index --no-deps --no-build-isolation . --wheel-dir tmp/wheels","status":"PASS","wheel_sha256":"dbfd9d0f76676dbbdf868adc3377f7f5dd174ddbf661f306b0787caeac36aaf9","note":"No download/install; earlier cache permission denial recorded and approved retry succeeded."},
+    {"command":"PowerShell Parser.ParseFile (no execution)","status":"PASS","scripts":7},
+    {"command":"Git-bundled bash -n separately for UI start and both PostgreSQL init copies","status":"PASS","note":"Shell syntax only; no Git/container/database command executed"},
+    {"command":"Human npm audit saved before/after JSON","status":"PASS_AFTER_FIX","before_vulnerabilities":4,"after_vulnerabilities":0}
+  ],
+  "pending":["Actual Docker image builds/non-root inspect/Linux dependency compatibility", "Compose/Postgres/Redis/migration/persistence restart and browser round trip", "kubectl Kustomize render/server validation and staged thin deployment", "Ingress/HPA/resource observations", "Mahrukh Actions/service handoff and actual review/PR evidence", "Local screenshot artifacts"],
+  "limitations":"Offline success is not live deployment or whole-product acceptance. Initial image/resource pins need real build/scan/measurement. Phase0 gaps remain documented."
+}

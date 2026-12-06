@@ -1,0 +1,39 @@
+{
+  "notice": "HYPOTHETICAL contract examples, not source observations or live results",
+  "profile": {
+    "schema_version": "0.1.0-draft",
+    "user_id": "example-user",
+    "skills": [
+      "python",
+      "react"
+    ],
+    "hours_per_week": 10,
+    "hours_semantics": "per_member_per_week",
+    "weeks_available": 4,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "portfolio",
+    "interests": [
+      "education"
+    ],
+    "version": 1
+  },
+  "event": {
+    "schema_version": "0.1.0-draft",
+    "run_id": "example-run",
+    "sequence": 1,
+    "type": "state",
+    "state": "CREATED",
+    "timestamp": "2026-12-03T16:00:00Z",
+    "payload": {
+      "message": "Run saved"
+    }
+  },
+  "invalid_profile": {
+    "reason": "negative hours and invalid goal must be rejected in Phase 1",
+    "payload": {
+      "hours_per_week": -1,
+      "goal": "guaranteed_profit"
+    }
+  }
+}

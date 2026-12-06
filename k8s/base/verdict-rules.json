@@ -1,0 +1,87 @@
+{
+  "engine_version": "m11-v1",
+  "configs": {
+    "startup": {
+      "schema_version": "0.1.0-draft",
+      "version": "verdict-defaults-v1",
+      "goal": "startup",
+      "weights": {
+        "demand_pain": 25,
+        "competition": 20,
+        "differentiation": 20,
+        "feasibility": 15,
+        "risk": 15,
+        "learning": 5
+      },
+      "thresholds": {
+        "T_go": 70,
+        "T_no": 50,
+        "floor": 1.5
+      },
+      "confidence_threshold": 0.5,
+      "sensitivity_version": "relative20-leastconfidence-v1",
+      "whatif_search_version": "grid-halfpoint-two-fields-v1"
+    },
+    "portfolio": {
+      "schema_version": "0.1.0-draft",
+      "version": "verdict-defaults-v1",
+      "goal": "portfolio",
+      "weights": {
+        "demand_pain": 15,
+        "competition": 15,
+        "differentiation": 15,
+        "feasibility": 25,
+        "risk": 10,
+        "learning": 20
+      },
+      "thresholds": {
+        "T_go": 70,
+        "T_no": 50,
+        "floor": 1.5
+      },
+      "confidence_threshold": 0.5,
+      "sensitivity_version": "relative20-leastconfidence-v1",
+      "whatif_search_version": "grid-halfpoint-two-fields-v1"
+    },
+    "course_project": {
+      "schema_version": "0.1.0-draft",
+      "version": "verdict-defaults-v1",
+      "goal": "course_project",
+      "weights": {
+        "demand_pain": 10,
+        "competition": 10,
+        "differentiation": 15,
+        "feasibility": 35,
+        "risk": 10,
+        "learning": 20
+      },
+      "thresholds": {
+        "T_go": 70,
+        "T_no": 50,
+        "floor": 1.5
+      },
+      "confidence_threshold": 0.5,
+      "sensitivity_version": "relative20-leastconfidence-v1",
+      "whatif_search_version": "grid-halfpoint-two-fields-v1"
+    }
+  },
+  "whatif": {
+    "version": "grid-halfpoint-two-fields-v1",
+    "max_changed_fields": 2,
+    "hours_add": [
+      2,
+      5
+    ],
+    "weeks_add": [
+      1,
+      2
+    ],
+    "team_add": [
+      1
+    ],
+    "scope_effort_factors": [
+      0.75,
+      0.5
+    ]
+  }
+}

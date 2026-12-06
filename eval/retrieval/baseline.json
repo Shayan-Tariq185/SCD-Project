@@ -1,0 +1,9 @@
+{
+  "scope": "fixture_ci_regression_baseline",
+  "mode": "hybrid",
+  "k": 5,
+  "recall_at_k": 0.85,
+  "ndcg_at_k": 0.8,
+  "max_drop_tolerance": 0.05,
+  "note": "Live 1500-card snapshot baseline is recorded separately after human ingestion."
+}

@@ -1,0 +1,53 @@
+{
+  "status": "Phase4 owned workflow deployment; live partner integration pending",
+  "context": ".",
+  "owned": [
+    {
+      "name": "ui",
+      "dockerfile": "services/ui/Dockerfile",
+      "thin": true
+    },
+    {
+      "name": "gateway",
+      "dockerfile": "services/gateway/Dockerfile",
+      "thin": true
+    },
+    {
+      "name": "profile",
+      "dockerfile": "services/profile/Dockerfile",
+      "thin": true
+    },
+    {
+      "name": "verdict",
+      "dockerfile": "services/verdict/Dockerfile",
+      "thin": true
+    },
+    {
+      "name": "orchestrator",
+      "dockerfile": "services/orchestrator/Dockerfile",
+      "thin": true
+    },
+    {
+      "name": "ideation",
+      "dockerfile": "services/ideation/Dockerfile",
+      "thin": true
+    }
+  ],
+  "infrastructure": [
+    "pgvector/pgvector:0.8.1-pg17",
+    "redis:7.4.2-alpine"
+  ],
+  "partner_pending": [
+    "scouts",
+    "tools",
+    "kb",
+    "analyst",
+    "validators",
+    "scorer",
+    "critic",
+    "agentops",
+    "ingest",
+    "finetune",
+    "evaluate"
+  ]
+}

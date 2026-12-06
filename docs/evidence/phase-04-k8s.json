@@ -1,0 +1,43 @@
+{
+  "phase": 4,
+  "date": "2026-12-05",
+  "image_tag": "e38a4b0e9e06",
+  "mode": "replay",
+  "source": "Human screenshots and successful human-run smoke output",
+  "namespace": "idea-validator",
+  "context": "scd",
+  "migration_job": "migrate-app-e38a4b0e9e06-20261205221724",
+  "migration_status": "Completed",
+  "owned_deployments": [
+    "gateway",
+    "profile",
+    "verdict",
+    "ideation",
+    "orchestrator",
+    "ui"
+  ],
+  "rollouts": "PASS",
+  "owned_pods": "1/1 Running",
+  "postgres_pvc": "data-postgres-0",
+  "pvc_status": "Bound",
+  "pvc_capacity": "2Gi",
+  "http_ingress_smoke": "PASS",
+  "orchestrator_restart_recovery": "PASS",
+  "live_model_acceptance": false,
+  "policy_denial_tests": "NOT_RUN",
+  "browser": "PASS_OBSERVED_COMPLETED_VALIDATION_REPLAY_AT_127.0.0.1",
+  "browser_observation": {
+    "workflow_revision": 22,
+    "title": "Coursework Deadline Planner",
+    "state": "COMPLETED",
+    "verdict": "GO",
+    "score": 70.5,
+    "stability": "BORDERLINE",
+    "requests_used": 6,
+    "held": 0,
+    "cap": 24,
+    "cost_usd": 0,
+    "synthetic_label_visible": true,
+    "screenshot": "Supplied in conversation; user stores separately"
+  }
+}

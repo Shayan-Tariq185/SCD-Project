@@ -1,0 +1,904 @@
+{
+  "kind": "SYNTHETIC_ENGINE_ARITHMETIC_TEST_NOT_COLLECTED_EVIDENCE",
+  "baseline": {
+    "schema_version": "0.1.0-draft",
+    "idea_id": "synthetic-idea",
+    "version": 1,
+    "run_id": "synthetic-run",
+    "verdict": "GO",
+    "stability": "BORDERLINE",
+    "score": 70.5,
+    "confidence": 0.7166666666666667,
+    "gates": {
+      "evidence": {
+        "status": "PASS",
+        "reason": "At least 3 distinct referenced provenance groups across 2 platforms",
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ]
+      },
+      "feasibility": {
+        "status": "PASS",
+        "reason": "Estimated total effort fits total person-hour capacity",
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ]
+      },
+      "risk": {
+        "status": "PASS",
+        "reason": "No named legal/safety blocker supplied by the trusted assessment",
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ]
+      },
+      "duplicate": {
+        "status": "PASS",
+        "reason": "No same-user clone, or differentiation meets the 3-point exception",
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ]
+      }
+    },
+    "weights": {
+      "demand_pain": 15.0,
+      "competition": 15.0,
+      "differentiation": 15.0,
+      "feasibility": 25.0,
+      "risk": 10.0,
+      "learning": 20.0
+    },
+    "thresholds": {
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 1.5
+    },
+    "scores": [
+      {
+        "schema_version": "0.1.0-draft",
+        "dimension": "demand_pain",
+        "score": 3.5,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ],
+        "features": {},
+        "reason": "Invented score for arithmetic tests only",
+        "rubric_version": "example-rubric-v1",
+        "model": "synthetic-no-model",
+        "prompt_version": "example-prompt-v1"
+      },
+      {
+        "schema_version": "0.1.0-draft",
+        "dimension": "competition",
+        "score": 2.0,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ],
+        "features": {},
+        "reason": "Invented score for arithmetic tests only",
+        "rubric_version": "example-rubric-v1",
+        "model": "synthetic-no-model",
+        "prompt_version": "example-prompt-v1"
+      },
+      {
+        "schema_version": "0.1.0-draft",
+        "dimension": "differentiation",
+        "score": 3.0,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ],
+        "features": {},
+        "reason": "Invented score for arithmetic tests only",
+        "rubric_version": "example-rubric-v1",
+        "model": "synthetic-no-model",
+        "prompt_version": "example-prompt-v1"
+      },
+      {
+        "schema_version": "0.1.0-draft",
+        "dimension": "feasibility",
+        "score": 4.0,
+        "confidence": 0.6,
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ],
+        "features": {},
+        "reason": "Invented score for arithmetic tests only",
+        "rubric_version": "example-rubric-v1",
+        "model": "synthetic-no-model",
+        "prompt_version": "example-prompt-v1"
+      },
+      {
+        "schema_version": "0.1.0-draft",
+        "dimension": "risk",
+        "score": 3.5,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ],
+        "features": {},
+        "reason": "Invented score for arithmetic tests only",
+        "rubric_version": "example-rubric-v1",
+        "model": "synthetic-no-model",
+        "prompt_version": "example-prompt-v1"
+      },
+      {
+        "schema_version": "0.1.0-draft",
+        "dimension": "learning",
+        "score": 4.5,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ],
+        "features": {},
+        "reason": "Invented score for arithmetic tests only",
+        "rubric_version": "example-rubric-v1",
+        "model": "synthetic-no-model",
+        "prompt_version": "example-prompt-v1"
+      }
+    ],
+    "weakest_dimension": "competition",
+    "what_would_make_go": [],
+    "sensitivity": {
+      "version": "relative20-leastconfidence-v1",
+      "scenarios": [
+        {
+          "id": "weight:demand_pain:minus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 70.51764705882353,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:demand_pain:plus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 70.48235294117647,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:competition:minus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 71.5764705882353,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:competition:plus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "PIVOT",
+          "score": 69.4235294117647,
+          "flipped": true,
+          "reason": "Weighted score is between T_no and T_go; weakest dimension: competition"
+        },
+        {
+          "id": "weight:differentiation:minus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 70.87058823529412,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:differentiation:plus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 70.12941176470588,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:feasibility:minus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "PIVOT",
+          "score": 69.86666666666666,
+          "flipped": true,
+          "reason": "Weighted score is between T_no and T_go; weakest dimension: competition"
+        },
+        {
+          "id": "weight:feasibility:plus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 71.13333333333334,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:risk:minus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 70.5111111111111,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:risk:plus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 70.4888888888889,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:learning:minus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "PIVOT",
+          "score": 69.525,
+          "flipped": true,
+          "reason": "Weighted score is between T_no and T_go; weakest dimension: competition"
+        },
+        {
+          "id": "weight:learning:plus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 71.475,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "score:feasibility:minus1",
+          "change": "Least-confident score-1, clamped 0..5; fixed dimension tie order",
+          "verdict": "PIVOT",
+          "score": 65.5,
+          "flipped": true,
+          "reason": "Weighted score is between T_no and T_go; weakest dimension: competition"
+        },
+        {
+          "id": "score:feasibility:plus1",
+          "change": "Least-confident score+1, clamped 0..5; fixed dimension tie order",
+          "verdict": "GO",
+          "score": 75.5,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        }
+      ],
+      "least_confident_dimension": "feasibility",
+      "arithmetic": "exact rational from decimal input strings",
+      "score_exact": "141/2",
+      "confidence_exact": "43/60",
+      "scenario_details": [
+        {
+          "id": "weight:demand_pain:minus20",
+          "weights_exact": {
+            "demand_pain": "12",
+            "competition": "264/17",
+            "differentiation": "264/17",
+            "feasibility": "440/17",
+            "risk": "176/17",
+            "learning": "352/17"
+          },
+          "score_exact": "5994/85"
+        },
+        {
+          "id": "weight:demand_pain:plus20",
+          "weights_exact": {
+            "demand_pain": "18",
+            "competition": "246/17",
+            "differentiation": "246/17",
+            "feasibility": "410/17",
+            "risk": "164/17",
+            "learning": "328/17"
+          },
+          "score_exact": "5991/85"
+        },
+        {
+          "id": "weight:competition:minus20",
+          "weights_exact": {
+            "demand_pain": "264/17",
+            "competition": "12",
+            "differentiation": "264/17",
+            "feasibility": "440/17",
+            "risk": "176/17",
+            "learning": "352/17"
+          },
+          "score_exact": "6084/85"
+        },
+        {
+          "id": "weight:competition:plus20",
+          "weights_exact": {
+            "demand_pain": "246/17",
+            "competition": "18",
+            "differentiation": "246/17",
+            "feasibility": "410/17",
+            "risk": "164/17",
+            "learning": "328/17"
+          },
+          "score_exact": "5901/85"
+        },
+        {
+          "id": "weight:differentiation:minus20",
+          "weights_exact": {
+            "demand_pain": "264/17",
+            "competition": "264/17",
+            "differentiation": "12",
+            "feasibility": "440/17",
+            "risk": "176/17",
+            "learning": "352/17"
+          },
+          "score_exact": "6024/85"
+        },
+        {
+          "id": "weight:differentiation:plus20",
+          "weights_exact": {
+            "demand_pain": "246/17",
+            "competition": "246/17",
+            "differentiation": "18",
+            "feasibility": "410/17",
+            "risk": "164/17",
+            "learning": "328/17"
+          },
+          "score_exact": "5961/85"
+        },
+        {
+          "id": "weight:feasibility:minus20",
+          "weights_exact": {
+            "demand_pain": "16",
+            "competition": "16",
+            "differentiation": "16",
+            "feasibility": "20",
+            "risk": "32/3",
+            "learning": "64/3"
+          },
+          "score_exact": "1048/15"
+        },
+        {
+          "id": "weight:feasibility:plus20",
+          "weights_exact": {
+            "demand_pain": "14",
+            "competition": "14",
+            "differentiation": "14",
+            "feasibility": "30",
+            "risk": "28/3",
+            "learning": "56/3"
+          },
+          "score_exact": "1067/15"
+        },
+        {
+          "id": "weight:risk:minus20",
+          "weights_exact": {
+            "demand_pain": "46/3",
+            "competition": "46/3",
+            "differentiation": "46/3",
+            "feasibility": "230/9",
+            "risk": "8",
+            "learning": "184/9"
+          },
+          "score_exact": "3173/45"
+        },
+        {
+          "id": "weight:risk:plus20",
+          "weights_exact": {
+            "demand_pain": "44/3",
+            "competition": "44/3",
+            "differentiation": "44/3",
+            "feasibility": "220/9",
+            "risk": "12",
+            "learning": "176/9"
+          },
+          "score_exact": "3172/45"
+        },
+        {
+          "id": "weight:learning:minus20",
+          "weights_exact": {
+            "demand_pain": "63/4",
+            "competition": "63/4",
+            "differentiation": "63/4",
+            "feasibility": "105/4",
+            "risk": "21/2",
+            "learning": "16"
+          },
+          "score_exact": "2781/40"
+        },
+        {
+          "id": "weight:learning:plus20",
+          "weights_exact": {
+            "demand_pain": "57/4",
+            "competition": "57/4",
+            "differentiation": "57/4",
+            "feasibility": "95/4",
+            "risk": "19/2",
+            "learning": "24"
+          },
+          "score_exact": "2859/40"
+        },
+        {
+          "id": "score:feasibility:minus1",
+          "applicable": true,
+          "score_exact": "3"
+        },
+        {
+          "id": "score:feasibility:plus1",
+          "applicable": true,
+          "score_exact": "5"
+        }
+      ]
+    },
+    "versions": {
+      "engine": "m11-v1",
+      "rubric": "example-rubric-v1",
+      "prompt": "example-prompt-v1",
+      "config": "verdict-defaults-v1",
+      "profile": "1",
+      "idea": "1",
+      "model": "synthetic-no-model",
+      "evidence_snapshot": "synthetic-example-v1"
+    },
+    "reason": "All gates, confidence, score threshold and first-five floor pass",
+    "challenge_audit": {}
+  },
+  "competition_plus_one": {
+    "schema_version": "0.1.0-draft",
+    "idea_id": "synthetic-idea",
+    "version": 1,
+    "run_id": "synthetic-run",
+    "verdict": "GO",
+    "stability": "BORDERLINE",
+    "score": 73.5,
+    "confidence": 0.7166666666666667,
+    "gates": {
+      "evidence": {
+        "status": "PASS",
+        "reason": "At least 3 distinct referenced provenance groups across 2 platforms",
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ]
+      },
+      "feasibility": {
+        "status": "PASS",
+        "reason": "Estimated total effort fits total person-hour capacity",
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ]
+      },
+      "risk": {
+        "status": "PASS",
+        "reason": "No named legal/safety blocker supplied by the trusted assessment",
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ]
+      },
+      "duplicate": {
+        "status": "PASS",
+        "reason": "No same-user clone, or differentiation meets the 3-point exception",
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ]
+      }
+    },
+    "weights": {
+      "demand_pain": 15.0,
+      "competition": 15.0,
+      "differentiation": 15.0,
+      "feasibility": 25.0,
+      "risk": 10.0,
+      "learning": 20.0
+    },
+    "thresholds": {
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 1.5
+    },
+    "scores": [
+      {
+        "schema_version": "0.1.0-draft",
+        "dimension": "demand_pain",
+        "score": 3.5,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ],
+        "features": {},
+        "reason": "Invented score for arithmetic tests only",
+        "rubric_version": "example-rubric-v1",
+        "model": "synthetic-no-model",
+        "prompt_version": "example-prompt-v1"
+      },
+      {
+        "schema_version": "0.1.0-draft",
+        "dimension": "competition",
+        "score": 3.0,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ],
+        "features": {},
+        "reason": "Invented score for arithmetic tests only",
+        "rubric_version": "example-rubric-v1",
+        "model": "synthetic-no-model",
+        "prompt_version": "example-prompt-v1"
+      },
+      {
+        "schema_version": "0.1.0-draft",
+        "dimension": "differentiation",
+        "score": 3.0,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ],
+        "features": {},
+        "reason": "Invented score for arithmetic tests only",
+        "rubric_version": "example-rubric-v1",
+        "model": "synthetic-no-model",
+        "prompt_version": "example-prompt-v1"
+      },
+      {
+        "schema_version": "0.1.0-draft",
+        "dimension": "feasibility",
+        "score": 4.0,
+        "confidence": 0.6,
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ],
+        "features": {},
+        "reason": "Invented score for arithmetic tests only",
+        "rubric_version": "example-rubric-v1",
+        "model": "synthetic-no-model",
+        "prompt_version": "example-prompt-v1"
+      },
+      {
+        "schema_version": "0.1.0-draft",
+        "dimension": "risk",
+        "score": 3.5,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ],
+        "features": {},
+        "reason": "Invented score for arithmetic tests only",
+        "rubric_version": "example-rubric-v1",
+        "model": "synthetic-no-model",
+        "prompt_version": "example-prompt-v1"
+      },
+      {
+        "schema_version": "0.1.0-draft",
+        "dimension": "learning",
+        "score": 4.5,
+        "confidence": 0.8,
+        "evidence_ids": [
+          "fixture-0#chunk-1",
+          "fixture-1#chunk-1",
+          "fixture-2#chunk-1"
+        ],
+        "features": {},
+        "reason": "Invented score for arithmetic tests only",
+        "rubric_version": "example-rubric-v1",
+        "model": "synthetic-no-model",
+        "prompt_version": "example-prompt-v1"
+      }
+    ],
+    "weakest_dimension": "competition",
+    "what_would_make_go": [],
+    "sensitivity": {
+      "version": "relative20-leastconfidence-v1",
+      "scenarios": [
+        {
+          "id": "weight:demand_pain:minus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 73.62352941176471,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:demand_pain:plus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 73.37647058823529,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:competition:minus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 73.97647058823529,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:competition:plus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 73.02352941176471,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:differentiation:minus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 73.97647058823529,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:differentiation:plus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 73.02352941176471,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:feasibility:minus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 73.06666666666666,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:feasibility:plus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 73.93333333333334,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:risk:minus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 73.57777777777778,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:risk:plus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 73.42222222222222,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:learning:minus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 72.675,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "weight:learning:plus20",
+          "change": "Relative weight change; proportional redistribution, target clipped 0..100",
+          "verdict": "GO",
+          "score": 74.325,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        },
+        {
+          "id": "score:feasibility:minus1",
+          "change": "Least-confident score-1, clamped 0..5; fixed dimension tie order",
+          "verdict": "PIVOT",
+          "score": 68.5,
+          "flipped": true,
+          "reason": "Weighted score is between T_no and T_go; weakest dimension: competition"
+        },
+        {
+          "id": "score:feasibility:plus1",
+          "change": "Least-confident score+1, clamped 0..5; fixed dimension tie order",
+          "verdict": "GO",
+          "score": 78.5,
+          "flipped": false,
+          "reason": "All gates, confidence, score threshold and first-five floor pass"
+        }
+      ],
+      "least_confident_dimension": "feasibility",
+      "arithmetic": "exact rational from decimal input strings",
+      "score_exact": "147/2",
+      "confidence_exact": "43/60",
+      "scenario_details": [
+        {
+          "id": "weight:demand_pain:minus20",
+          "weights_exact": {
+            "demand_pain": "12",
+            "competition": "264/17",
+            "differentiation": "264/17",
+            "feasibility": "440/17",
+            "risk": "176/17",
+            "learning": "352/17"
+          },
+          "score_exact": "6258/85"
+        },
+        {
+          "id": "weight:demand_pain:plus20",
+          "weights_exact": {
+            "demand_pain": "18",
+            "competition": "246/17",
+            "differentiation": "246/17",
+            "feasibility": "410/17",
+            "risk": "164/17",
+            "learning": "328/17"
+          },
+          "score_exact": "6237/85"
+        },
+        {
+          "id": "weight:competition:minus20",
+          "weights_exact": {
+            "demand_pain": "264/17",
+            "competition": "12",
+            "differentiation": "264/17",
+            "feasibility": "440/17",
+            "risk": "176/17",
+            "learning": "352/17"
+          },
+          "score_exact": "6288/85"
+        },
+        {
+          "id": "weight:competition:plus20",
+          "weights_exact": {
+            "demand_pain": "246/17",
+            "competition": "18",
+            "differentiation": "246/17",
+            "feasibility": "410/17",
+            "risk": "164/17",
+            "learning": "328/17"
+          },
+          "score_exact": "6207/85"
+        },
+        {
+          "id": "weight:differentiation:minus20",
+          "weights_exact": {
+            "demand_pain": "264/17",
+            "competition": "264/17",
+            "differentiation": "12",
+            "feasibility": "440/17",
+            "risk": "176/17",
+            "learning": "352/17"
+          },
+          "score_exact": "6288/85"
+        },
+        {
+          "id": "weight:differentiation:plus20",
+          "weights_exact": {
+            "demand_pain": "246/17",
+            "competition": "246/17",
+            "differentiation": "18",
+            "feasibility": "410/17",
+            "risk": "164/17",
+            "learning": "328/17"
+          },
+          "score_exact": "6207/85"
+        },
+        {
+          "id": "weight:feasibility:minus20",
+          "weights_exact": {
+            "demand_pain": "16",
+            "competition": "16",
+            "differentiation": "16",
+            "feasibility": "20",
+            "risk": "32/3",
+            "learning": "64/3"
+          },
+          "score_exact": "1096/15"
+        },
+        {
+          "id": "weight:feasibility:plus20",
+          "weights_exact": {
+            "demand_pain": "14",
+            "competition": "14",
+            "differentiation": "14",
+            "feasibility": "30",
+            "risk": "28/3",
+            "learning": "56/3"
+          },
+          "score_exact": "1109/15"
+        },
+        {
+          "id": "weight:risk:minus20",
+          "weights_exact": {
+            "demand_pain": "46/3",
+            "competition": "46/3",
+            "differentiation": "46/3",
+            "feasibility": "230/9",
+            "risk": "8",
+            "learning": "184/9"
+          },
+          "score_exact": "3311/45"
+        },
+        {
+          "id": "weight:risk:plus20",
+          "weights_exact": {
+            "demand_pain": "44/3",
+            "competition": "44/3",
+            "differentiation": "44/3",
+            "feasibility": "220/9",
+            "risk": "12",
+            "learning": "176/9"
+          },
+          "score_exact": "3304/45"
+        },
+        {
+          "id": "weight:learning:minus20",
+          "weights_exact": {
+            "demand_pain": "63/4",
+            "competition": "63/4",
+            "differentiation": "63/4",
+            "feasibility": "105/4",
+            "risk": "21/2",
+            "learning": "16"
+          },
+          "score_exact": "2907/40"
+        },
+        {
+          "id": "weight:learning:plus20",
+          "weights_exact": {
+            "demand_pain": "57/4",
+            "competition": "57/4",
+            "differentiation": "57/4",
+            "feasibility": "95/4",
+            "risk": "19/2",
+            "learning": "24"
+          },
+          "score_exact": "2973/40"
+        },
+        {
+          "id": "score:feasibility:minus1",
+          "applicable": true,
+          "score_exact": "3"
+        },
+        {
+          "id": "score:feasibility:plus1",
+          "applicable": true,
+          "score_exact": "5"
+        }
+      ]
+    },
+    "versions": {
+      "engine": "m11-v1",
+      "rubric": "example-rubric-v1",
+      "prompt": "example-prompt-v1",
+      "config": "verdict-defaults-v1",
+      "profile": "1",
+      "idea": "1",
+      "model": "synthetic-no-model",
+      "evidence_snapshot": "synthetic-example-v1"
+    },
+    "reason": "All gates, confidence, score threshold and first-five floor pass",
+    "challenge_audit": {}
+  },
+  "notice": "No human labels, model calls or end-to-end accuracy measured."
+}

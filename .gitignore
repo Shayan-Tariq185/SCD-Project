@@ -21,5 +21,12 @@ tmp/
 *.pth
 *.ckpt
 artifacts/weights/
+build/
+*.egg-info/
+artifacts/k8s-work/
+artifacts/k8s-rendered.yaml
+artifacts/migration-job.txt
+artifacts/jenkins-work/
+artifacts/jenkins-rendered.yaml
+artifacts/ci/
 # Keep small manifests, labelled evaluation records and real evidence reviewable.
-

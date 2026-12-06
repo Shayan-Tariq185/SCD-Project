@@ -1,0 +1,84 @@
+apiVersion: v1
+kind: Service
+metadata: {name: postgres, labels: {scd.stage: foundation}}
+spec:
+  clusterIP: None
+  selector: {app: postgres}
+  ports: [{port: 5432, targetPort: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: postgres, labels: {scd.stage: foundation}}
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata: {labels: {app: postgres}}
+    spec:
+      securityContext: {runAsUser: 999, runAsGroup: 999, fsGroup: 999, runAsNonRoot: true}
+      containers:
+        - name: postgres
+          image: pgvector/pgvector:0.8.1-pg17
+          ports: [{containerPort: 5432}]
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          env:
+            - {name: POSTGRES_DB, value: scd}
+            - {name: POSTGRES_USER, value: scd_admin}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: app-secrets, key: POSTGRES_PASSWORD}}
+            - name: APP_DB_PASSWORD
+              valueFrom: {secretKeyRef: {name: app-secrets, key: APP_DB_PASSWORD}}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+            - {name: init, mountPath: /docker-entrypoint-initdb.d, readOnly: true}
+            - {name: run, mountPath: /var/run/postgresql}
+            - {name: temp, mountPath: /tmp}
+          resources:
+            requests: {cpu: 100m, memory: 192Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          startupProbe: {exec: {command: [pg_isready, -U, scd_admin, -d, scd]}, periodSeconds: 3, failureThreshold: 40}
+          readinessProbe: {exec: {command: [pg_isready, -U, scd_admin, -d, scd]}, periodSeconds: 5}
+          livenessProbe: {exec: {command: [pg_isready, -U, scd_admin, -d, scd]}, periodSeconds: 10}
+      volumes:
+        - {name: init, configMap: {name: postgres-app-init, defaultMode: 493}}
+        - {name: run, emptyDir: {}}
+        - {name: temp, emptyDir: {}}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 2Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: redis, labels: {scd.stage: foundation}}
+spec:
+  selector: {app: redis}
+  ports: [{port: 6379, targetPort: 6379}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: redis, labels: {scd.stage: foundation}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: redis}}
+  template:
+    metadata: {labels: {app: redis}}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 999, runAsGroup: 999}
+      containers:
+        - name: redis
+          image: redis:7.4.2-alpine
+          args: [--save, "", --appendonly, "no", --maxmemory, 32mb, --maxmemory-policy, allkeys-lru]
+          ports: [{containerPort: 6379}]
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: data, mountPath: /data}]
+          resources:
+            requests: {cpu: 25m, memory: 48Mi}
+            limits: {cpu: 250m, memory: 96Mi}
+          startupProbe: {exec: {command: [redis-cli, ping]}, periodSeconds: 3, failureThreshold: 40}
+          readinessProbe: {exec: {command: [redis-cli, ping]}, periodSeconds: 5}
+          livenessProbe: {exec: {command: [redis-cli, ping]}, periodSeconds: 10}
+      volumes: [{name: data, emptyDir: {}}]

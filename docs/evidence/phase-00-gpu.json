@@ -1,0 +1,11 @@
+{
+  "status": "success",
+  "provider": "Google Colab",
+  "gpu_name": "Tesla T4",
+  "gpu_memory_mib": 15360,
+  "command": "nvidia-smi --query-gpu=name,memory.total --format=csv,noheader",
+  "evidence_source": "Transcribed from user-supplied executed notebook screenshot",
+  "observed_date_local": "2026-12-03",
+  "timezone": "Asia/Karachi",
+  "scope": "GPU allocation access only; no model downloaded, training run or future availability guarantee"
+}

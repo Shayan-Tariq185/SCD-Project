@@ -1,0 +1,30 @@
+{
+  "phase": 5,
+  "date": "2026-12-06",
+  "source": "Human-supplied complete Jenkins console log",
+  "job": "scd-dev",
+  "build_number": 3,
+  "commit": "052aba99fa33957c4d372931e5f14110646d37e1",
+  "parameters": {
+    "VALIDATION_ONLY": true,
+    "NEGATIVE_TEST": true,
+    "MODE": "owned-replay"
+  },
+  "jenkins_result": "FAILURE",
+  "negative_test_result": "PASS_EXPECTED_FAILURE",
+  "prior_checks": {
+    "ruff": "PASS",
+    "backend_tests": 129,
+    "mypy_source_files": 60,
+    "ui_tests": 19,
+    "ui_build": "PASS"
+  },
+  "failed_stage": "Intentional validation failure",
+  "error": "scd_shared.platform.GateError: Delivery requires the exact full commit SHA",
+  "cause": "Intentional invalid-sha passed to branch_gate",
+  "exit_code": 1,
+  "delivery_stage": "SKIPPED_DUE_TO_EARLIER_FAILURE",
+  "nightly_stage": "SKIPPED_DUE_TO_EARLIER_FAILURE",
+  "scope": "Proves deliberate SHA gate failure keeps Jenkins red and stops subsequent delivery stages; does not prove rollback after deployment",
+  "restored_green": "CONFIRMED_SUBSEQUENT_CONSOLE_SUCCESS_SAME_COMMIT"
+}

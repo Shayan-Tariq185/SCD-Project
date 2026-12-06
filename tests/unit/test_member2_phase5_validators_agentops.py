@@ -56,7 +56,7 @@ def test_m9_four_parallel_agents_and_timeout_abstention() -> None:
                 "score": 4.0,
                 "confidence": 0.85,
                 "evidence_ids": [ev[0].evidence_id],
-                "features": {},
+                "features": {"estimated_effort_hours": 120} if dim == "feasibility" else {},
                 "reason": "Evidence-backed score.",
                 "rubric_version": "v1",
                 "model": "qwen2.5-1.5b-qlora-v1",
@@ -78,7 +78,7 @@ def test_m9_four_parallel_agents_and_timeout_abstention() -> None:
     assert set(replies.keys()) == {"demand", "competition", "feasibility", "risk"}
     assert replies["demand"]["scores"][0]["dimension"] == "demand_pain"
     assert len(replies["competition"]["scores"]) == 2
-    assert replies["feasibility"]["estimated_effort_hours"] > 0
+    assert replies["feasibility"]["estimated_effort_hours"] == 120
     assert replies["risk"]["scores"][0]["status"] == "ABSTAINED"
 
 

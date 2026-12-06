@@ -1,0 +1,23 @@
+{
+  "commit": "aae21b439d78b5de2352a5b10643fe5b5124cf98",
+  "images": {
+    "ui": {
+      "digest_ref": "ghcr.io/shayan-tariq185/scd-ui@sha256:5b5593653aae3968fe35908840fa604698678c7005c2d644f347029591bd1e63"
+    },
+    "gateway": {
+      "digest_ref": "ghcr.io/shayan-tariq185/scd-gateway@sha256:25d5b44060471377412cf8e56c15765fd099ab6440659f0a640967fef807909c"
+    },
+    "profile": {
+      "digest_ref": "ghcr.io/shayan-tariq185/scd-profile@sha256:3bc6dc338cee974daf14251e29824c1da91d73952b62ebe846836c534769b6e1"
+    },
+    "verdict": {
+      "digest_ref": "ghcr.io/shayan-tariq185/scd-verdict@sha256:3e778c878c6279a6c52dd95cf7a25d706a70f2242919100c1172ca64e34cd17d"
+    },
+    "orchestrator": {
+      "digest_ref": "ghcr.io/shayan-tariq185/scd-orchestrator@sha256:daf9a37d0d56da0a9e03d5af9893e3d48bccad949c17354c8811b03a7c3d0c97"
+    },
+    "ideation": {
+      "digest_ref": "ghcr.io/shayan-tariq185/scd-ideation@sha256:dc7b55129699609429fa0013b63e3cc0037734f9b44e1e0a553126c1b76793c2"
+    }
+  }
+}

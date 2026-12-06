@@ -7,6 +7,7 @@ from fastapi import HTTPException
 from pydantic import Field
 
 from contracts.models import Nonempty, WireModel
+from scd_shared.partner_protocol import WorkflowDispatch, execute_reserved
 from scd_shared.readiness import check_http
 from scd_shared.runtime import make_app
 from services.analyst.src.trends import compute_niche_stats, extract_gaps
@@ -35,6 +36,27 @@ async def ready() -> dict[str, bool]:
 
 
 app = make_app("analyst", ready)
+
+
+@app.post("/workflow/gaps")
+async def workflow_gaps(payload: WorkflowDispatch) -> dict:
+    async def execute():
+        context = payload.context
+        result = await analyze_niches(AnalyzeRequest(query=context["query"], top_k=5))
+        if result.get("fixture") or result.get("snapshot") != context.get("snapshot"):
+            raise HTTPException(503, "Gap analysis needs the same real evidence snapshot")
+        allowed = {item["evidence_id"] for item in context.get("evidence", [])}
+        items = []
+        gaps = result["gaps"]
+        if not isinstance(gaps, list):
+            raise HTTPException(503, "Gap analysis returned an invalid list")
+        for gap in gaps:
+            refs = [ref for ref in gap["evidence_ids"] if ref in allowed]
+            if refs:
+                items.append({**gap, "evidence_ids": refs})
+        return {"items": items}
+
+    return await execute_reserved(payload, "gaps", execute)
 
 
 @app.post("/analyze")

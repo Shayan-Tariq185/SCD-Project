@@ -1,26 +1,32 @@
-# Jenkins readiness checklist (Phase1 planning, not a running instance)
+# Jenkins Phase5 setup
 
-Member1 implementation owner. Full tested controller/agent manifests, plugin pins,
-RBAC/credentials and Jenkinsfile arrive in Phase5. Do not count this file as a run.
+Status: prepared, not yet a running/verified instance. Updated2026-12-06.
 
-- Deployment route: separate cicd namespace on the measured scd cluster, or a
-  documented second-laptop controller/agent with secure cluster access.
-- Trusted Linux build agent: Docker CLI plus a measured builder, git/kubectl,
-  registry auth and namespace-scoped deployment credentials. Stock Jenkins alone
-  cannot build/push/deploy this inventory. No host Windows kubeconfig paths in Linux.
-- Runtime app namespace retains default-deny; CI provisioning uses its own scoped
-  egress/credentials. Never open app internet access to fix a build.
-- Pipeline branch guard: merged dev integrates; final main release verifies/builds
-  exact new main SHA. Member branches are validation-only, never promoted.
-- Stages: offline checks -> all images/scans -> SHA push -> staged DB/migration/
-  model-import/workload readiness -> authenticated smoke -> archive. Predeploy
-  failure stops delivery; postdeploy failure restores previous image set and checks
-  health. No false "nothing deployed" after a failed smoke.
-- SCM polling and one nightly evaluation trigger on dev; unique K8s Job name,
-  wait/logs/results and real baseline comparison required.
-- Measure peak build CPU/RAM separately from runtime; one build at a time on16GB.
-- Needed handoff from Mahrukh: workflow check names, every image/job Dockerfile,
-  retrieval/behavior eval commands and baselines, artifact manifests and resources.
+Controller and trusted agent run in separate cicd namespace on the scd cluster.
+The controller has0executors/no cluster token. One Linux agent builds against a
+pod-local Docker daemon, uses namespace-scoped app RBAC and has no Secret-read
+or cluster-admin role. No host Docker socket is mounted. The builder sidecar is
+privileged; keep it restricted to reviewed trusted dev/main SCM jobs.
 
-Open: all actual installation/registry/cluster/pipeline runs, credentials, pinned
-image/plugin digests and green/failing E06/E07 screenshots. Human-run only.
+- [Human setup/runbook](../../docs/phase-5-runbook.md)
+- [Pins and official sources](pins.md)
+- [Partner platform contract](../../docs/handoffs/member-1-phase-05.md)
+- [Teaching/demo notes](../../docs/demo/member-1/phase-05.md)
+- [Current checklist](../../docs/progress/member-1-phase-05-checklist.md)
+
+Human builds source-tagged controller/agent images, imports them into Minikube,
+renders/apply manifests, completes local setup wizard and privately creates the
+agent credential. Agent replicas initially0. A local8081port-forward exposes the
+controller only for setup; no public webhook/agent port is needed.
+
+Jenkinsfile defaults validation-only. Delivery builds/scans all images before
+push and records actual registry digests. It verifies the prior release, stages
+migrations/import/workloads, waits, checks authenticated HTTP/SSE and archives
+reports. Failure after apply restores previous specs/configs/policies and keeps
+the build red. No data/PVC deletion or migration downgrade. Nightly full dev
+Job/baseline and final-main credential gates reject missing/replay/stale inputs.
+
+The complete transitive plugin/base-image digest lock, actual instance/plugin
+syntax, image scans, green/failing/recovery builds, registry and resource behavior
+remain human verification. Partner full modules/baselines and policy review are
+still pending. Six owned replay images do not equal full project acceptance.

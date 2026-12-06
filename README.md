@@ -33,3 +33,11 @@ backend/19UI tests, lint, UI build and human Linux mypy56 pass. Human app runtim
 checks are next. See [Phase4 runbook](docs/phase-4-runbook.md),
 [demo](docs/demo/member-1/phase-04.md) and [handoff](docs/handoffs/member-1-phase-04.md).
 No Phase5 work is authorized.
+
+## Phase5 platform preparation
+
+Phase5 is IN_PROGRESS. Jenkins controller/agent setup, scoped RBAC, delivery and
+rollback gates, full inventory/partner contract, real SSE/resource/network
+diagnostics and nightly comparison are prepared. Actual CI setup/builds/registry,
+measurements and full partner integration remain pending. Start with the
+[human runbook](docs/phase-5-runbook.md); do not run all commands at once.

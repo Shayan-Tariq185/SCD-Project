@@ -1,0 +1,729 @@
+{
+    "timestamp":  "2026-12-06T07:05:40.4859203Z",
+    "workload_notes":  "Idle after successful Jenkins validation; controller and agent online; no build running",
+    "namespace":  "cicd",
+    "kind":  "HUMAN_RUNTIME_RESOURCE_SAMPLES",
+    "interval_seconds":  5,
+    "samples":  [
+                    {
+                        "kind":  "PodMetricsList",
+                        "apiVersion":  "metrics.k8s.io/v1beta1",
+                        "metadata":  {
+
+                                     },
+                        "items":  [
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-6cf4cb676d-6qvx4",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:04:43Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins",
+                                                                          "pod-template-hash":  "6cf4cb676d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:29Z",
+                                          "window":  "58.819s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "jenkins",
+                                                                 "usage":  {
+                                                                               "cpu":  "14158656n",
+                                                                               "memory":  "708576Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      },
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-agent-5c7985d99d-h8cqh",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:04:43Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins-agent",
+                                                                          "pod-template-hash":  "5c7985d99d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:25Z",
+                                          "window":  "57.89s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "builder",
+                                                                 "usage":  {
+                                                                               "cpu":  "18424822n",
+                                                                               "memory":  "40800Ki"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "name":  "agent",
+                                                                 "usage":  {
+                                                                               "cpu":  "22639056n",
+                                                                               "memory":  "531760Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "kind":  "PodMetricsList",
+                        "apiVersion":  "metrics.k8s.io/v1beta1",
+                        "metadata":  {
+
+                                     },
+                        "items":  [
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-6cf4cb676d-6qvx4",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:04:49Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins",
+                                                                          "pod-template-hash":  "6cf4cb676d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:29Z",
+                                          "window":  "58.819s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "jenkins",
+                                                                 "usage":  {
+                                                                               "cpu":  "14158656n",
+                                                                               "memory":  "708576Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      },
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-agent-5c7985d99d-h8cqh",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:04:49Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins-agent",
+                                                                          "pod-template-hash":  "5c7985d99d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:25Z",
+                                          "window":  "57.89s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "agent",
+                                                                 "usage":  {
+                                                                               "cpu":  "22639056n",
+                                                                               "memory":  "531760Ki"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "name":  "builder",
+                                                                 "usage":  {
+                                                                               "cpu":  "18424822n",
+                                                                               "memory":  "40800Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "kind":  "PodMetricsList",
+                        "apiVersion":  "metrics.k8s.io/v1beta1",
+                        "metadata":  {
+
+                                     },
+                        "items":  [
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-6cf4cb676d-6qvx4",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:04:54Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins",
+                                                                          "pod-template-hash":  "6cf4cb676d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:29Z",
+                                          "window":  "58.819s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "jenkins",
+                                                                 "usage":  {
+                                                                               "cpu":  "14158656n",
+                                                                               "memory":  "708576Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      },
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-agent-5c7985d99d-h8cqh",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:04:54Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins-agent",
+                                                                          "pod-template-hash":  "5c7985d99d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:25Z",
+                                          "window":  "57.89s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "agent",
+                                                                 "usage":  {
+                                                                               "cpu":  "22639056n",
+                                                                               "memory":  "531760Ki"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "name":  "builder",
+                                                                 "usage":  {
+                                                                               "cpu":  "18424822n",
+                                                                               "memory":  "40800Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "kind":  "PodMetricsList",
+                        "apiVersion":  "metrics.k8s.io/v1beta1",
+                        "metadata":  {
+
+                                     },
+                        "items":  [
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-6cf4cb676d-6qvx4",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:04:59Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins",
+                                                                          "pod-template-hash":  "6cf4cb676d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:29Z",
+                                          "window":  "58.819s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "jenkins",
+                                                                 "usage":  {
+                                                                               "cpu":  "14158656n",
+                                                                               "memory":  "708576Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      },
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-agent-5c7985d99d-h8cqh",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:04:59Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins-agent",
+                                                                          "pod-template-hash":  "5c7985d99d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:25Z",
+                                          "window":  "57.89s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "agent",
+                                                                 "usage":  {
+                                                                               "cpu":  "22639056n",
+                                                                               "memory":  "531760Ki"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "name":  "builder",
+                                                                 "usage":  {
+                                                                               "cpu":  "18424822n",
+                                                                               "memory":  "40800Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "kind":  "PodMetricsList",
+                        "apiVersion":  "metrics.k8s.io/v1beta1",
+                        "metadata":  {
+
+                                     },
+                        "items":  [
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-6cf4cb676d-6qvx4",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:04Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins",
+                                                                          "pod-template-hash":  "6cf4cb676d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:29Z",
+                                          "window":  "58.819s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "jenkins",
+                                                                 "usage":  {
+                                                                               "cpu":  "14158656n",
+                                                                               "memory":  "708576Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      },
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-agent-5c7985d99d-h8cqh",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:04Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins-agent",
+                                                                          "pod-template-hash":  "5c7985d99d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:25Z",
+                                          "window":  "57.89s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "agent",
+                                                                 "usage":  {
+                                                                               "cpu":  "22639056n",
+                                                                               "memory":  "531760Ki"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "name":  "builder",
+                                                                 "usage":  {
+                                                                               "cpu":  "18424822n",
+                                                                               "memory":  "40800Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "kind":  "PodMetricsList",
+                        "apiVersion":  "metrics.k8s.io/v1beta1",
+                        "metadata":  {
+
+                                     },
+                        "items":  [
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-6cf4cb676d-6qvx4",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:09Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins",
+                                                                          "pod-template-hash":  "6cf4cb676d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:29Z",
+                                          "window":  "58.819s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "jenkins",
+                                                                 "usage":  {
+                                                                               "cpu":  "14158656n",
+                                                                               "memory":  "708576Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      },
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-agent-5c7985d99d-h8cqh",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:09Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins-agent",
+                                                                          "pod-template-hash":  "5c7985d99d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:25Z",
+                                          "window":  "57.89s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "agent",
+                                                                 "usage":  {
+                                                                               "cpu":  "22639056n",
+                                                                               "memory":  "531760Ki"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "name":  "builder",
+                                                                 "usage":  {
+                                                                               "cpu":  "18424822n",
+                                                                               "memory":  "40800Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "kind":  "PodMetricsList",
+                        "apiVersion":  "metrics.k8s.io/v1beta1",
+                        "metadata":  {
+
+                                     },
+                        "items":  [
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-6cf4cb676d-6qvx4",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:14Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins",
+                                                                          "pod-template-hash":  "6cf4cb676d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:29Z",
+                                          "window":  "58.819s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "jenkins",
+                                                                 "usage":  {
+                                                                               "cpu":  "14158656n",
+                                                                               "memory":  "708576Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      },
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-agent-5c7985d99d-h8cqh",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:14Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins-agent",
+                                                                          "pod-template-hash":  "5c7985d99d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:25Z",
+                                          "window":  "57.89s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "agent",
+                                                                 "usage":  {
+                                                                               "cpu":  "22639056n",
+                                                                               "memory":  "531760Ki"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "name":  "builder",
+                                                                 "usage":  {
+                                                                               "cpu":  "18424822n",
+                                                                               "memory":  "40800Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "kind":  "PodMetricsList",
+                        "apiVersion":  "metrics.k8s.io/v1beta1",
+                        "metadata":  {
+
+                                     },
+                        "items":  [
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-6cf4cb676d-6qvx4",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:19Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins",
+                                                                          "pod-template-hash":  "6cf4cb676d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:29Z",
+                                          "window":  "58.819s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "jenkins",
+                                                                 "usage":  {
+                                                                               "cpu":  "14158656n",
+                                                                               "memory":  "708576Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      },
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-agent-5c7985d99d-h8cqh",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:19Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins-agent",
+                                                                          "pod-template-hash":  "5c7985d99d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:25Z",
+                                          "window":  "57.89s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "agent",
+                                                                 "usage":  {
+                                                                               "cpu":  "22639056n",
+                                                                               "memory":  "531760Ki"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "name":  "builder",
+                                                                 "usage":  {
+                                                                               "cpu":  "18424822n",
+                                                                               "memory":  "40800Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "kind":  "PodMetricsList",
+                        "apiVersion":  "metrics.k8s.io/v1beta1",
+                        "metadata":  {
+
+                                     },
+                        "items":  [
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-6cf4cb676d-6qvx4",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:25Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins",
+                                                                          "pod-template-hash":  "6cf4cb676d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:29Z",
+                                          "window":  "58.819s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "jenkins",
+                                                                 "usage":  {
+                                                                               "cpu":  "14158656n",
+                                                                               "memory":  "708576Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      },
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-agent-5c7985d99d-h8cqh",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:25Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins-agent",
+                                                                          "pod-template-hash":  "5c7985d99d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:25Z",
+                                          "window":  "57.89s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "agent",
+                                                                 "usage":  {
+                                                                               "cpu":  "22639056n",
+                                                                               "memory":  "531760Ki"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "name":  "builder",
+                                                                 "usage":  {
+                                                                               "cpu":  "18424822n",
+                                                                               "memory":  "40800Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "kind":  "PodMetricsList",
+                        "apiVersion":  "metrics.k8s.io/v1beta1",
+                        "metadata":  {
+
+                                     },
+                        "items":  [
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-6cf4cb676d-6qvx4",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:30Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins",
+                                                                          "pod-template-hash":  "6cf4cb676d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:29Z",
+                                          "window":  "58.819s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "jenkins",
+                                                                 "usage":  {
+                                                                               "cpu":  "14158656n",
+                                                                               "memory":  "708576Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      },
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-agent-5c7985d99d-h8cqh",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:30Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins-agent",
+                                                                          "pod-template-hash":  "5c7985d99d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:04:25Z",
+                                          "window":  "57.89s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "agent",
+                                                                 "usage":  {
+                                                                               "cpu":  "22639056n",
+                                                                               "memory":  "531760Ki"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "name":  "builder",
+                                                                 "usage":  {
+                                                                               "cpu":  "18424822n",
+                                                                               "memory":  "40800Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "kind":  "PodMetricsList",
+                        "apiVersion":  "metrics.k8s.io/v1beta1",
+                        "metadata":  {
+
+                                     },
+                        "items":  [
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-6cf4cb676d-6qvx4",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:35Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins",
+                                                                          "pod-template-hash":  "6cf4cb676d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:05:22Z",
+                                          "window":  "52.787s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "jenkins",
+                                                                 "usage":  {
+                                                                               "cpu":  "11133726n",
+                                                                               "memory":  "709132Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      },
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-agent-5c7985d99d-h8cqh",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:35Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins-agent",
+                                                                          "pod-template-hash":  "5c7985d99d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:05:14Z",
+                                          "window":  "48.887s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "agent",
+                                                                 "usage":  {
+                                                                               "cpu":  "21028639n",
+                                                                               "memory":  "531756Ki"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "name":  "builder",
+                                                                 "usage":  {
+                                                                               "cpu":  "18338392n",
+                                                                               "memory":  "40072Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "kind":  "PodMetricsList",
+                        "apiVersion":  "metrics.k8s.io/v1beta1",
+                        "metadata":  {
+
+                                     },
+                        "items":  [
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-6cf4cb676d-6qvx4",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:40Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins",
+                                                                          "pod-template-hash":  "6cf4cb676d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:05:22Z",
+                                          "window":  "52.787s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "jenkins",
+                                                                 "usage":  {
+                                                                               "cpu":  "11133726n",
+                                                                               "memory":  "709132Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      },
+                                      {
+                                          "metadata":  {
+                                                           "name":  "jenkins-agent-5c7985d99d-h8cqh",
+                                                           "namespace":  "cicd",
+                                                           "creationTimestamp":  "2026-12-06T07:05:40Z",
+                                                           "labels":  {
+                                                                          "app":  "jenkins-agent",
+                                                                          "pod-template-hash":  "5c7985d99d"
+                                                                      }
+                                                       },
+                                          "timestamp":  "2026-12-06T07:05:14Z",
+                                          "window":  "48.887s",
+                                          "containers":  [
+                                                             {
+                                                                 "name":  "agent",
+                                                                 "usage":  {
+                                                                               "cpu":  "21028639n",
+                                                                               "memory":  "531756Ki"
+                                                                           }
+                                                             },
+                                                             {
+                                                                 "name":  "builder",
+                                                                 "usage":  {
+                                                                               "cpu":  "18338392n",
+                                                                               "memory":  "40072Ki"
+                                                                           }
+                                                             }
+                                                         ]
+                                      }
+                                  ]
+                    }
+                ]
+}

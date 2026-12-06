@@ -1,6 +1,10 @@
+> Latest Phase5 checkpoint2026-12-06: explicitly authorized; platform/Jenkins
+> preparation IN_PROGRESS. Actual instance, build, registry, resource, policy,
+> nightly and full partner acceptance remain pending. No Phase6 approval.
+
 # Requirements, ownership and evidence
 
-> Current Phase4 checkpoint2026-12-05: owned M3/M8/workflow UI are implemented
+> Historical Phase4 checkpoint2026-12-05: owned M3/M8/workflow UI are implemented
 > and offline checked (107backend/19UI; human Linux mypy56). Actual Phase4
 > Compose/K8s/browser and live U1-U10/model/M5/M13 integration remain pending.
 > Earlier phase-specific rows/logs are historical; use Phase4 checklist/gate for

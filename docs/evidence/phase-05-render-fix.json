@@ -1,0 +1,11 @@
+{
+  "phase": 5,
+  "date": "2026-12-06",
+  "source": "Human-supplied Jenkins log and read-only renderer diagnostic",
+  "commit": "2095f9ea1676fe774fd3701d2601cb9f40a58579",
+  "image_stage": "All six images scanned successfully and pushed to GHCR",
+  "deployment": "Not started; manifest rendering failed",
+  "cause": "Kustomize rejects absolute directory resource roots even with LoadRestrictionsNone",
+  "fix": "Generate relative resource paths from temporary overlay to reviewed repository bases",
+  "verification": "Offline regression test added; actual Jenkins rendering and deployment rerun pending"
+}

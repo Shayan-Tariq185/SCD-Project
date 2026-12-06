@@ -1,0 +1,37 @@
+{
+  "observed": [
+    {
+      "pod": "jenkins-6cf4cb676d-6qvx4",
+      "container": "jenkins",
+      "samples": 12,
+      "peak_cpu_m": 14.158655999999999,
+      "peak_memory_mib": 692.51171875,
+      "provisional_request_cpu_m": 25,
+      "provisional_request_memory_mib": 866,
+      "provisional_limit_memory_mib": 1212
+    },
+    {
+      "pod": "jenkins-agent-5c7985d99d-h8cqh",
+      "container": "agent",
+      "samples": 12,
+      "peak_cpu_m": 22.639056,
+      "peak_memory_mib": 519.296875,
+      "provisional_request_cpu_m": 29,
+      "provisional_request_memory_mib": 650,
+      "provisional_limit_memory_mib": 909
+    },
+    {
+      "pod": "jenkins-agent-5c7985d99d-h8cqh",
+      "container": "builder",
+      "samples": 12,
+      "peak_cpu_m": 18.424822,
+      "peak_memory_mib": 39.84375,
+      "provisional_request_cpu_m": 25,
+      "provisional_request_memory_mib": 50,
+      "provisional_limit_memory_mib": 70
+    }
+  ],
+  "auto_applied": false,
+  "limitation": "Sample peaks are not guarantees; include startup/build/model peaks and node headroom before changing limits",
+  "workload_notes": "Idle after successful Jenkins validation; controller and agent online; no build running"
+}

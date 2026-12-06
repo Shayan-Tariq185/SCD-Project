@@ -14,6 +14,11 @@
   "upstream_reference": "https://github.com/nginx/docker-nginx-unprivileged/blob/main/stable/alpine-slim/Dockerfile",
   "reason": "Current upstream stable slim image; avoids unused image-filter, XSLT, GeoIP and njs modules and their dependencies",
   "cleanup_fix": "Remove only the private mktemp Docker config directory including buildx files; preserve original command exit status",
-  "rescan": "PENDING_HUMAN_JENKINS_BUILD",
+  "rescan": "Slim image reduced findings to 7 HIGH and 0 CRITICAL; still blocked",
+  "slim_scan_commit": "4a10ffcdb86603c9ba164d158fd8fcc4f61abaeb",
+  "slim_os": "alpine 3.24.4",
+  "remaining_packages": "busybox, busybox-binsh, ssl_client, libcrypto3, libssl3",
+  "followup_fix": "apk upgrade of affected packages with minimum patched versions from scan: BusyBox 1.37.0-r32; OpenSSL 3.5.10-r0",
+  "followup_verification": "PENDING_HUMAN_JENKINS_BUILD_AND_SCAN",
   "security_gate": "HIGH_CRITICAL_EXIT_1_UNCHANGED"
 }

@@ -139,6 +139,14 @@ Capture E06-E11/E24 at the actual actions. Keep the known-good demo release.
 
 ## 9. Gate and stop
 
+Observed bootstrap checkpoint (2026-12-06): controller 1/1 and agent 2/2 Running;
+the scd-linux node connected after the human replaced its incorrect credential.
+The dind listener conflict was fixed by explicitly passing dockerd before its
+arguments. Build #1 checked out dev at 917d860e9935f08eb815689f81cc1ab9fc8b0f81
+but failed before checks because the pipeline read an unpopulated branch
+environment variable. The fix reads the checkout return map; a real rerun is
+still required. See docs/evidence/phase-05-jenkins-bootstrap.json.
+
 Phase5 remains IN_PROGRESS until actual Jenkins/registry/rollout/recovery/nightly,
 full-module persistence/policy and resource evidence are observed or explicitly
 unresolved. Local files do not make a missing CI instance complete. Mahrukh owns

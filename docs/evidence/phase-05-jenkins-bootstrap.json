@@ -1,0 +1,26 @@
+{
+  "phase": 5,
+  "date": "2026-12-06",
+  "source": "Human-supplied terminal output and Jenkins screenshots",
+  "ci_image_tag": "3f89dffd77fd",
+  "controller": "1/1 Running; setup wizard completed",
+  "agent": "2/2 Running; scd-linux online in Jenkins",
+  "resolved_bootstrap_failures": [
+    "Initial server dry run could not resolve the not-yet-created cicd namespace; actual apply created it",
+    "Docker dind prepended a wildcard listener conflicting with localhost; explicit dockerd argument fixed startup",
+    "Controller rejected the agent secret; human replaced the credential and node connected"
+  ],
+  "build_1": {
+    "url": "http://localhost:8081/job/scd-dev/1/",
+    "commit": "917d860e9935f08eb815689f81cc1ab9fc8b0f81",
+    "branch": "dev",
+    "result": "FAILURE",
+    "failure": "Checkout succeeded, but pipeline read an unpopulated env.GIT_BRANCH and rejected the branch",
+    "fix": "Read GIT_BRANCH from checkout scm return map; actual Jenkins rerun pending",
+    "offline_checks": "SKIPPED",
+    "delivery": "SKIPPED"
+  },
+  "credentials": "Not recorded",
+  "screenshots": "Saved separately by user; repository copy deferred",
+  "full_phase_acceptance": false
+}

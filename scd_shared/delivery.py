@@ -93,6 +93,7 @@ def rollout(executor, items, smoke, commit=None):
         )
     changed = False
     report = {"status": "FAILED", "rollback": "NOT_REQUIRED", "migration_downgrade": False}
+    phase = "server_dry_run"
     try:
         executor.dry_run(items)
         for stage in (
@@ -106,24 +107,37 @@ def rollout(executor, items, smoke, commit=None):
                 i for i in items if i["metadata"].get("labels", {}).get("scd.stage") == stage
             ]
             if selected:
+                phase = stage + "_apply"
                 changed = True  # Partial apply can change objects even if the command later fails.
                 executor.apply(selected)
+                phase = stage + "_wait"
                 executor.wait(selected)
+        phase = "authenticated_smoke"
         smoke()
         if commit:
+            phase = "release_receipt"
             commit()
         report["status"] = "PASS"
         return report
-    except Exception:
+    except Exception as error:
+        report["failed_phase"] = phase
+        report["error_type"] = type(error).__name__
+        # command() exposes only executable/verb/exit code, never raw credentials.
+        if isinstance(error, RuntimeError) and str(error).startswith("Command failed ("):
+            report["command_error"] = str(error)
         if changed:
             report["rollback"] = "FAILED"
+            recovery_phase = "restore_previous"
             try:
                 executor.restore(previous, items)
+                recovery_phase = "wait_previous"
                 executor.wait(previous)
+                recovery_phase = "smoke_previous"
                 smoke()
                 report["rollback"] = "PASS"
-            except Exception:
-                pass  # Remains FAILED; never turn failed recovery into green.
+            except Exception as recovery_error:
+                report["rollback_failed_phase"] = recovery_phase
+                report["rollback_error_type"] = type(recovery_error).__name__
         raise DeliveryFailure(report) from None
 
 

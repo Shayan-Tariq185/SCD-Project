@@ -1,0 +1,327 @@
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "name": "jenkins-home",
+    "namespace": "cicd"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "5Gi"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "name": "jenkins-docker",
+    "namespace": "cicd"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "10Gi"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "jenkins",
+    "namespace": "cicd"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "jenkins"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "jenkins"
+        }
+      },
+      "spec": {
+        "serviceAccountName": "jenkins-controller",
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 1000,
+          "runAsGroup": 1000,
+          "fsGroup": 1000
+        },
+        "containers": [
+          {
+            "name": "jenkins",
+            "image": "scd/jenkins-controller:NOT_RENDERED",
+            "ports": [
+              {
+                "containerPort": 8080
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "cpu": "1",
+                "memory": "768Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "startupProbe": {
+              "httpGet": {
+                "path": "/login",
+                "port": 8080
+              },
+              "periodSeconds": 5,
+              "failureThreshold": 60
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/login",
+                "port": 8080
+              },
+              "periodSeconds": 5
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/login",
+                "port": 8080
+              },
+              "periodSeconds": 15
+            },
+            "volumeMounts": [
+              {
+                "name": "home",
+                "mountPath": "/var/jenkins_home"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "home",
+            "persistentVolumeClaim": {
+              "claimName": "jenkins-home"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "jenkins-agent",
+    "namespace": "cicd"
+  },
+  "spec": {
+    "replicas": 0,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "jenkins-agent"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "jenkins-agent"
+        }
+      },
+      "spec": {
+        "serviceAccountName": "jenkins-agent",
+        "securityContext": {
+          "fsGroup": 1000
+        },
+        "containers": [
+          {
+            "name": "agent",
+            "image": "scd/jenkins-agent:NOT_RENDERED",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "cpu": "2",
+                "memory": "1536Mi"
+              }
+            },
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 1000,
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "readinessProbe": {
+              "exec": {
+                "command": [
+                  "docker",
+                  "info"
+                ]
+              },
+              "periodSeconds": 10,
+              "timeoutSeconds": 5
+            },
+            "livenessProbe": {
+              "exec": {
+                "command": [
+                  "sh",
+                  "-c",
+                  "kill -0 1"
+                ]
+              },
+              "periodSeconds": 15
+            },
+            "volumeMounts": [
+              {
+                "name": "workspace",
+                "mountPath": "/home/jenkins/agent"
+              },
+              {
+                "name": "agent-secret",
+                "mountPath": "/run/jenkins-secret",
+                "readOnly": true
+              }
+            ]
+          },
+          {
+            "name": "builder",
+            "image": "docker:29.9.3-dind",
+            "args": [
+              "--host=tcp://127.0.0.1:2375",
+              "--tls=false"
+            ],
+            "env": [
+              {
+                "name": "DOCKER_TLS_CERTDIR",
+                "value": ""
+              }
+            ],
+            "securityContext": {
+              "privileged": true,
+              "runAsUser": 0
+            },
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "cpu": "2",
+                "memory": "1536Mi"
+              }
+            },
+            "startupProbe": {
+              "exec": {
+                "command": [
+                  "docker",
+                  "-H",
+                  "tcp://127.0.0.1:2375",
+                  "info"
+                ]
+              },
+              "periodSeconds": 5,
+              "timeoutSeconds": 5,
+              "failureThreshold": 30
+            },
+            "readinessProbe": {
+              "exec": {
+                "command": [
+                  "docker",
+                  "-H",
+                  "tcp://127.0.0.1:2375",
+                  "info"
+                ]
+              },
+              "periodSeconds": 10,
+              "timeoutSeconds": 5
+            },
+            "volumeMounts": [
+              {
+                "name": "docker-data",
+                "mountPath": "/var/lib/docker"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "workspace",
+            "emptyDir": {}
+          },
+          {
+            "name": "agent-secret",
+            "secret": {
+              "secretName": "jenkins-agent-secret",
+              "defaultMode": 288
+            }
+          },
+          {
+            "name": "docker-data",
+            "persistentVolumeClaim": {
+              "claimName": "jenkins-docker"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "jenkins",
+    "namespace": "cicd"
+  },
+  "spec": {
+    "selector": {
+      "app": "jenkins"
+    },
+    "ports": [
+      {
+        "port": 8080,
+        "targetPort": 8080
+      }
+    ]
+  }
+}

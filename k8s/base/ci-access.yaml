@@ -1,0 +1,11 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ci-authenticated-smoke, labels: {scd.stage: foundation}}
+spec:
+  podSelector: {matchLabels: {app: ui}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: cicd}}
+          podSelector: {matchLabels: {app: jenkins-agent}}
+      ports: [{port: 8080}]

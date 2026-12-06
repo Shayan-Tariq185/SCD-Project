@@ -1,0 +1,66 @@
+{
+  "phase": 5,
+  "date": "2026-12-06",
+  "timezone": "Asia/Karachi",
+  "status": "IN_PROGRESS",
+  "authorization": "User explicitly requested Phase5; PR11 merge and member-1 sync human-confirmed",
+  "offline_checks": {
+    "full_pytest_checkpoint": {
+      "passed": 127,
+      "seconds": 70.98
+    },
+    "final_targeted_platform_pytest": {
+      "passed": 22,
+      "seconds": 0.22
+    },
+    "ruff": "PASS",
+    "powershell_parse_errors": 0,
+    "new_python_scripts_ast": "PASS",
+    "bootstrap_json_manifests": "PASS",
+    "demo_sections": 9
+  },
+  "linux_mypy": {
+    "executor": "human Docker",
+    "passed": true,
+    "source_files": 60,
+    "scope": "Supplied checkpoint; final small guard changes will also be checked by actual Jenkins validation stage"
+  },
+  "ui": "No UI changes in Phase5;19previous Phase4 tests are historical, not rerun here",
+  "human_runtime": {
+    "ci_source_commit": null,
+    "ci_image_build": "NOT_RUN",
+    "jenkins_controller": "NOT_RUN",
+    "jenkins_agent": "NOT_RUN",
+    "jenkins_syntax": "NOT_RUN",
+    "registry": "NOT_RUN",
+    "green_failing_green_builds": "NOT_RUN",
+    "rollout_rollback": "NOT_RUN",
+    "resource_measurements": "NOT_RUN",
+    "paired_policy_test": "NOT_RUN",
+    "sse_wire_reconnect": "NOT_RUN",
+    "full_nightly_job_baseline": "PENDING_PARTNER_HANDOFF"
+  },
+  "full_partner_handoff": "ABSENT_FULL_MODE_FAILS_CLOSED",
+  "resource_defaults": "PROVISIONAL_NOT_MEASURED",
+  "pins": "Version tags/direct plugin pins prepared; actual digests/transitive lock still pending",
+  "assistant_execution_boundary": "Offline code/tests only; no Git/installs/Docker/Jenkins/cluster/registry/download/training/provider/migration operations",
+  "source_sha256": {
+    "Jenkinsfile": "b6ba2daddabf92445941bb07b4b07218132347f0933837af88bcb0f44f5ce0bc",
+    "config/platform.json": "b7508c2de94a644063ffb7cd8121af95db83c350fbeb94d2f6a7b09a40cec347",
+    "infra/jenkins/controller.Dockerfile": "0e57fb6b34e98b2980ed78e95e6cbf2be4d620e3b5e8c45ad457fdddb7918723",
+    "infra/jenkins/agent.Dockerfile": "b60786b4a1724ce7e06641112606ed04fd616033502fc66578ab766cb9c328b7",
+    "infra/jenkins/start-agent.sh": "0a674e23aeb4f8d5ea5bf7d36f5649fac82a82e440c674f9bc8c2ff247858f92",
+    "scripts/build-jenkins.ps1": "cbc5de3a171519bc1942b09810a05b014e7c4fbc7b7bd4a2bd0def4e9db07a80",
+    "scripts/render-jenkins.ps1": "9b8e7ce3d3ad355a1237d2108af968060531ce5d01a3fa4c6363944bb9a92716",
+    "scripts/create-ci-secret.ps1": "52931384bacb6a883f335236bfb5ff77cf5399552db994f7f7638ee1b75dd8bf",
+    "scripts/sample-resources.ps1": "70d60c3f064fed7c081d75e383170552caa90e6168ddd012e0ba4bb61296dcdd",
+    "scripts/smoke.ps1": "ff28d92c4d810922ae303800efec2c3decd29c20d8b5e1f4c53b1177c530075b",
+    "scripts/platform_delivery.py": "e215c09e9e03bbc9b40ed2bcf7554ed7648fa8d1819c06d36e3e4bee4bcfb628",
+    "scripts/smoke_http.py": "cc64b8ecbb5e4a73481eb6f69a64e19976d1b16a349024411afbb258f86b23ee",
+    "scd_shared/platform.py": "4923eac110ec23597b0afc5c6c98b7e227d788b393039a153ef1e9250ab37a4a",
+    "scd_shared/delivery.py": "e95ac6d8c7e34043622308a4447c52cfa297058f56dbf61c6676a3090ea41215",
+    "scd_shared/resources.py": "6f48d8ff661af188883fd7a1a97554cd0728efc4f1889d3f921b61f564bf34f9",
+    "scd_shared/netcheck.py": "14e9184a6ed956fa7044d5c4c1f7780d3c8043fb701aefa84363009b98c72190",
+    "tests/unit/test_platform.py": "e2d3f3edcf4e929d8821766c920abc419d04257f5c7c0c695c292c34e2334880"
+  }
+}

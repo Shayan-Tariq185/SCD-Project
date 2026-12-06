@@ -68,3 +68,11 @@ M1/M2/M11 remain owned application services. Six owned image definitions and
 central policies are prepared; Phase4 image/migration/runtime checks are not yet
 observed. Partner module images/endpoints are not implemented or claimed here.
 Live M5/M6/M7/M9/M10/M12/M13 integration remains pending; see Phase4 handoff.
+
+## Phase5 current platform work
+
+Added cicd controller and trusted Linux agent/build-daemon infrastructure, not
+new product modules. Full inventory requires all eight partner services plus
+ingest/evaluate/finetune job images; finetune remains Colab-only. Actual partner
+Dockerfiles/manifests are not invented. Full Jenkins mode fails until handoff.
+Runtime app objects remain separate from cicd provisioning/build permissions.

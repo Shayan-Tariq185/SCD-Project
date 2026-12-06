@@ -1,0 +1,49 @@
+{
+  "phase": 5,
+  "date": "2026-12-06",
+  "source": "Human-supplied complete Jenkins console log",
+  "job": "scd-dev",
+  "build_number": 2,
+  "commit": "052aba99fa33957c4d372931e5f14110646d37e1",
+  "branch": "dev",
+  "agent": "scd-linux",
+  "result": "SUCCESS",
+  "parameters": {
+    "VALIDATION_ONLY": true,
+    "NEGATIVE_TEST": false,
+    "MODE": "owned-replay"
+  },
+  "checks": {
+    "branch_guard": "PASS",
+    "ruff": "PASS",
+    "backend_tests": 129,
+    "backend_seconds": 28.74,
+    "backend_warnings": 1,
+    "mypy_source_files": 60,
+    "ui_tests": 19,
+    "npm_reported_vulnerabilities": 0,
+    "ui_typecheck_and_production_build": "PASS",
+    "junit_and_artifact_steps": "COMPLETED"
+  },
+  "skipped": [
+    "Intentional validation failure",
+    "Partner full predeploy gates",
+    "Build, scan, SHA push and delivery",
+    "Nightly dev evaluation and baseline comparison"
+  ],
+  "restored_green": {
+    "source": "Subsequent human-supplied complete Jenkins console log",
+    "build_number": 4,
+    "commit": "052aba99fa33957c4d372931e5f14110646d37e1",
+    "result": "SUCCESS",
+    "backend_tests": 129,
+    "backend_seconds": 25.35,
+    "mypy_source_files": 60,
+    "ui_tests": 19,
+    "ruff_and_ui_build": "PASS",
+    "delivery_and_nightly": "SKIPPED_VALIDATION_ONLY"
+  },
+  "validation_sequence": "SUCCESS_EXPECTED_FAILURE_SUCCESS_CONFIRMED",
+  "full_phase_acceptance": false,
+  "remaining": "Actual registry delivery, rollback, resource and partner/full nightly evidence"
+}

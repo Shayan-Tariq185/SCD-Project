@@ -1,0 +1,30 @@
+{
+  "phase": 5,
+  "date": "2026-12-06",
+  "source": "Human-downloaded gateway Trivy JSON",
+  "findings": {
+    "HIGH": 93,
+    "CRITICAL": 5
+  },
+  "python_dependency_findings": 0,
+  "old_base": "python:3.12.14-slim-bookworm",
+  "new_base": "python:3.12.16-alpine3.24",
+  "services": [
+    "gateway",
+    "profile",
+    "verdict",
+    "orchestrator",
+    "ideation"
+  ],
+  "change": "Matching Alpine build/runtime stages, patched BusyBox/OpenSSL minimums, binary wheels only and native module import checks at build time",
+  "upstream": "https://github.com/docker-library/official-images/blob/master/library/python",
+  "rescan": "PENDING_HUMAN_JENKINS_BUILD",
+  "gate": "HIGH_CRITICAL_EXIT_1_UNCHANGED",
+  "trixie_result": {
+    "commit": "88132863a256c41f1ada4402f6b57fa3d8d0fc75",
+    "high": 47,
+    "critical": 0,
+    "all_remaining_without_fixed_version": true
+  },
+  "risk": "glibc to musl transition requires actual dependency build, scan, migration and HTTP smoke verification"
+}

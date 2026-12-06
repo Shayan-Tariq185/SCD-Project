@@ -6,6 +6,7 @@ resources:
   - storage.yaml
   - workloads.yaml
   - networking.yaml
+  - ci-access.yaml
   - migrate-app.yaml
 configMapGenerator:
   - name: verdict-rules

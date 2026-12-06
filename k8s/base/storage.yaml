@@ -78,6 +78,7 @@ spec:
           resources:
             requests: {cpu: 25m, memory: 48Mi}
             limits: {cpu: 250m, memory: 96Mi}
+          startupProbe: {exec: {command: [redis-cli, ping]}, periodSeconds: 3, failureThreshold: 40}
           readinessProbe: {exec: {command: [redis-cli, ping]}, periodSeconds: 5}
           livenessProbe: {exec: {command: [redis-cli, ping]}, periodSeconds: 10}
       volumes: [{name: data, emptyDir: {}}]

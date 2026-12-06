@@ -21,9 +21,9 @@ pipeline {
     stage('Checkout exact SCM revision') {
       steps {
         deleteDir()
-        checkout scm
         script {
-          env.SCD_BRANCH = env.GIT_BRANCH?.replaceFirst('^origin/', '')
+          def checkoutVars = checkout scm
+          env.SCD_BRANCH = checkoutVars.GIT_BRANCH?.replaceFirst('^(refs/remotes/)?origin/', '')
           if (!(env.SCD_BRANCH in ['dev', 'main'])) {
             error('Only trusted dev/main SCM jobs run on the credentialed build agent')
           }

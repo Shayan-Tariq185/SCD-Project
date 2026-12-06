@@ -5,7 +5,7 @@ RUN npm ci
 COPY services/ui/ ./
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.28.0-alpine
+FROM nginx/nginx-unprivileged:1.30.8-alpine-slim
 USER root
 COPY --from=build --chown=101:101 /ui/dist/ /usr/share/nginx/html/
 COPY services/ui/nginx.conf /etc/nginx/scd.template

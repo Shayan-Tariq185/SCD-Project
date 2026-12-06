@@ -89,7 +89,13 @@ pipeline {
 set -eu
 set +x
 export DOCKER_CONFIG="$(mktemp -d /tmp/scd-docker-auth.XXXXXX)"
-trap 'rm -f "$DOCKER_CONFIG/config.json"; rmdir "$DOCKER_CONFIG"' EXIT
+cleanup_registry_auth() {
+  scd_exit=$?
+  trap - EXIT
+  python -c "import os, shutil; shutil.rmtree(os.environ['DOCKER_CONFIG'])"
+  exit "$scd_exit"
+}
+trap cleanup_registry_auth EXIT
 printf '%s' "$SCD_REGISTRY_TOKEN" | docker login ghcr.io --username "$SCD_REGISTRY_USER" --password-stdin
 python -m scripts.platform_delivery images --mode "$MODE"
 python -m scripts.platform_delivery deploy --mode "$MODE"

@@ -8,8 +8,8 @@ Original images are unchanged. Filename timestamps are not independently verifie
 |---|---|---|---|
 | E01 | Protected main settings | MISSING | No branch-protection settings image in the supplied folder. |
 | E02 | PR with required checks / final release | PARTIAL | S04/S05 show older merged PRs with zero checks; supplied history records final PR27, but no checks/approval image. |
-| E03 | Resolved merge-conflict PR | MISSING | A normal merge is not a conflict-resolution demonstration. |
-| E04-E05 | Green and failing GitHub Actions | MISSING | Draft cites e4.png/allcheckspassed.png; those files are absent locally. |
+| E03 | Resolved merge-conflict PR | PARTIAL | S26 shows four terminal conflicts and resolution staging; the PR itself is not visible. Later human output confirms commit 4904bc1. |
+| E04-E05 | Green and failing GitHub Actions | AVAILABLE | Supplied e4.png shows 19 failing / 4 passing checks; allcheckspassed.png shows 23 passing checks. SHA not visible. |
 | E06-E07 | Green and failing Jenkins | AVAILABLE | S20 shows pass/fail history; raw build2/3/4 JSON records the expected failure cause. |
 | E08 | All application pods Ready | PARTIAL | S07 covers six owned applications plus storage, not all partner modules/jobs. |
 | E09 | Rollout | PARTIAL | S07 shows a PostgreSQL restart rollout; exact new application release identity needs capture. |
@@ -24,9 +24,9 @@ Original images are unchanged. Filename timestamps are not independently verifie
 | E18 | Correlated live trace | MISSING | UI activity list S14 is not a correlated M13 trace export. |
 | E19 | Metrics/dashboard | MISSING | No observed dashboard capture supplied. |
 | E20 | Post-ingestion drift report | MISSING | No observed baseline/current drift capture supplied. |
-| E21 | Retrieval result screenshot | RAW JSON ONLY | 20-query sample JSON exists; the cited e21.png is absent. |
+| E21 | Retrieval result screenshot | AVAILABLE | Supplied e21.png shows 11 cards / 30 chunks and the measured 20-query retrieval results. |
 | E22 | Base/tuned/hosted comparison | MISSING | No raw paired result table or screenshot supplied. |
-| E23 optional | Training settings/loss | MANIFEST ONLY | Export manifest and partner narrative exist; cited Colab training image/raw log absent. |
+| E23 optional | Training settings/loss | AVAILABLE | Supplied Colab image shows 2 epochs / 90 steps, 426.9 seconds, loss 1.28267; GGUF hash matches. |
 | E24 optional | Resources/HPA | RAW JSON ONLY | 12 idle CI samples exist; not full application/build/inference peak evidence. |
 | E25 optional | Calibration matrices | MISSING | Independent signed verdict labels and measured matrices absent. |
 
@@ -136,3 +136,28 @@ Owner: Member 1. Filename timestamp: 2026-12-06 120423. Original SHA-256: `4182a
 ![S21](../../SCD%20Project%20Pics%20Member%201/Screenshot%202026-12-06%20132721.png)
 The scd-dev build 14 console shows SCM checkout under a green build header; separate delivery/smoke JSON supplies the bounded replay result.
 Owner: Member 1. Filename timestamp: 2026-12-06 132721. Original SHA-256: `fcbd3f6d242bb3c3385d378facd9efe57bfc7d158a77fe51622d9d1b04970b45`.
+
+### S22 - Failing GitHub Actions checks (E05 / E03 partial)
+![S22](../../docs/evidence/member-2/e4.png)
+The supplied PR capture shows 19 failing and four successful checks, plus a Copilot conflict-resolution notice; the earlier conflict and exact SHA are not visible.
+Owner: Member 2. Filename timestamp: Not supplied. Original SHA-256: `afa164698829cefbfa12435565bed3f7dd33b305bbcbe0c972d95b20607dbba0`.
+
+### S23 - Successful GitHub Actions checks (E04 / E02 partial)
+![S23](../../docs/evidence/member-2/allcheckspassed.png)
+The supplied PR capture shows 23 successful checks and no base-branch conflicts; it does not display main protection settings or the exact commit SHA.
+Owner: Member 2. Filename timestamp: Not supplied. Original SHA-256: `54cc3f1e17a089d676b083cff43569893c7cf00f1a6906bb391e6ec070f94a6b`.
+
+### S24 - Measured sample retrieval (E21)
+![S24](../../docs/evidence/member-2/e21.png)
+Mahrukh's terminal shows 11 indexed cards, 30 chunks and 20 queries: keyword Recall@5 0.80 / nDCG@5 0.7815; hybrid 0.75 / 0.75.
+Owner: Member 2. Filename timestamp: Not supplied. Original SHA-256: `c8eedb423d9b93a92c327c0bc7774cbcdcf19211e2ddd2c424c4806ac83f3a34`.
+
+### S25 - Two-epoch Colab training run (E23)
+![S25](../../docs/evidence/member-2/training-evidence-colab.png)
+The supplied Colab output shows 356 examples, 90/90 steps, epoch 2, runtime 426.9 seconds and training loss 1.28267 with smoke=false; training loss is not held-out accuracy.
+Owner: Member 2. Filename timestamp: Not supplied. Original SHA-256: `6a4ab693e5742f1555ee38a72213e9a28b41439a2f4f3ff64bcb1302152d0ef5`.
+
+### S26 - Documentation merge conflicts and resolution staging (E03 partial)
+![S26](../../docs/evidence/Screenshot%202026-12-06%20213400.png)
+Merging dev into member-1 produces four documentation conflicts; the resolved files are staged and a merge-commit command entered. The later human output confirms commit 4904bc1, but this capture alone does not show a PR or completed commit.
+Owner: Member 1. Filename timestamp: 2026-12-06 213400. Original SHA-256: `c34e2ee0cb6b15fb16c2dd436240eb0b1a29e61438ec0db065ba292ee2ba0984`.

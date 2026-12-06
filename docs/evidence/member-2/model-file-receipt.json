@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-06",
+  "artifact_location": "C:\\Users\\PC\\Downloads\\scorer-q4_k_m.gguf",
+  "bytes": 1646572704,
+  "sha256": "ddf87f150e3f4f9cb1582719f5c1ee15fc9c7529a7fbfb4de6e9ecda3de38686",
+  "magic": "GGUF",
+  "gguf_version": 3,
+  "tensor_count": 338,
+  "metadata_count": 31,
+  "scope": "Static file inspection only; no inference, model loading or project tests.",
+  "gguf_metadata": {
+    "general.architecture": "qwen2",
+    "general.name": "Merged Model",
+    "general.file_type": 7,
+    "general.quantization_version": 2
+  },
+  "quantization_note": "general.file_type 7 denotes Q8_0; filename is not authoritative."
+}

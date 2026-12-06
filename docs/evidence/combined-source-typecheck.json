@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "kind": "HUMAN_RUN_DOCKER_LINUX_TYPECHECK",
+  "source_checkpoint": "2f8c41f (human-synchronized dev/member-1; documentation edits afterward)",
+  "source_files": 114,
+  "result": "Success: no issues found in 114 source files",
+  "image": "scd/typecheck:integration",
+  "image_manifest_list_sha256": "04ddd44fa2ad05c09b5f311a846dcc00a714d40ed2570a112d353d289a28fe9e",
+  "date": "2026-12-06",
+  "runtime_deployment_verified": false
+}

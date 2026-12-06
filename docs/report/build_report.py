@@ -137,13 +137,13 @@ PAGES = [
         ("p", "Fieldnote helps a student discover a feasible project or validate an existing idea against public evidence, skills, available person-hours and a stated goal. Models supply structured, cited dimension scores. A deterministic Python engine makes the final GO, PIVOT, NO-GO or INSUFFICIENT EVIDENCE decision. This separation makes the decision rules testable and explainable."),
         ("h", "What this report establishes"),
         ("t", ["Observed result", "Scope"], [
-            ["157 offline tests passed", "Current pulled source; 25.73 seconds, one dependency deprecation warning. No infrastructure or model call."],
+            ["208 offline tests passed", "Integrated dev 2f8c41f; 39.47 seconds, one dependency warning; Ruff and human Linux mypy (114 files) passed before report finalization."],
             ["Owned Jenkins delivery passed", "Six owned application images; dev SHA aae21b4; explicitly synthetic replay, not full live acceptance."],
             ["20-query retrieval result recorded", "11 indexed cards / 30 chunks; keyword outperformed hybrid on this small worksheet."],
-            ["Training data + export manifest exist", "356/59/65 chat rows and an export checksum. Human checks, training provenance and live model comparison remain unverified."],
+            ["Training run + GGUF supplied", "356/59/65 rows; supplied Colab run: 2 epochs / 90 steps. GGUF checksum matches manifest. Held-out quality is not measured."],
         ], [180,330]),
         ("h", "Changes and evidence boundary"),
-        ("p", "The implementation uses persistent member branches and a dev integration branch; dev was intentionally left unprotected, while main protection was reported by Member 1. The pulled main is 26a430e (release PR #27, per human-supplied history). A main merge proves source integration, not a successful main Kubernetes release. Some newer Member 1 integration commits exist on other refs; their 207-test result is not attributed to this main snapshot."),
+        ("p", "Persistent member branches integrate through dev; dev is intentionally unprotected and main protection was reported by Member 1. Human output confirms integration at dev/member-1 2f8c41f. Earlier main 26a430e and the older replay deployment are separate checkpoints. Supplied Actions screenshots show failing checks followed by 23 successful checks; they do not identify the latest dev SHA."),
         ("small", "Report date: 6 December 2026. Evidence is bounded to local files and supplied terminal output. Core report: 10 pages. Screenshot appendix and construction records are separate. Source keys [R1-R9] are listed on page 10."),
     ]),
     ("02", "Modules and architecture", [
@@ -218,7 +218,7 @@ PAGES = [
             ["Training configuration", "seed 42; sequence 1,024; LoRA rank 16 / alpha 32 / dropout 0.05; learning rate 2e-4; 2 epochs; batch 1; accumulation 8"],
             ["Provenance limitation", "base_revision is mutable main; chat rows omit idea_id. The manifest claims 80 ideas, but source grouping/review records are not retained in these rows."],
         ], [175,335]),
-        ("p", "The partner's narrative reports a two-step smoke loss of 3.0856 and an export. Its raw training log/screenshot is not present in this checkout, so those values are not treated as independently verified full training. The export manifest records a SHA-256, but the GGUF file is absent locally and has not been re-hashed. The filename says q4_k_m while export.py requests q8_0; actual quantization needs inspection."),
+        ("p", "The supplied Colab screenshot shows 356 training examples, 90/90 steps, epoch 2, runtime 426.9 seconds and train_loss 1.2826738251580132 (smoke=false). The supplied 1,646,572,704-byte GGUF matches the manifest SHA-256. Its header is GGUF v3 with 338 tensors and file_type 7, consistent with the exporter requesting Q8_0 despite the q4_k_m filename. These are training/artifact observations, not held-out accuracy or a serving demonstration. [R5, R9]"),
         ("h", "Required comparison on identical human-checked holdout"),
         ("t", ["Model", "MAE / within 1", "Native JSON / IDs", "Latency / cost"], [
             ["Base", "Not measured", "Not measured", "Not measured"],
@@ -226,7 +226,7 @@ PAGES = [
             ["Hosted", "Not measured", "Not measured", "Not measured"],
         ], [100,137,137,136]),
         ("p", "No genuine case where tuning underperformed the base model can be reported without paired raw predictions. eval/models/compare.py computes that negative-case list and keeps native JSON validity separate from fallback-assisted validity. The local split audit found no exact normalized idea-text overlap; this does not establish semantic independence or recover missing idea IDs."),
-        ("small", "Manifest GGUF SHA-256: ddf87f150e3f4f9cb1582719f5c1ee15fc9c7529a7fbfb4de6e9ecda3de38686. Before acceptance: retain immutable base revision, real training logs, reviewed source rows, artifact access/import instructions, actual quantization and identical held-out predictions."),
+        ("small", "Manifest GGUF SHA-256: ddf87f150e3f4f9cb1582719f5c1ee15fc9c7529a7fbfb4de6e9ecda3de38686. Artifact: scorer-q4_k_m.gguf supplied separately; static receipt: docs/evidence/member-2/model-file-receipt.json. Immutable base revision, reviewed labels and paired held-out predictions remain unverified."),
     ]),
     ("07", "AgenticOps, safety and traceability", [
         ("h", "Agent operations"),
@@ -266,8 +266,8 @@ PAGES = [
         ("p", "Both harmful human-NO-GO to system-GO counts are unmeasured. There is no before/after accuracy improvement to claim. The 70.5 worked example tests deterministic mechanics only; it is not a human agreement benchmark."),
         ("h", "Acceptance ledger"),
         ("t", ["Requirement", "Current evidence / next action"], [
-            ["Source verification", "157 offline tests PASS on pulled main; retain the result with this report. Newer member-branch 207-test checks are a different source snapshot."],
-            ["Real data and model", "Saved sample retrieval + data rows/export manifest. Complete full corpus, signed checks, training provenance, import and native comparison."],
+            ["Source verification", "Integrated dev 2f8c41f: 208 offline tests PASS; Ruff PASS; human Docker/Linux mypy PASS on 114 files. No new project tests ran during final report preparation."],
+            ["Real data and model", "Sample retrieval, two-epoch training screenshot and checksum-matched GGUF supplied. Full corpus, signed checks and native holdout comparison remain unverified."],
             ["Full live U1-U10", "Owned replay flows observed. Still need live Discover, cited scoring/challenge, actual rescored what-if and thin-evidence output."],
             ["Operations and release", "Owned dev delivery observed. Need full pods, paired policy proof, actual rollback, trace/dashboard/drift and exact-main release verification."],
         ], [164,346]),
@@ -281,11 +281,11 @@ PAGES = [
             ["Shayan Tariq / Shayan-Tariq185", "3f89dff platform; 8a174a1 Jenkins checkout guard; 3829e67 Kustomize; a3ba728 smoke DNS; c87ecf8 receipts; 8e05c96 bridge. PRs 12-21 and 23 recorded."],
             ["Mahrukh Masroor / mahrukh-m", "c243241 validators/AgenticOps/eval; 8805294 CI/audit; b11b50e CI fixes; 5de3c1a retrieval; 325f1b4/0ddb647 training fixes; 4e2c593 model manifest; 69e976b report. PRs 22,24,26,27 recorded."],
         ], [175,335]),
-        ("p", "The supplied log covers all refs and includes newer Member 1 commits 13250ee, 8e8b994, 549b260 and 70c76bf; it does not prove their inclusion in main. Merge authorship does not prove partner review. No review/signature is fabricated. AI drafted implementation, tests and prose, helped diagnose errors, and consolidated evidence. Humans ran Git, installs, infrastructure, hosted/training commands and reviewed outputs. Full chronological disclosure remains in docs/ai-usage-log.md."),
+        ("p", "Human synchronization output confirms Member 1 commits 13250ee, 8e8b994, 549b260 and 70c76bf integrated into dev 2f8c41f; final main promotion is not established. Merge authorship does not prove partner review. No review/signature is fabricated. AI drafted implementation, tests and prose, helped diagnose errors, and consolidated evidence. Humans ran Git, installs, infrastructure, hosted/training commands and reviewed outputs. Full chronological disclosure remains in docs/ai-usage-log.md."),
         ("h", "Design decisions"),
         ("p", "ADR001/005: deterministic rules and exact arithmetic; ADR002: shared contracts and separate persistence ownership; ADR006: durable workflows and atomic budget reservations. The separate construction-records PDF provides three concise records using the teacher's template. It records implementation status without inventing acceptance signatures."),
         ("h", "Local source and evidence key"),
-        ("small", "[R1] reference/Project (2).pdf, pp. 5-6; reference/Project_Guide (1).pdf, pp. 7-8; SCD_Member_1_Master_Guide.md.\n[R2] contracts/; services/; jobs/; rubrics/v1/; .github/workflows/ci.yml; Jenkinsfile; k8s/base/; docs/decisions/.\n[R3] docs/evidence/phase-04-workflow-*.json; phase-05-jenkins-{validation,negative,delivery-success}.json; phase-05-{delivery,image-manifest,authenticated-smoke}.json.\n[R4] docs/evidence/phase-02-retrieval-sample.json; services/kb/src/retrieval.py; docs/handoffs/retrieval-query-worksheet.csv.\n[R5] data/finetune/manifest.json and JSONL; jobs/finetune/configs/qlora.yaml; artifacts/model-manifest.json; docs/report/member-2-sections.md. Partner narrative is attributed, not raw-run verification.\n[R6] docs/evidence/phase-05-resources-cicd-summary.json and raw samples.\n[R7] docs/report/report-data-audit.json; report-build-checks.json (current local tests and PDF verification).\n[R8] docs/evidence/report-history-excerpt.txt (47 unique supplied entries, pager repetitions removed; partial all-refs log).\n[R9] docs/report/screenshot-index.json and evidence-checklist.md; original images retained in SCD Project Pics Member 1/."),
+        ("small", "[R1] reference/Project (2).pdf, pp. 5-6; reference/Project_Guide (1).pdf, pp. 7-8; SCD_Member_1_Master_Guide.md.\n[R2] contracts/; services/; jobs/; rubrics/v1/; .github/workflows/ci.yml; Jenkinsfile; k8s/base/; docs/decisions/.\n[R3] docs/evidence/phase-04-workflow-*.json; phase-05-jenkins-{validation,negative,delivery-success}.json; phase-05-{delivery,image-manifest,authenticated-smoke}.json.\n[R4] docs/evidence/phase-02-retrieval-sample.json; services/kb/src/retrieval.py; docs/handoffs/retrieval-query-worksheet.csv.\n[R5] data/finetune/manifest.json and JSONL; jobs/finetune/configs/qlora.yaml; artifacts/model-manifest.json; docs/report/member-2-sections.md. Supplied training screenshot and checksum-matched GGUF receipt are included.\n[R6] docs/evidence/phase-05-resources-cicd-summary.json and raw samples.\n[R7] docs/report/report-data-audit.json; report-build-checks.json (current local tests and PDF verification).\n[R8] docs/evidence/report-history-excerpt.txt (47 unique supplied entries, pager repetitions removed; partial all-refs log).\n[R9] docs/report/screenshot-index.json and evidence-checklist.md; original images retained in SCD Project Pics Member 1/ and docs/evidence/member-2/."),
     ]),
 ]
 
@@ -358,8 +358,8 @@ CAPTURES = [
 REQUIREMENTS = [
     ("E01","Protected main settings","MISSING","No branch-protection settings image in the supplied folder."),
     ("E02","PR with required checks / final release","PARTIAL","S04/S05 show older merged PRs with zero checks; supplied history records final PR27, but no checks/approval image."),
-    ("E03","Resolved merge-conflict PR","MISSING","A normal merge is not a conflict-resolution demonstration."),
-    ("E04-E05","Green and failing GitHub Actions","MISSING","Draft cites e4.png/allcheckspassed.png; those files are absent locally."),
+    ("E03","Resolved merge-conflict PR","PARTIAL","S26 shows four terminal conflicts and resolution staging; the PR itself is not visible. Later human output confirms commit 4904bc1."),
+    ("E04-E05","Green and failing GitHub Actions","AVAILABLE","Supplied e4.png shows 19 failing / 4 passing checks; allcheckspassed.png shows 23 passing checks. SHA not visible."),
     ("E06-E07","Green and failing Jenkins","AVAILABLE","S20 shows pass/fail history; raw build2/3/4 JSON records the expected failure cause."),
     ("E08","All application pods Ready","PARTIAL","S07 covers six owned applications plus storage, not all partner modules/jobs."),
     ("E09","Rollout","PARTIAL","S07 shows a PostgreSQL restart rollout; exact new application release identity needs capture."),
@@ -374,9 +374,9 @@ REQUIREMENTS = [
     ("E18","Correlated live trace","MISSING","UI activity list S14 is not a correlated M13 trace export."),
     ("E19","Metrics/dashboard","MISSING","No observed dashboard capture supplied."),
     ("E20","Post-ingestion drift report","MISSING","No observed baseline/current drift capture supplied."),
-    ("E21","Retrieval result screenshot","RAW JSON ONLY","20-query sample JSON exists; the cited e21.png is absent."),
+    ("E21","Retrieval result screenshot","AVAILABLE","Supplied e21.png shows 11 cards / 30 chunks and the measured 20-query retrieval results."),
     ("E22","Base/tuned/hosted comparison","MISSING","No raw paired result table or screenshot supplied."),
-    ("E23 optional","Training settings/loss","MANIFEST ONLY","Export manifest and partner narrative exist; cited Colab training image/raw log absent."),
+    ("E23 optional","Training settings/loss","AVAILABLE","Supplied Colab image shows 2 epochs / 90 steps, 426.9 seconds, loss 1.28267; GGUF hash matches."),
     ("E24 optional","Resources/HPA","RAW JSON ONLY","12 idle CI samples exist; not full application/build/inference peak evidence."),
     ("E25 optional","Calibration matrices","MISSING","Independent signed verdict labels and measured matrices absent."),
 ]
@@ -392,14 +392,33 @@ def evidence():
                       "timestamp_verified_independently":False,
                       "path":src.relative_to(ROOT).as_posix(),"pixels":list(size),
                       "sha256":hashlib.sha256(src.read_bytes()).hexdigest()})
+    partner_captures = [
+        ("e4.png", "E05 / E03 partial", "Failing GitHub Actions checks", "The supplied PR capture shows 19 failing and four successful checks, plus a Copilot conflict-resolution notice; the earlier conflict and exact SHA are not visible."),
+        ("allcheckspassed.png", "E04 / E02 partial", "Successful GitHub Actions checks", "The supplied PR capture shows 23 successful checks and no base-branch conflicts; it does not display main protection settings or the exact commit SHA."),
+        ("e21.png", "E21", "Measured sample retrieval", "Mahrukh's terminal shows 11 indexed cards, 30 chunks and 20 queries: keyword Recall@5 0.80 / nDCG@5 0.7815; hybrid 0.75 / 0.75."),
+        ("training-evidence-colab.png", "E23", "Two-epoch Colab training run", "The supplied Colab output shows 356 examples, 90/90 steps, epoch 2, runtime 426.9 seconds and training loss 1.28267 with smoke=false; training loss is not held-out accuracy."),
+    ]
+    for name, req, title, caption in partner_captures:
+        src = ROOT/"docs/evidence/member-2"/name
+        with PILImage.open(src) as im: size = im.size
+        items.append({"id": f"S{len(items)+1:02}", "requirement": req, "title": title,
+                      "caption": caption, "owner": "Member 2", "timestamp_from_filename": "Not supplied",
+                      "timestamp_verified_independently": False, "path": src.relative_to(ROOT).as_posix(),
+                      "pixels": list(size), "sha256": hashlib.sha256(src.read_bytes()).hexdigest()})
+    src = ROOT/"docs/evidence/Screenshot 2026-12-06 213400.png"
+    with PILImage.open(src) as im: size = im.size
+    items.append({"id": "S26", "requirement": "E03 partial", "title": "Documentation merge conflicts and resolution staging",
+                  "caption": "Merging dev into member-1 produces four documentation conflicts; the resolved files are staged and a merge-commit command entered. The later human output confirms commit 4904bc1, but this capture alone does not show a PR or completed commit.",
+                  "owner": "Member 1", "timestamp_from_filename": "2026-12-06 213400", "timestamp_verified_independently": False,
+                  "path": src.relative_to(ROOT).as_posix(), "pixels": list(size), "sha256": hashlib.sha256(src.read_bytes()).hexdigest()})
     (ROOT/"docs/report/screenshot-index.json").write_text(json.dumps(items,indent=2)+"\n",encoding="utf-8")
     md=["# Captioned evidence index", "", "Original images are unchanged. Filename timestamps are not independently verified. No exposed credential was identified during visual review; the preflight masks its key. Historical replay and partial captures are explicitly labelled.", "", "## Required evidence coverage", "", "| ID | Requirement | Status | Interpretation |", "|---|---|---|---|"]
     md += ["| "+" | ".join(row)+" |" for row in REQUIREMENTS]
     md += ["", "## One-line captions", ""]
     for item in items:
-        md += [f"### {item['id']} - {item['title']} ({item['requirement']})", f"![{item['id']}](../../{item['path'].replace(' ', '%20')})", item['caption'], f"Owner: Member 1. Filename timestamp: {item['timestamp_from_filename']}. Original SHA-256: `{item['sha256']}`.", ""]
+        md += [f"### {item['id']} - {item['title']} ({item['requirement']})", f"![{item['id']}](../../{item['path'].replace(' ', '%20')})", item['caption'], f"Owner: {item['owner']}. Filename timestamp: {item['timestamp_from_filename']}. Original SHA-256: `{item['sha256']}`.", ""]
     (ROOT/"docs/report/evidence-checklist.md").write_text("\n".join(md),encoding="utf-8")
-    story=[p("Evidence appendix", "TitleReport"),p("21 original Member 1 screenshots with one-line captions", "SubReport"),p("This appendix is excluded from the ten-page core report. Images remain unaltered. Some captures document early synthetic replay or incomplete features; captions state what they actually show. Page 2 gives the missing-evidence checklist. Screenshot dates come from filenames and are not independently verified."), table(["Range", "Contents"], [["S01-S05","Planning, provisioning and early PRs"],["S06-S12","Persistence, profile and saved conversation"],["S13-S19","Replay approval, verdict, history, comparison and challenge input"],["S20-S21","Jenkins build history and console checkout"]],[100,650]), PageBreak(),p("Required evidence coverage", "SectionReport"),table(["ID","Requirement","Status","What remains"],REQUIREMENTS,[70,180,95,405])]
+    story=[p("Evidence appendix", "TitleReport"),p("26 original screenshots from both members with one-line captions", "SubReport"),p("This appendix is excluded from the ten-page core report. Images remain unaltered. Some captures document early synthetic replay or incomplete features; captions state what they actually show. Page 2 gives the missing-evidence checklist. Screenshot dates come from filenames and are not independently verified."), table(["Range", "Contents"], [["S26","Documentation merge conflict and staging"],["S22-S25","Member 2 Actions, retrieval and full training captures"],["S01-S05","Planning, provisioning and early PRs"],["S06-S12","Persistence, profile and saved conversation"],["S13-S19","Replay approval, verdict, history, comparison and challenge input"],["S20-S21","Jenkins build history and console checkout"]],[100,650]), PageBreak(),p("Required evidence coverage", "SectionReport"),table(["ID","Requirement","Status","What remains"],REQUIREMENTS,[70,180,95,405])]
     for item in items:
         w,h=item['pixels']
         orientation="portrait" if w/h < 1.45 else "landscape"
@@ -407,7 +426,7 @@ def evidence():
         max_w,max_h=(498,555) if orientation=="portrait" else (748,350)
         scale=min(max_w/w,max_h/h, .85)
         story.append(Image(str(ROOT/item['path']),width=w*scale,height=h*scale,hAlign="LEFT"))
-        story += [Spacer(1,14),p(item['caption']),p(f"Original: {item['path']} | Owner: Member 1 | Filename time: {item['timestamp_from_filename']}","SmallReport")]
+        story += [Spacer(1,14),p(item['caption']),p(f"Original: {item['path']} | Owner: {item['owner']} | Filename time: {item['timestamp_from_filename']}","SmallReport")]
     doc=BaseDocTemplate(str(OUT/"fieldnote-evidence-appendix.pdf"),pagesize=landscape(A4),
         title="Fieldnote - captioned evidence appendix")
     templates=[]
@@ -456,7 +475,7 @@ def construction():
         ["3 Dec / Codex","Read requirements; propose architecture, contracts and plan.","Source ambiguities and pending human agreement recorded."],
         ["3-5 Dec / Codex","Accounts/UI, verdict/workflows, tests, deployment scripts and teaching notes.","Humans ran commands; AI fixed reported failures and kept replay scope explicit."],
         ["6 Dec / Codex","Jenkins diagnosis, source integration and type fixes.","Known dev receipt retained; Windows security unchanged; real model/data acceptance not inferred."],
-        ["6 Dec / Codex","Report, captioned appendix and contribution sheet.","Source claims cross-checked; 157 tests re-run on current main; missing raw results left unmeasured; hours supplied by user."],
+        ["6 Dec / Codex","Report, captioned appendix and contribution sheet.","Source claims cross-checked; previous combined-source 208-test pass retained; no new project tests during finalization; hours supplied by user."],
     ],[95,210,205]),Spacer(1,18),p("Attribution and review", "SubReport"),p("AI-assisted drafts are disclosed, including Member 1 retrieval queries. The AI did not independently author human gold labels, sign contributions, invent training/quality numbers or run Git/cluster/provider operations. The partner report draft is retained separately; this report corrects unsupported claims and attributes manifest-only results."),p("Signatures and partner review are human actions. Both members should read this report and the contribution sheet before submission. A signature is not generated automatically.")]
     for title,fields in records:
         story += [PageBreak(),p(title,"SectionReport")]
@@ -487,10 +506,24 @@ def contribution_story():
     ],[91,209.5,209.5]),Spacer(1,12),p("We confirm that our stated work and approximate hours are accurate, that AI assistance is disclosed, and that any outstanding checks or missing evidence are not represented as completed.","SmallReport"),p("Basis: user-supplied 47-entry partial git log --all excerpt, deduplicated without running Git. Author aliases were mapped to the named humans by the user context. Commit authorship is not proof of a formal review, current main reachability or hours. Retain the full history/PR access for graders.","SmallReport")]
 
 
+def signing_report():
+    story = contribution_story()
+    grid = story[2]
+    grid._cellvalues = grid._cellvalues[:-1]
+    grid._nrows -= 1
+    grid._argH = grid._argH[:-1]
+    grid._rowHeights = grid._rowHeights[:-1]
+    story += [Spacer(1, 45), table(["Shayan Tariq - 24I-3024", "Mahrukh Masroor - 24I-0778"],
+        [["Signature: _________________________\nDate: _____________________________", "Signature: _________________________\nDate: _____________________________"]], [255,255])]
+    SimpleDocTemplate(str(OUT/"fieldnote-contributions-to-sign.pdf"), pagesize=A4,
+        leftMargin=42,rightMargin=42,topMargin=53,bottomMargin=43,
+        title="Fieldnote - human contribution declaration").build(story,onFirstPage=footer,onLaterPages=footer)
+
+
 def main():
-    report(); evidence(); construction()
-    checks={"date":"2026-12-06","source_main":"26a430e (human fast-forward output)",
-            "offline_test_run":{"command":".venv/Scripts/python.exe -m pytest -q","passed":157,"warnings":1,"seconds":25.73,"scope":"Current pulled source; offline only"},
+    report(); evidence(); construction(); signing_report()
+    checks={"date":"2026-12-06","source_dev":"2f8c41f (human synchronization output)",
+            "offline_test_run":{"command":".venv/Scripts/python.exe -m pytest -q","passed":208,"warnings":1,"seconds":39.47,"scope":"Previously run combined source; no new tests during report finalization"},
             "pdfs":{},"visual_review":"PENDING_RENDER_INSPECTION"}
     for f in OUT.glob("fieldnote-*.pdf"):
         r=PdfReader(f)

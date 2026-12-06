@@ -26,5 +26,7 @@ Basis: [human-supplied history excerpt](evidence/report-history-excerpt.txt), wi
 --all excerpt, not a complete audit of branch reachability or formal approvals.
 No commit-count equality or hours derived from timestamps is claimed.
 
-Standalone signature PDF removed at Member 1 request; contribution table retained.
+Standalone signature PDF restored at the user's latest request: output/pdf/fieldnote-contributions-to-sign.pdf.
 Both humans must personally review and sign.
+
+Latest supplied evidence includes Member 2's two-epoch training screenshot, checksum-matched GGUF and Actions/retrieval captures. Later Member 1 integration reached dev 2f8c41f per human synchronization output.

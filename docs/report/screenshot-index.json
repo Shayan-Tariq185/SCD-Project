@@ -313,5 +313,80 @@
       883
     ],
     "sha256": "fcbd3f6d242bb3c3385d378facd9efe57bfc7d158a77fe51622d9d1b04970b45"
+  },
+  {
+    "id": "S22",
+    "requirement": "E05 / E03 partial",
+    "title": "Failing GitHub Actions checks",
+    "caption": "The supplied PR capture shows 19 failing and four successful checks, plus a Copilot conflict-resolution notice; the earlier conflict and exact SHA are not visible.",
+    "owner": "Member 2",
+    "timestamp_from_filename": "Not supplied",
+    "timestamp_verified_independently": false,
+    "path": "docs/evidence/member-2/e4.png",
+    "pixels": [
+      1640,
+      1262
+    ],
+    "sha256": "afa164698829cefbfa12435565bed3f7dd33b305bbcbe0c972d95b20607dbba0"
+  },
+  {
+    "id": "S23",
+    "requirement": "E04 / E02 partial",
+    "title": "Successful GitHub Actions checks",
+    "caption": "The supplied PR capture shows 23 successful checks and no base-branch conflicts; it does not display main protection settings or the exact commit SHA.",
+    "owner": "Member 2",
+    "timestamp_from_filename": "Not supplied",
+    "timestamp_verified_independently": false,
+    "path": "docs/evidence/member-2/allcheckspassed.png",
+    "pixels": [
+      1660,
+      1272
+    ],
+    "sha256": "54cc3f1e17a089d676b083cff43569893c7cf00f1a6906bb391e6ec070f94a6b"
+  },
+  {
+    "id": "S24",
+    "requirement": "E21",
+    "title": "Measured sample retrieval",
+    "caption": "Mahrukh's terminal shows 11 indexed cards, 30 chunks and 20 queries: keyword Recall@5 0.80 / nDCG@5 0.7815; hybrid 0.75 / 0.75.",
+    "owner": "Member 2",
+    "timestamp_from_filename": "Not supplied",
+    "timestamp_verified_independently": false,
+    "path": "docs/evidence/member-2/e21.png",
+    "pixels": [
+      1356,
+      1356
+    ],
+    "sha256": "c8eedb423d9b93a92c327c0bc7774cbcdcf19211e2ddd2c424c4806ac83f3a34"
+  },
+  {
+    "id": "S25",
+    "requirement": "E23",
+    "title": "Two-epoch Colab training run",
+    "caption": "The supplied Colab output shows 356 examples, 90/90 steps, epoch 2, runtime 426.9 seconds and training loss 1.28267 with smoke=false; training loss is not held-out accuracy.",
+    "owner": "Member 2",
+    "timestamp_from_filename": "Not supplied",
+    "timestamp_verified_independently": false,
+    "path": "docs/evidence/member-2/training-evidence-colab.png",
+    "pixels": [
+      2484,
+      740
+    ],
+    "sha256": "6a4ab693e5742f1555ee38a72213e9a28b41439a2f4f3ff64bcb1302152d0ef5"
+  },
+  {
+    "id": "S26",
+    "requirement": "E03 partial",
+    "title": "Documentation merge conflicts and resolution staging",
+    "caption": "Merging dev into member-1 produces four documentation conflicts; the resolved files are staged and a merge-commit command entered. The later human output confirms commit 4904bc1, but this capture alone does not show a PR or completed commit.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-06 213400",
+    "timestamp_verified_independently": false,
+    "path": "docs/evidence/Screenshot 2026-12-06 213400.png",
+    "pixels": [
+      1135,
+      316
+    ],
+    "sha256": "c34e2ee0cb6b15fb16c2dd436240eb0b1a29e61438ec0db065ba292ee2ba0984"
   }
 ]

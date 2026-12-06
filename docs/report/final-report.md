@@ -18,14 +18,14 @@ Fieldnote helps a student discover a feasible project or validate an existing id
 
 | Observed result | Scope |
 |---|---|
-| 157 offline tests passed | Current pulled source; 25.73 seconds, one dependency deprecation warning. No infrastructure or model call. |
+| 208 offline tests passed | Integrated dev 2f8c41f; 39.47 seconds, one dependency warning; Ruff and human Linux mypy (114 files) passed before report finalization. |
 | Owned Jenkins delivery passed | Six owned application images; dev SHA aae21b4; explicitly synthetic replay, not full live acceptance. |
 | 20-query retrieval result recorded | 11 indexed cards / 30 chunks; keyword outperformed hybrid on this small worksheet. |
-| Training data + export manifest exist | 356/59/65 chat rows and an export checksum. Human checks, training provenance and live model comparison remain unverified. |
+| Training run + GGUF supplied | 356/59/65 rows; supplied Colab run: 2 epochs / 90 steps. GGUF checksum matches manifest. Held-out quality is not measured. |
 
 ### Changes and evidence boundary
 
-The implementation uses persistent member branches and a dev integration branch; dev was intentionally left unprotected, while main protection was reported by Member 1. The pulled main is 26a430e (release PR #27, per human-supplied history). A main merge proves source integration, not a successful main Kubernetes release. Some newer Member 1 integration commits exist on other refs; their 207-test result is not attributed to this main snapshot.
+Persistent member branches integrate through dev; dev is intentionally unprotected and main protection was reported by Member 1. Human output confirms integration at dev/member-1 2f8c41f. Earlier main 26a430e and the older replay deployment are separate checkpoints. Supplied Actions screenshots show failing checks followed by 23 successful checks; they do not identify the latest dev SHA.
 
 Report date: 6 December 2026. Evidence is bounded to local files and supplied terminal output. Core report: 10 pages. Screenshot appendix and construction records are separate. Source keys [R1-R9] are listed on page 10.
 
@@ -153,7 +153,7 @@ The configured base is Qwen/Qwen2.5-1.5B-Instruct (license recorded as Apache-2.
 | Training configuration | seed 42; sequence 1,024; LoRA rank 16 / alpha 32 / dropout 0.05; learning rate 2e-4; 2 epochs; batch 1; accumulation 8 |
 | Provenance limitation | base_revision is mutable main; chat rows omit idea_id. The manifest claims 80 ideas, but source grouping/review records are not retained in these rows. |
 
-The partner's narrative reports a two-step smoke loss of 3.0856 and an export. Its raw training log/screenshot is not present in this checkout, so those values are not treated as independently verified full training. The export manifest records a SHA-256, but the GGUF file is absent locally and has not been re-hashed. The filename says q4_k_m while export.py requests q8_0; actual quantization needs inspection.
+The supplied Colab screenshot shows 356 training examples, 90/90 steps, epoch 2, runtime 426.9 seconds and train_loss 1.2826738251580132 (smoke=false). The supplied 1,646,572,704-byte GGUF matches the manifest SHA-256. Its header is GGUF v3 with 338 tensors and file_type 7, consistent with the exporter requesting Q8_0 despite the q4_k_m filename. These are training/artifact observations, not held-out accuracy or a serving demonstration. [R5, R9]
 
 ### Required comparison on identical human-checked holdout
 
@@ -165,7 +165,7 @@ The partner's narrative reports a two-step smoke loss of 3.0856 and an export. I
 
 No genuine case where tuning underperformed the base model can be reported without paired raw predictions. eval/models/compare.py computes that negative-case list and keeps native JSON validity separate from fallback-assisted validity. The local split audit found no exact normalized idea-text overlap; this does not establish semantic independence or recover missing idea IDs.
 
-Manifest GGUF SHA-256: ddf87f150e3f4f9cb1582719f5c1ee15fc9c7529a7fbfb4de6e9ecda3de38686. Before acceptance: retain immutable base revision, real training logs, reviewed source rows, artifact access/import instructions, actual quantization and identical held-out predictions.
+Manifest GGUF SHA-256: ddf87f150e3f4f9cb1582719f5c1ee15fc9c7529a7fbfb4de6e9ecda3de38686. Artifact: scorer-q4_k_m.gguf supplied separately; static receipt: docs/evidence/member-2/model-file-receipt.json. Immutable base revision, reviewed labels and paired held-out predictions remain unverified.
 
 ## 07. AgenticOps, safety and traceability
 
@@ -230,8 +230,8 @@ Both harmful human-NO-GO to system-GO counts are unmeasured. There is no before/
 
 | Requirement | Current evidence / next action |
 |---|---|
-| Source verification | 157 offline tests PASS on pulled main; retain the result with this report. Newer member-branch 207-test checks are a different source snapshot. |
-| Real data and model | Saved sample retrieval + data rows/export manifest. Complete full corpus, signed checks, training provenance, import and native comparison. |
+| Source verification | Integrated dev 2f8c41f: 208 offline tests PASS; Ruff PASS; human Docker/Linux mypy PASS on 114 files. No new project tests ran during final report preparation. |
+| Real data and model | Sample retrieval, two-epoch training screenshot and checksum-matched GGUF supplied. Full corpus, signed checks and native holdout comparison remain unverified. |
 | Full live U1-U10 | Owned replay flows observed. Still need live Discover, cited scoring/challenge, actual rescored what-if and thin-evidence output. |
 | Operations and release | Owned dev delivery observed. Need full pods, paired policy proof, actual rollback, trace/dashboard/drift and exact-main release verification. |
 
@@ -250,7 +250,7 @@ Member 1 owns product/accounts, orchestration/ideation, deterministic verdict an
 | Shayan Tariq / Shayan-Tariq185 | 3f89dff platform; 8a174a1 Jenkins checkout guard; 3829e67 Kustomize; a3ba728 smoke DNS; c87ecf8 receipts; 8e05c96 bridge. PRs 12-21 and 23 recorded. |
 | Mahrukh Masroor / mahrukh-m | c243241 validators/AgenticOps/eval; 8805294 CI/audit; b11b50e CI fixes; 5de3c1a retrieval; 325f1b4/0ddb647 training fixes; 4e2c593 model manifest; 69e976b report. PRs 22,24,26,27 recorded. |
 
-The supplied log covers all refs and includes newer Member 1 commits 13250ee, 8e8b994, 549b260 and 70c76bf; it does not prove their inclusion in main. Merge authorship does not prove partner review. No review/signature is fabricated. AI drafted implementation, tests and prose, helped diagnose errors, and consolidated evidence. Humans ran Git, installs, infrastructure, hosted/training commands and reviewed outputs. Full chronological disclosure remains in docs/ai-usage-log.md.
+Human synchronization output confirms Member 1 commits 13250ee, 8e8b994, 549b260 and 70c76bf integrated into dev 2f8c41f; final main promotion is not established. Merge authorship does not prove partner review. No review/signature is fabricated. AI drafted implementation, tests and prose, helped diagnose errors, and consolidated evidence. Humans ran Git, installs, infrastructure, hosted/training commands and reviewed outputs. Full chronological disclosure remains in docs/ai-usage-log.md.
 
 ### Design decisions
 
@@ -262,8 +262,8 @@ ADR001/005: deterministic rules and exact arithmetic; ADR002: shared contracts a
 [R2] contracts/; services/; jobs/; rubrics/v1/; .github/workflows/ci.yml; Jenkinsfile; k8s/base/; docs/decisions/.
 [R3] docs/evidence/phase-04-workflow-*.json; phase-05-jenkins-{validation,negative,delivery-success}.json; phase-05-{delivery,image-manifest,authenticated-smoke}.json.
 [R4] docs/evidence/phase-02-retrieval-sample.json; services/kb/src/retrieval.py; docs/handoffs/retrieval-query-worksheet.csv.
-[R5] data/finetune/manifest.json and JSONL; jobs/finetune/configs/qlora.yaml; artifacts/model-manifest.json; docs/report/member-2-sections.md. Partner narrative is attributed, not raw-run verification.
+[R5] data/finetune/manifest.json and JSONL; jobs/finetune/configs/qlora.yaml; artifacts/model-manifest.json; docs/report/member-2-sections.md. Supplied training screenshot and checksum-matched GGUF receipt are included.
 [R6] docs/evidence/phase-05-resources-cicd-summary.json and raw samples.
 [R7] docs/report/report-data-audit.json; report-build-checks.json (current local tests and PDF verification).
 [R8] docs/evidence/report-history-excerpt.txt (47 unique supplied entries, pager repetitions removed; partial all-refs log).
-[R9] docs/report/screenshot-index.json and evidence-checklist.md; original images retained in SCD Project Pics Member 1/.
+[R9] docs/report/screenshot-index.json and evidence-checklist.md; original images retained in SCD Project Pics Member 1/ and docs/evidence/member-2/.

@@ -49,7 +49,7 @@ def check(base_url, expected_mode, verify_sse=False):
     url = urlsplit(base_url)
     if (
         url.scheme not in {"http", "https"}
-        or url.hostname not in {"ui", "127.0.0.1", "localhost"}
+        or url.hostname not in {"ui", "ui.idea-validator.svc", "127.0.0.1", "localhost"}
         or url.username
         or url.password
     ):

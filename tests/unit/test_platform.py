@@ -369,6 +369,8 @@ def test_ci_renderer_uses_pushed_digests_without_running_kubectl(tmp_path, monke
     def fake_command(args, **kwargs):
         assert args[:2] == ["kubectl", "kustomize"]
         overlay = json.loads((Path(args[2]) / "kustomization.yaml").read_text())
+        assert all(not Path(resource).is_absolute() for resource in overlay["resources"])
+        assert (Path(args[2]) / overlay["resources"][0]).resolve() == ROOT / "k8s/base"
         assert all(
             image["digest"] == "sha256:" + "b" * 64 and image["newTag"] == SHA
             for image in overlay["images"]

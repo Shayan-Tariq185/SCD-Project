@@ -131,13 +131,13 @@ packages were installed. PDF skill used; pages were visually checked for layout.
 The final core report is10 pages. The screenshot appendix is24 pages and contains
 all21 original Member1 screenshots; it is outside the core limit. Construction
 records are5 pages, including three one-page ADR summaries and an unsigned table.
-A standalone one-page contribution sheet is provided for both humans to sign.
+The standalone signature PDF was removed at the user's explicit request. The
+contribution table remains in the construction records.
 
 Files under output/pdf/:
 - fieldnote-final-report.pdf
 - fieldnote-evidence-appendix.pdf
 - fieldnote-construction-records.pdf
-- fieldnote-contributions-to-sign.pdf
 
 Editable prose: docs/report/final-report.md. Reproducible PDF content/layout:
 docs/report/build_report.py. Editing Markdown alone does not rebuild the PDF.
@@ -200,3 +200,12 @@ No assistant infrastructure command or automatic submission is authorized.
 The human created docs/final-report from the pulled main snapshot. Supplied git status shows the report/docs/context edits, screenshot folder and output PDFs awaiting staging. No commit, push or report PR merge has yet been confirmed. Next: targeted staging, whitespace check, commit/push this branch and a protected-main PR. No assistant Git commands were run.
 
 PDF staging correction: Git classified text-like PDFs as text and reported PDF-format whitespace. Added *.pdf binary to .gitattributes; PDF bytes were not edited. Removed the extra trailing blank line from this context. Human must restage these files and repeat the staged whitespace check.
+
+## Signature file removal
+
+Member 1 requested removal of the standalone signature file. Deleted only
+output/pdf/fieldnote-contributions-to-sign.pdf and stopped its generation in the
+report builder. Updated active download references and checks. The three other
+PDFs are unchanged; the contribution table remains. This is a user preference,
+not a claim that the teacher changed the signed-contribution requirement.
+Human Git staging/commit/push of this deletion remains unconfirmed.

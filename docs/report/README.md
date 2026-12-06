@@ -8,7 +8,6 @@ evidence. The report is formatted; mandatory missing evidence remains explicit.
 | `fieldnote-final-report.pdf` | Ten-page core report, architecture, measured results, model/calibration limitations and references |
 | `fieldnote-evidence-appendix.pdf` | Checklist plus 21 unchanged screenshots and captions; 24 pages, outside the core limit |
 | `fieldnote-construction-records.pdf` | AI-use summary, three one-page design decision records and unsigned contribution sheet; 5 pages |
-| `fieldnote-contributions-to-sign.pdf` | One-page declaration for both humans to review and sign |
 
 Editable report text: `final-report.md`. Reproducible PDF content/layout source:
 `build_report.py`; changing Markdown alone does not rebuild the PDF. The script

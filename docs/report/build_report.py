@@ -472,7 +472,6 @@ def construction():
     (ROOT/"docs/report/design-decisions-summary.md").write_text("\n".join(md),encoding="utf-8")
     story += [PageBreak(),*contribution_story()]
     SimpleDocTemplate(str(OUT/"fieldnote-construction-records.pdf"),pagesize=A4,leftMargin=42,rightMargin=42,topMargin=53,bottomMargin=43,title="Fieldnote - AI and design/contribution records").build(story,onFirstPage=footer,onLaterPages=footer)
-    SimpleDocTemplate(str(OUT/"fieldnote-contributions-to-sign.pdf"),pagesize=A4,leftMargin=42,rightMargin=42,topMargin=53,bottomMargin=43,title="Fieldnote - human contribution declaration").build(contribution_story(),onFirstPage=footer,onLaterPages=footer)
 
 
 def contribution_story():

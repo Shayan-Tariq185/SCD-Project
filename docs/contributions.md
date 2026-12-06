@@ -26,5 +26,5 @@ Basis: [human-supplied history excerpt](evidence/report-history-excerpt.txt), wi
 --all excerpt, not a complete audit of branch reachability or formal approvals.
 No commit-count equality or hours derived from timestamps is claimed.
 
-Printable declaration: output/pdf/fieldnote-contributions-to-sign.pdf.
+Standalone signature PDF removed at Member 1 request; contribution table retained.
 Both humans must personally review and sign.

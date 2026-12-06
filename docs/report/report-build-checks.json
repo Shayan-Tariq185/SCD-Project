@@ -15,12 +15,6 @@
       "sha256": "f24d34b2deeb720f83109c0ad9eb5f3b110533aa1c4d67c122086b54af4994a7",
       "all_pages_have_text": true
     },
-    "fieldnote-contributions-to-sign.pdf": {
-      "pages": 1,
-      "bytes": 3684,
-      "sha256": "c9417b20f38f29fee5bfda759b32599f2388c96645987930d92f9bc2a3ef7ca7",
-      "all_pages_have_text": true
-    },
     "fieldnote-evidence-appendix.pdf": {
       "pages": 24,
       "bytes": 1290698,
@@ -52,5 +46,6 @@
     "signatures": "UNSIGNED",
     "history_excerpt_unique_entries": 47
   },
-  "original_screenshot_hashes_verified": 21
+  "original_screenshot_hashes_verified": 21,
+  "standalone_signature_pdf": "REMOVED_AT_USER_REQUEST; builder no longer generates it"
 }

@@ -1,0 +1,23 @@
+{
+  "dimension": "differentiation",
+  "version": "v1",
+  "direction": "higher_is_better",
+  "features": ["unique_mechanism", "evidence_backed_gap", "defensibility"],
+  "abstention_rule": "Abstain when no competitor comparison evidence is available.",
+  "anchors": {
+    "0": "Identical clone of an existing product with no meaningful difference.",
+    "1": "Cosmetic UI tweak only; core workflow is unchanged.",
+    "2": "Minor convenience feature easily copied by incumbents.",
+    "3": "Clear workflow or integration improvement backed by user complaints.",
+    "4": "Distinct technical or domain advantage addressing an explicit incumbent gap.",
+    "5": "Step-change capability or unique data/workflow moat verified by evidence."
+  },
+  "examples": [
+    {"score": 0, "idea": "Clone of Excalidraw with different default color", "evidence_summary": "Matches existing repo features 1:1.", "rationale": "Zero differentiation."},
+    {"score": 1, "idea": "Dark-mode wrapper around Hacker News", "evidence_summary": "Cosmetic skin only.", "rationale": "Purely cosmetic."},
+    {"score": 2, "idea": "Todo app with keyboard shortcut presets", "evidence_summary": "Trivial feature.", "rationale": "Easily copied."},
+    {"score": 3, "idea": "Evidence-cited project validator with deterministic gates", "evidence_summary": "Addresses LLM hallucination complaints.", "rationale": "Clear architectural difference."},
+    {"score": 4, "idea": "Local CPU fine-tuned scorer with offline replay & NetworkPolicy", "evidence_summary": "Solves privacy & cost complaints in cloud validators.", "rationale": "Strong technical advantage."},
+    {"score": 5, "idea": "Verified zero-egress clinical triage assistant for rural clinics", "evidence_summary": "Offline dialect + verified medical protocol.", "rationale": "Deep domain moat."}
+  ]
+}

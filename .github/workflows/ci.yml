@@ -1,0 +1,184 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-lint-and-types:
+    name: Python Lint & Types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.lock
+      - name: Ruff lint
+        run: python -m ruff check .
+      - name: Mypy typecheck
+        run: python -m mypy
+
+  python-tests:
+    name: Python Unit & Contract Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.lock
+      - name: Run pytest
+        run: python -m pytest tests/contracts tests/unit services/ -q
+
+  ui-tests-and-build:
+    name: UI Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: services/ui/package-lock.json
+      - name: Install UI dependencies
+        run: npm ci --prefix services/ui
+      - name: Run UI tests
+        run: npm --prefix services/ui run test -- --run
+      - name: Build UI bundle
+        run: npm --prefix services/ui run build
+
+  k8s-manifest-validate:
+    name: Kubernetes Manifest Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate kustomize build
+        run: |
+          mkdir -p /tmp/k8s-out
+          kubectl kustomize k8s/overlays/minikube > /tmp/k8s-out/rendered.yaml
+          test -s /tmp/k8s-out/rendered.yaml
+          if grep -E "REPLACE_ME|:latest" /tmp/k8s-out/rendered.yaml; then
+            echo "Found forbidden placeholder or :latest tag in rendered k8s"
+            exit 1
+          fi
+
+  docker-build-matrix:
+    name: Docker Build Matrix
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ui
+            dockerfile: services/ui/Dockerfile
+          - name: gateway
+            dockerfile: services/gateway/Dockerfile
+          - name: profile
+            dockerfile: services/profile/Dockerfile
+          - name: orchestrator
+            dockerfile: services/orchestrator/Dockerfile
+          - name: ideation
+            dockerfile: services/ideation/Dockerfile
+          - name: verdict
+            dockerfile: services/verdict/Dockerfile
+          - name: scouts
+            dockerfile: services/scouts/Dockerfile
+          - name: tools
+            dockerfile: services/tools/Dockerfile
+          - name: kb
+            dockerfile: services/kb/Dockerfile
+          - name: analyst
+            dockerfile: services/analyst/Dockerfile
+          - name: validators
+            dockerfile: services/validators/Dockerfile
+          - name: scorer
+            dockerfile: services/scorer/Dockerfile
+          - name: critic
+            dockerfile: services/critic/Dockerfile
+          - name: agentops
+            dockerfile: services/agentops/Dockerfile
+          - name: ingest
+            dockerfile: jobs/ingestion/Dockerfile
+          - name: finetune
+            dockerfile: jobs/finetune/Dockerfile
+          - name: evaluate
+            dockerfile: jobs/evaluation/Dockerfile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build ${{ matrix.name }} image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: false
+          load: true
+          tags: scd/${{ matrix.name }}:ci
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+      - name: Scan ${{ matrix.name }} image with Trivy
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: scd/${{ matrix.name }}:ci
+          format: table
+          exit-code: "0"
+          severity: CRITICAL,HIGH
+
+  behavior-and-retrieval-gate:
+    name: Behavior & Retrieval Baseline Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.lock
+      - name: Run offline behavior evaluation suite
+        run: python -m jobs.evaluation --suite behavior --output /tmp/behavior.json
+
+  required-ci-gate:
+    name: Required CI Gate
+    needs:
+      - python-lint-and-types
+      - python-tests
+      - ui-tests-and-build
+      - k8s-manifest-validate
+      - docker-build-matrix
+      - behavior-and-retrieval-gate
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify all required jobs succeeded
+        run: |
+          for result in \
+            "${{ needs.python-lint-and-types.result }}" \
+            "${{ needs.python-tests.result }}" \
+            "${{ needs.ui-tests-and-build.result }}" \
+            "${{ needs.k8s-manifest-validate.result }}" \
+            "${{ needs.docker-build-matrix.result }}" \
+            "${{ needs.behavior-and-retrieval-gate.result }}"; do
+            if [ "$result" != "success" ]; then
+              echo "A required CI job did not succeed (result=$result)"
+              exit 1
+            fi
+          done

@@ -1,0 +1,23 @@
+{
+  "dimension": "competition",
+  "version": "v1",
+  "direction": "higher_is_better",
+  "features": ["direct_competitor_count", "incumbent_lock_in", "open_source_alternatives"],
+  "abstention_rule": "Abstain when market/repository search returned no comparable landscape evidence.",
+  "anchors": {
+    "0": "Saturated market dominated by free, well-maintained incumbents with zero room.",
+    "1": "Many strong direct competitors and high switching costs.",
+    "2": "Crowded niche with several established tools covering most workflows.",
+    "3": "Moderate competition; existing tools exist but leave clear underserved segments.",
+    "4": "Light competition; only dated or partial scripts exist.",
+    "5": "Blue-ocean gap with no direct active competitor solving the core problem."
+  },
+  "examples": [
+    {"score": 0, "idea": "Basic Pomodoro web timer", "evidence_summary": "Hundreds of free apps and browser extensions.", "rationale": "Completely saturated."},
+    {"score": 1, "idea": "General-purpose Markdown note app", "evidence_summary": "Obsidian, Notion, Logseq dominate.", "rationale": "Strong entrenched incumbents."},
+    {"score": 2, "idea": "Generic GitHub star tracker", "evidence_summary": "10+ active OSS repos.", "rationale": "Crowded with active alternatives."},
+    {"score": 3, "idea": "Niche syllabus-to-calendar parser for Pakistani universities", "evidence_summary": "Generic parsers exist, none local.", "rationale": "Underserved local segment."},
+    {"score": 4, "idea": "Offline Urdu technical flashcard SRS", "evidence_summary": "Only generic Anki decks found.", "rationale": "Light direct competition."},
+    {"score": 5, "idea": "Automated lab-equipment booking conflict resolver for CS dept", "evidence_summary": "No existing tool found in search.", "rationale": "Uncontested specific gap."}
+  ]
+}

@@ -1,5 +1,7 @@
 """Human-only policy diagnostic. Never used by normal agent/provider traffic."""
 
+from __future__ import annotations
+
 import argparse
 import json
 import math
@@ -8,6 +10,18 @@ import socket
 import ssl
 import time
 from urllib.parse import urlsplit
+
+import httpx
+
+
+def check_url(url: str, *, timeout: float = 5.0) -> dict[str, object]:
+    """Compatibility HTTP probe; the CLI uses the human-only policy diagnostic below."""
+    try:
+        with httpx.Client(timeout=timeout, follow_redirects=False, trust_env=False) as client:
+            resp = client.head(url)
+        return {"ok": True, "url": url, "status_code": resp.status_code}
+    except httpx.HTTPError as exc:
+        return {"ok": False, "url": url, "error": type(exc).__name__}
 
 
 def check(

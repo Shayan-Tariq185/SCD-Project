@@ -7,7 +7,8 @@ from typing import Any
 
 from fastapi import HTTPException
 
-from contracts.models import Nonempty, Trace, WireModel
+from contracts.models import Nonempty, Trace, Usage, WireModel
+from contracts.workflows import Mode
 from scd_shared.runtime import make_app
 from services.agentops.src.store import (
     aggregate_metrics,
@@ -15,6 +16,7 @@ from services.agentops.src.store import (
     compute_drift_report,
     get_trace_dir,
     load_run_traces,
+    record_workflow_event,
     replay_run_traces,
 )
 
@@ -36,6 +38,32 @@ async def ready() -> dict[str, bool]:
 
 
 app = make_app("agentops", ready)
+
+
+class WorkflowTraceEvent(WireModel):
+    run_id: Nonempty
+    operation_id: Nonempty
+    mode: Mode
+    actual: Usage
+    retry: bool
+    profile_version: int
+    idea_version: int
+    versions: dict[str, Any]
+    model_ids: list[str]
+
+
+class WorkflowTraceEnvelope(WireModel):
+    trace_id: Nonempty
+    event: WorkflowTraceEvent
+
+
+@app.post("/workflow/traces")
+async def workflow_trace(payload: WorkflowTraceEnvelope) -> dict:
+    try:
+        duplicate = record_workflow_event(payload.trace_id, payload.event.model_dump(mode="json"))
+    except ValueError as error:
+        raise HTTPException(409, str(error)) from None
+    return {"trace_id": payload.trace_id, "duplicate": duplicate}
 
 
 @app.post("/trace")

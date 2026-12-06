@@ -217,3 +217,17 @@ is supplied yet. scripts/sample-resources.ps1 writes actual metrics only when
 human-run; resource advice is provisional and never auto-applied. Expected
 future E06-E11/E24 must be captured at the real actions. Partner artifacts, live
 nightly reports and baselines are deliberately absent until genuine handoff.
+
+## Phase5 observed delivery and Phase6 baseline (2026-12-06)
+
+phase-05-delivery.json, phase-05-authenticated-smoke.json and
+phase-05-image-manifest.json are downloaded real Jenkins receipts for
+aae21b439d78b5de2352a5b10643fe5b5124cf98: owned-replay deliveryPASS, rollbacknotrequired,
+authenticated workflow/SSE reconnectPASS and six matching image digests. The
+green/fail/green validation sequence is builds2/3/4. Idle CI samples and their
+summary are phase-05-resources-cicd*.json. This supersedes the earlier preparation
+entry's then-current absence of runtime evidence; it does not prove full live work.
+
+progress/phase-06-local-checks.json records merged-source offline tests and human
+Linux typecheck108. New bridge tests use synthetic HTTP inputs and fake authoritative
+receipts only. Real corpus/model/training/evaluation artifacts remain pending.

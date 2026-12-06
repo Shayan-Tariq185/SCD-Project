@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import math
 import os
 import time
 from collections.abc import Awaitable, Callable
@@ -69,6 +70,18 @@ def compute_profile_features(profile: Profile) -> dict[str, float]:
     return {"available_hours": available_hours, "team_size": float(profile.team_size)}
 
 
+def effort_from_scores(scores: list[DimensionScore | Abstention]) -> float | None:
+    for score in scores:
+        if isinstance(score, DimensionScore) and score.dimension == "feasibility":
+            value = score.features.get("estimated_effort_hours")
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                effort = float(value)
+                if math.isfinite(effort) and effort >= 0:
+                    return effort
+    # Capacity alone cannot establish the effort required by a project.
+    return None
+
+
 def detect_risk_blocker(idea_text: str) -> str | None:
     lower = idea_text.lower()
     for term in RISK_BLOCKER_TERMS:
@@ -123,13 +136,10 @@ async def _run_one_agent(
         except Exception as exc:
             scores.append(_abstain(dim, evidence, f"Agent {agent} failed or timed out: {exc}"))
 
-    features = compute_profile_features(profile)
     reply = AgentReply(
         agent=agent,
         scores=scores,
-        estimated_effort_hours=round(features["available_hours"] * 0.75, 1)
-        if agent == "feasibility"
-        else None,
+        estimated_effort_hours=effort_from_scores(scores) if agent == "feasibility" else None,
         risk_blocker=detect_risk_blocker(idea_text) if agent == "risk" else None,
     )
     return {

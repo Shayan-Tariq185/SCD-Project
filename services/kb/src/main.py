@@ -9,6 +9,7 @@ from fastapi import HTTPException
 from pydantic import Field
 
 from contracts.models import Nonempty, WireModel
+from scd_shared.partner_protocol import WorkflowDispatch, execute_reserved
 from scd_shared.runtime import make_app
 from services.kb.src.retrieval import HybridIndex
 
@@ -40,6 +41,20 @@ async def ready() -> dict[str, bool]:
 
 
 app = make_app("kb", ready)
+
+
+@app.post("/workflow/search")
+async def workflow_search(payload: WorkflowDispatch) -> dict:
+    async def execute():
+        context = payload.context
+        idea = context.get("idea", {})
+        query = context.get("query") or (idea.get("title", "") + " " + idea.get("description", ""))
+        result = await search_kb(SearchRequest(query=query.strip(), top_k=10))
+        if result.get("fixture"):
+            raise HTTPException(503, "Live workflow requires a real KB snapshot")
+        return {"snapshot": result["snapshot"], "evidence": result["evidence"]}
+
+    return await execute_reserved(payload, "search", execute)
 
 
 @app.post("/search")

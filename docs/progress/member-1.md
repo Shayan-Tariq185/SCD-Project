@@ -1,17 +1,22 @@
 # Member 1 persistent progress
 
-Updated:2026-12-06 (Asia/Karachi). Current phase:**5**. Status:**IN_PROGRESS**.
-User explicitly authorized Phase5. PR11 merged and member-1 sync human-confirmed.
-Owned Phase4 Compose/K8s/browser replay remains verified at imagee38a4b0e9e06;
-real partner integration, independent SSE/policy proof and review gaps carry.
-Jenkins/controller/agent setup and delivery code are prepared offline; no actual
-instance/build/registry/measurements have yet been observed. Main protected, dev
-intentionally unprotected. Mahrukh owns her setup/services/Actions/evaluation.
-Ten query strings unchanged; screenshots remain separately local. No Phase6 approval.
+Updated:2026-12-06 (Asia/Karachi). Current phase:**6**. Status:**IN_PROGRESS**.
+User explicitly authorized remaining integration and project completion after the
+Member 2 merge. Owned Jenkins image scans/GHCR publication/staged deployment and
+authenticated replay/SSE smoke passed at aae21b439d78b5de2352a5b10643fe5b5124cf98.
+Receipts are saved in docs/evidence; idle CI measurements are recorded separately.
+Merged partner source baseline passed149offline tests/Ruff and human Linux mypy108.
+New protocol bridge changes are being verified; full live deployment is not ready.
+Real corpus/dataset/training/export/evaluation remain in progress with Member 2.
+Main protected, dev intentionally unprotected; final main release not approved.
+Ten query strings unchanged; screenshots remain separately local.
 
 Current references: [Phase5 checklist](member-1-phase-05-checklist.md),
 [gate](phase-05-gate-review.md), [runbook](../phase-5-runbook.md),
 [handoff](../handoffs/member-1-phase-05.md), [demo](../demo/member-1/phase-05.md).
+Phase 6 references: [checks](phase-06-local-checks.json),
+[integration handoff](../handoffs/integration-remaining-work.md),
+[demo notes](../demo/member-1/phase-06.md).
 Earlier entries below are historical and retain their then-current statements.
 
 | Phase | Current status | Actual result / dependency |

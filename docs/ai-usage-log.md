@@ -128,3 +128,16 @@ Human Linux type-check reported60sourcefiles passed; final committed-source
 validation still belongs to the actual Jenkins stage. No Git, installs, Docker,
 Jenkins, cluster, registry, provider requests or persistent migrations executed
 by assistant. No fabricated measurements, labels, build results or approvals.
+
+## 2026-12-06 - Phase 6 integration review and first bridge batch
+
+User authorized finishing remaining integration after Member 2's dev merge. Human
+synced Git and confirmed remaining real data/training work has not run yet. Assistant
+reviewed merged routes, Docker packaging, workflow budgets, scorer/ingestion/eval
+code and report claims. Baseline149tests/Ruff passed; human Linux mypy108 passed.
+Assistant added scoped search/gap protocol adapters, idempotent redacted M13 outbox
+acknowledgements and tests, removed the fabricated 75%-capacity effort estimate,
+expanded the checker image and wrote integration handoff/demo/progress notes.
+These are offline interface/mechanics checks, not real trained-model acceptance.
+Human reviewer identities/hours and missing results remain unfilled. Assistant
+has not run Git, Docker, downloads, real ingestion/training/hosted calls or migrations.

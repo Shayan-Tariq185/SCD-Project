@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +36,37 @@ def redact_secrets(obj: Any) -> Any:
     return obj
 
 
+def record_workflow_event(trace_id: str, event: dict[str, Any]) -> bool:
+    """Atomically persist one redacted outbox event; reject conflicting retries."""
+    run_id = str(event.get("run_id", ""))
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", run_id) or not trace_id.startswith(
+        run_id + ":op:"
+    ):
+        raise ValueError("Invalid workflow trace identity")
+    root = get_trace_dir() / "workflow-events"
+    root.mkdir(parents=True, exist_ok=True)
+    target = root / (hashlib.sha256(trace_id.encode()).hexdigest() + ".json")
+    value = {"trace_id": trace_id, "event": redact_secrets(event)}
+    body = json.dumps(value, sort_keys=True, separators=(",", ":"))
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=root, delete=False) as out:
+            temporary = Path(out.name)
+            out.write(body)
+            out.flush()
+            os.fsync(out.fileno())
+        try:
+            os.link(temporary, target)
+            return False
+        except FileExistsError:
+            if target.read_text(encoding="utf-8") != body:
+                raise ValueError("Conflicting workflow trace retry") from None
+            return True
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def append_trace(trace: Trace, *, trace_dir: Path | None = None) -> dict[str, Any]:
     root = trace_dir or get_trace_dir()
     root.mkdir(parents=True, exist_ok=True)
@@ -59,7 +92,9 @@ def load_run_traces(run_id: str, *, trace_dir: Path | None = None) -> list[dict[
 def replay_run_traces(run_id: str, *, trace_dir: Path | None = None) -> dict[str, Any]:
     """Replay recorded steps without modifying the original trace file."""
     original = load_run_traces(run_id, trace_dir=trace_dir)
-    replayed_steps = [{**step, "mode": "replay", "replayed_from_step": step["step_id"]} for step in original]
+    replayed_steps = [
+        {**step, "mode": "replay", "replayed_from_step": step["step_id"]} for step in original
+    ]
     return {
         "mode": "replay",
         "run_id": run_id,
@@ -97,7 +132,8 @@ def aggregate_metrics(*, trace_dir: Path | None = None) -> dict[str, Any]:
     fallbacks = sum(
         1
         for s in all_steps
-        if "fallback" in str(s.get("tool", "")).lower() or "fallback" in str(s.get("kind", "")).lower()
+        if "fallback" in str(s.get("tool", "")).lower()
+        or "fallback" in str(s.get("kind", "")).lower()
     )
     blocked = sum(1 for s in all_steps if "injection" in str(s.get("error", "")).lower())
 

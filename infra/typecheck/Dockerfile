@@ -14,6 +14,16 @@ COPY services/profile/ services/profile/
 COPY services/verdict/ services/verdict/
 COPY services/orchestrator/ services/orchestrator/
 COPY services/ideation/ services/ideation/
+COPY services/scouts/ services/scouts/
+COPY services/tools/ services/tools/
+COPY services/kb/ services/kb/
+COPY services/analyst/ services/analyst/
+COPY services/validators/ services/validators/
+COPY services/scorer/ services/scorer/
+COPY services/critic/ services/critic/
+COPY services/agentops/ services/agentops/
+COPY jobs/ jobs/
+COPY rubrics/ rubrics/
 ENV PYTHONDONTWRITEBYTECODE=1
 USER 10001:10001
 ENTRYPOINT ["python", "-m", "mypy", "--no-incremental", "--cache-dir=/tmp/mypy-cache"]

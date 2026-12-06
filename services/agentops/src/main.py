@@ -1,0 +1,92 @@
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+from typing import Any
+
+from fastapi import HTTPException
+
+from contracts.models import Nonempty, Trace, WireModel
+from scd_shared.runtime import make_app
+from services.agentops.src.store import (
+    aggregate_metrics,
+    append_trace,
+    compute_drift_report,
+    get_trace_dir,
+    load_run_traces,
+    replay_run_traces,
+)
+
+
+class ReplayRequest(WireModel):
+    run_id: Nonempty
+
+
+class DriftRequest(WireModel):
+    current: dict[str, Any]
+    baseline: dict[str, Any] | None = None
+
+
+async def ready() -> dict[str, bool]:
+    if os.getenv("FIXTURE_MODE", "false").lower() == "true":
+        return {"fixture_mode": True}
+    trace_dir = get_trace_dir()
+    return {"trace_dir_writable": trace_dir.is_dir() and os.access(trace_dir, os.W_OK)}
+
+
+app = make_app("agentops", ready)
+
+
+@app.post("/trace")
+async def record_trace(payload: Trace) -> dict[str, object]:
+    saved = append_trace(payload)
+    return {
+        "fixture": False,
+        "status": "RECORDED",
+        "run_id": saved["run_id"],
+        "step_id": saved["step_id"],
+    }
+
+
+@app.get("/runs/{run_id}/trace")
+async def get_run_trace(run_id: str) -> dict[str, object]:
+    if not run_id.strip():
+        raise HTTPException(422, "run_id must not be empty")
+    steps = load_run_traces(run_id)
+    return {
+        "fixture": False,
+        "status": "OK",
+        "run_id": run_id,
+        "step_count": len(steps),
+        "steps": steps,
+    }
+
+
+@app.post("/replay")
+async def replay_run(payload: ReplayRequest) -> dict[str, object]:
+    return replay_run_traces(payload.run_id)
+
+
+@app.get("/metrics")
+async def get_metrics() -> dict[str, object]:
+    return {"fixture": False, **aggregate_metrics()}
+
+
+@app.get("/drift")
+async def get_drift() -> dict[str, object]:
+    baseline_path = Path(os.getenv("DRIFT_BASELINE_PATH", "artifacts/drift-baseline.json"))
+    if not baseline_path.is_file():
+        return {
+            "status": "NO_BASELINE_YET",
+            "freshness_days": None,
+            "niche_coverage": {},
+            "verdict_distribution": {},
+        }
+    baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+    return compute_drift_report(baseline, None)
+
+
+@app.post("/drift")
+async def post_drift(payload: DriftRequest) -> dict[str, object]:
+    return compute_drift_report(payload.current, payload.baseline)

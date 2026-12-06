@@ -1,0 +1,23 @@
+{
+  "dimension": "learning",
+  "version": "v1",
+  "direction": "higher_is_better",
+  "features": ["goal_alignment", "new_skills_gained", "portfolio_depth"],
+  "abstention_rule": "Abstain when user goal and current skill baseline are missing.",
+  "anchors": {
+    "0": "Zero learning value; purely repetitive boilerplate unrelated to student goal.",
+    "1": "Minimal growth; uses only trivial existing skills.",
+    "2": "Modest learning; minor extension of familiar tools.",
+    "3": "Solid learning aligned with course/portfolio/startup goals.",
+    "4": "High learning value; builds meaningful end-to-end engineering or ML skills.",
+    "5": "Exceptional learning fit; directly advances target career/startup/course mastery."
+  },
+  "examples": [
+    {"score": 0, "idea": "Static 1-page HTML resume template", "evidence_summary": "Student goal: distributed systems portfolio.", "rationale": "No meaningful growth."},
+    {"score": 1, "idea": "Basic CRUD form with no tests", "evidence_summary": "Student already built 5 CRUD apps.", "rationale": "Repetitive."},
+    {"score": 2, "idea": "Add dark mode to an existing React app", "evidence_summary": "Minor CSS exercise.", "rationale": "Modest learning."},
+    {"score": 3, "idea": "REST API with Postgres migrations and unit tests", "evidence_summary": "Course project goal.", "rationale": "Solid core engineering."},
+    {"score": 4, "idea": "Hybrid RAG + QLoRA fine-tuning + Kubernetes deployment", "evidence_summary": "Portfolio/course goal.", "rationale": "Deep full-stack & MLOps learning."},
+    {"score": 5, "idea": "End-to-end evidence-based validator with AgenticOps & CI/CD", "evidence_summary": "Matches SCD & ML engineering goals.", "rationale": "Exceptional learning alignment."}
+  ]
+}

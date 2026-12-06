@@ -1,0 +1,22 @@
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+base_revision: main
+seed: 42
+seq_len: 1024
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+micro_batch_size: 1
+gradient_accumulation_steps: 8
+epochs: 2
+learning_rate: 0.0002
+train_jsonl: data/finetune/train.jsonl
+val_jsonl: data/finetune/validation.jsonl
+output_dir: artifacts/qlora-adapter
+merged_dir: artifacts/merged-model
+gguf_path: artifacts/scorer-q4_k_m.gguf
+manifest_path: artifacts/model-manifest.json

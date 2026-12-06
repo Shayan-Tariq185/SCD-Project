@@ -1,0 +1,16 @@
+{
+  "phase": 5,
+  "date": "2026-12-06",
+  "failed_commit": "8771c3d750e34f5c728f56c4a49ecd2bc8dab7c0",
+  "images": "All six scanned and pushed",
+  "render_and_release_validation": "Passed",
+  "deployment": "Not started; previous-release smoke failed",
+  "cause": "Short hostname ui resolved in cicd rather than application namespace",
+  "human_connection_check": {
+    "url": "http://ui.idea-validator.svc/ready",
+    "http_status": 200,
+    "body": {"service": "ui", "ready": true}
+  },
+  "fix": "Use namespace-qualified application UI hostname in CI smoke, explicitly allow that hostname",
+  "full_authenticated_smoke_and_delivery": "PENDING_RERUN"
+}

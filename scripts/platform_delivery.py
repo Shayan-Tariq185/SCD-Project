@@ -206,7 +206,7 @@ def smoke():
             "-m",
             "scripts.smoke_http",
             "--base-url",
-            "http://ui/api",
+            "http://ui.idea-validator.svc/api",
             "--expect-mode",
             mode,
             "--verify-sse",

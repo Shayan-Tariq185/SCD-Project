@@ -208,3 +208,12 @@ updated in phase-04-k8s.json. Guided owned Compose and Kubernetes HTTP/restart/
 browser replay checks are observed. Independent SSE wire/reconnect and explicit
 network-policy denial tests remain open, alongside real partner integration and
 agreed batch review. No Phase5 implementation or live model quality is claimed.
+
+## Phase5 preparation (2026-12-06)
+
+progress/phase-05-local-checks.json records actual offline checks and human mypy
+checkpoint. No actual Jenkins build/instance/registry/policy/resource evidence
+is supplied yet. scripts/sample-resources.ps1 writes actual metrics only when
+human-run; resource advice is provisional and never auto-applied. Expected
+future E06-E11/E24 must be captured at the real actions. Partner artifacts, live
+nightly reports and baselines are deliberately absent until genuine handoff.

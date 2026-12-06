@@ -1,0 +1,16 @@
+{
+  "schema_version": "1",
+  "namespace": "idea-validator",
+  "context": "scd",
+  "registry": "ghcr.io/shayan-tariq185",
+  "image_prefix": "scd-",
+  "owned_services": ["ui", "gateway", "profile", "verdict", "orchestrator", "ideation"],
+  "partner_services": ["scouts", "tools", "kb", "analyst", "validators", "scorer", "critic", "agentops"],
+  "partner_jobs": ["ingest", "finetune", "evaluate"],
+  "partner_handoff": "config/member-2-platform.json",
+  "full_gate_report": "artifacts/gates/full.json",
+  "nightly_baseline": "config/nightly-baseline.json",
+  "release_approval_credential": "scd-final-release-approval",
+  "resource_defaults_status": "PROVISIONAL_UNTIL_HUMAN_MEASUREMENTS",
+  "replay_is_full_acceptance": false
+}

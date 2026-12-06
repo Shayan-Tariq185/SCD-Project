@@ -1,0 +1,58 @@
+{
+  "scope": "Read-only audit of checked-in chat-format JSONL; no model or training execution",
+  "date": "2026-12-06",
+  "train": {
+    "rows": 356,
+    "distinct_exact_idea_texts": 356,
+    "dimensions": {
+      "demand_pain": 59,
+      "competition": 52,
+      "differentiation": 54,
+      "feasibility": 62,
+      "risk": 61,
+      "learning": 68
+    },
+    "rows_with_idea_id": 0,
+    "sha256": "91bb47aea12284fe5a65999afb80c703da0dd260340d033abe2085ff643cdd79"
+  },
+  "validation": {
+    "rows": 59,
+    "distinct_exact_idea_texts": 59,
+    "dimensions": {
+      "demand_pain": 16,
+      "competition": 20,
+      "differentiation": 9,
+      "feasibility": 3,
+      "risk": 4,
+      "learning": 7
+    },
+    "rows_with_idea_id": 0,
+    "sha256": "42be5b6d7f9c6919fc9a535713b45291980f4676965519af33fbf3506504cebd"
+  },
+  "test": {
+    "rows": 65,
+    "distinct_exact_idea_texts": 65,
+    "dimensions": {
+      "demand_pain": 5,
+      "competition": 8,
+      "differentiation": 17,
+      "feasibility": 15,
+      "risk": 15,
+      "learning": 5
+    },
+    "rows_with_idea_id": 0,
+    "sha256": "261c695d513d13b4540770e90d58077068e3811dbba41ddabadd2187756810f6"
+  },
+  "exact_idea_text_overlap": {
+    "train/validation": 0,
+    "train/test": 0,
+    "validation/test": 0
+  },
+  "normalized_first_60_character_overlap": {
+    "train/validation": 0,
+    "train/test": 0,
+    "validation/test": 0
+  },
+  "gguf_present_locally": false,
+  "limitation": "No source DatasetRow idea IDs or human review signatures retained in chat rows; exact-text overlap does not prove semantic independence."
+}

@@ -1,0 +1,317 @@
+[
+  {
+    "id": "S01",
+    "requirement": "Supplement",
+    "title": "Phase 0 issue",
+    "caption": "The Phase 0 architecture/contracts task is recorded as GitHub issue #1; this is not a required-checks or review screenshot.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-03 212112",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-03 212112.png",
+    "pixels": [
+      1539,
+      403
+    ],
+    "sha256": "876432d03aece860ac4de9982c9ae6455cf76ce925bb078b0d5d770c528598cb"
+  },
+  {
+    "id": "S02",
+    "requirement": "Supplement",
+    "title": "Hosted provisioning probe",
+    "caption": "The human-run Gemini provisioning preflight succeeded with masked input; this is not an integrated M5 live inference run.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-03 213836",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-03 213836.png",
+    "pixels": [
+      1738,
+      255
+    ],
+    "sha256": "b031bc090708e0d9d50659d02dfea744ed52309fbe79f0440005af03647a1a77"
+  },
+  {
+    "id": "S03",
+    "requirement": "Supplement",
+    "title": "Colab runtime selection",
+    "caption": "The Colab runtime menu offers a T4 option while CPU is selected; the menu alone proves neither GPU allocation nor training.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-03 214130",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-03 214130.png",
+    "pixels": [
+      627,
+      666
+    ],
+    "sha256": "1ad3ae997e96da950e3f834472e190c5b5f0f8ef7efed9ea92209f7d33d1bd3e"
+  },
+  {
+    "id": "S04",
+    "requirement": "E02 partial",
+    "title": "Architecture pull request",
+    "caption": "PR #2 is merged into dev with architecture/contracts documentation; the screen shows zero checks and no reviews, so required-check evidence is absent.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-03 214839",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-03 214839.png",
+    "pixels": [
+      1920,
+      1080
+    ],
+    "sha256": "969e7aaafa1d4df74b7aa31d8b2dc08c38e0ab01cb1a981da85432335836d55b"
+  },
+  {
+    "id": "S05",
+    "requirement": "E02 partial",
+    "title": "Phase 0 evidence pull request",
+    "caption": "PR #3 records access checks and query review merged into dev; it is not the final release PR or proof of partner approval.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-03 221520",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-03 221520.png",
+    "pixels": [
+      1920,
+      1080
+    ],
+    "sha256": "ea0904745fc24c947d7eb6695081b787697ecaffc9b7b88905cb8e4411705377"
+  },
+  {
+    "id": "S06",
+    "requirement": "Supplement",
+    "title": "Compose persistence and image users",
+    "caption": "A saved development profile survives the profile-service restart, and six owned images report non-root users in the Compose check.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-03 232550",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-03 232550.png",
+    "pixels": [
+      1431,
+      555
+    ],
+    "sha256": "1c4354e18b90ae2c0b0aef045ca38c6c221af9de65572b34eef76ebeb645d564"
+  },
+  {
+    "id": "S07",
+    "requirement": "E08 partial / E09",
+    "title": "Owned Kubernetes persistence",
+    "caption": "Six owned application pods are Ready and the profile survives PostgreSQL restart with a Bound 2 Gi PVC; this is a restart rollout, not rollback or full-module readiness.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-04 205948",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-04 205948.png",
+    "pixels": [
+      1423,
+      556
+    ],
+    "sha256": "77d7b6c9c5e3c9eebccddc8f907ad83f254baea3a317d07390e2610cc5a15557"
+  },
+  {
+    "id": "S08",
+    "requirement": "Supplement",
+    "title": "Account-service restart",
+    "caption": "The profile container returns healthy after a Compose restart; the migration exits 0 and the owned stack remains healthy.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-05 164845",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-05 164845.png",
+    "pixels": [
+      1719,
+      817
+    ],
+    "sha256": "126c45bb514aece78510fdf5737217311f580a02beade3b7afec2ea2799b3839"
+  },
+  {
+    "id": "S09",
+    "requirement": "Supplement",
+    "title": "Account integration smoke",
+    "caption": "The Phase 2 HTTP smoke passes ownership, CSRF, logout and profile/conversation persistence after restart with zero model calls.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-05 164906",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-05 164906.png",
+    "pixels": [
+      1324,
+      352
+    ],
+    "sha256": "ea115d72d2f3c7cb25f744fa6faa20ee12a10aacbbd2a99561e103271f721a52"
+  },
+  {
+    "id": "S10",
+    "requirement": "E12",
+    "title": "Saved profile",
+    "caption": "The signed-in profile shows saved version 2 and an 80-person-hour capacity, demonstrating the saved profile interface.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-05 165211",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-05 165211.png",
+    "pixels": [
+      1024,
+      879
+    ],
+    "sha256": "5842f69ac7dbf469259c1f7b920ead69eef100bd37d208394c14824ab43c0443"
+  },
+  {
+    "id": "S11",
+    "requirement": "Supplement",
+    "title": "Historical version-label defect",
+    "caption": "An early history screen shows two revisions both labelled Version 1; retain as historical development evidence, not the corrected final interface.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-05 165937",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-05 165937.png",
+    "pixels": [
+      1008,
+      775
+    ],
+    "sha256": "b77573d35ac0f54577c2dd4b01936d1caa4afd38f8c02ece5710ecb70ed921d6"
+  },
+  {
+    "id": "S12",
+    "requirement": "Supplement",
+    "title": "Saved clarification",
+    "caption": "A version-2 clarification stores the student's two-person, four-week MVP scope; agent execution is still marked pending.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-05 170032",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-05 170032.png",
+    "pixels": [
+      999,
+      633
+    ],
+    "sha256": "d581930a8e5d26432a47c76d3c27e075be55761c788bd369a50ca84efc8641d3"
+  },
+  {
+    "id": "S13",
+    "requirement": "Supplement",
+    "title": "Budget approval pause",
+    "caption": "A synthetic replay run with request cap 0 pauses at WAITING_APPROVAL before dispatch and offers explicit approve or decline actions.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-05 215821",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-05 215821.png",
+    "pixels": [
+      1126,
+      850
+    ],
+    "sha256": "ed413ee87bda902f701de483ec171ae47292e3a5cf8bc6716461b562abd3f919"
+  },
+  {
+    "id": "S14",
+    "requirement": "Supplement",
+    "title": "Workflow activity",
+    "caption": "The replay operational activity lists clarification, approvals, reservations, receipts, scoring and saved decisions; it is not a live M13 trace.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-05 220014",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-05 220014.png",
+    "pixels": [
+      1066,
+      855
+    ],
+    "sha256": "77fe75a937ad1417bfcd23827b2638343f8ed383aea8c3babb695bf70f9aa034"
+  },
+  {
+    "id": "S15",
+    "requirement": "E14 replay",
+    "title": "Verdict and quoted fixtures",
+    "caption": "A completed replay produces GO 70.5 / BORDERLINE with six dimension scores and explicitly synthetic quoted evidence.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-05 220030",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-05 220030.png",
+    "pixels": [
+      1036,
+      873
+    ],
+    "sha256": "e2292dafc8ce14073f6c7488dc771baea55dd03f71faf600ae68fb1f1e835bd0"
+  },
+  {
+    "id": "S16",
+    "requirement": "E16 partial",
+    "title": "Revised scope history",
+    "caption": "History preserves original and revised Coursework Deadline Planner scope with versions 1 and 2; this alone does not prove an applied minimum what-if rescore.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-05 220450",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-05 220450.png",
+    "pixels": [
+      1705,
+      909
+    ],
+    "sha256": "8ab3a2c8409ef0c439eb25276a1fdff0993dba6de0b536413c6ae449d949b620"
+  },
+  {
+    "id": "S17",
+    "requirement": "Supplement",
+    "title": "Run comparison",
+    "caption": "The interface compares all six dimensions across two replay runs; equal fixture scores are not a measured model improvement.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-05 220604",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-05 220604.png",
+    "pixels": [
+      997,
+      595
+    ],
+    "sha256": "4252e8a00e4c5d8c03c38d10e30a8ad9f80796c3e2952c9e141a431b3424b97e"
+  },
+  {
+    "id": "S18",
+    "requirement": "E14 replay",
+    "title": "Synthetic discovery decision",
+    "caption": "The selected synthetic deadline-planner replay is completed with GO 70.5 and an explicit no-model-calls label; it is not a live ranked Discover list.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-05 220720",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-05 220720.png",
+    "pixels": [
+      1012,
+      888
+    ],
+    "sha256": "e9d5896928826620309a7eeca5bb3b011eac598b378aedc2552dad771b3f0e18"
+  },
+  {
+    "id": "S19",
+    "requirement": "E15 partial",
+    "title": "Challenge input",
+    "caption": "The completed replay card contains a competition objection and a Challenge decision button; the image does not establish an accepted evidence-backed score adjustment.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-05 221200",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-05 221200.png",
+    "pixels": [
+      972,
+      742
+    ],
+    "sha256": "298b067b651536de992f4eeed07963f0cea02c805130a90cab75c1afb7752404"
+  },
+  {
+    "id": "S20",
+    "requirement": "E06 / E07",
+    "title": "Jenkins green and failing builds",
+    "caption": "Jenkins history shows successful builds 2 and 4 around failing build 3; saved console metadata identifies the deliberate pre-delivery SHA gate failure.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-06 120423",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-06 120423.png",
+    "pixels": [
+      355,
+      325
+    ],
+    "sha256": "4182a69718a2dd1e29872d8b35cc6f41a11f1f8ed1f46c7a373d2968188ad283"
+  },
+  {
+    "id": "S21",
+    "requirement": "E06 partial",
+    "title": "Jenkins console and checkout",
+    "caption": "The scd-dev build 14 console shows SCM checkout under a green build header; separate delivery/smoke JSON supplies the bounded replay result.",
+    "owner": "Member 1",
+    "timestamp_from_filename": "2026-12-06 132721",
+    "timestamp_verified_independently": false,
+    "path": "SCD Project Pics Member 1/Screenshot 2026-12-06 132721.png",
+    "pixels": [
+      1918,
+      883
+    ],
+    "sha256": "fcbd3f6d242bb3c3385d378facd9efe57bfc7d158a77fe51622d9d1b04970b45"
+  }
+]

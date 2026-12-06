@@ -237,3 +237,24 @@ entry's then-current absence of runtime evidence; it does not prove full live wo
 progress/phase-06-local-checks.json records merged-source offline tests and human
 Linux typecheck108. New bridge tests use synthetic HTTP inputs and fake authoritative
 receipts only. Real corpus/model/training/evaluation artifacts remain pending.
+
+## Current report evidence audit - 2026-12-06
+
+The user added21original screenshots under SCD Project Pics Member 1/.
+All were visually reviewed, left unchanged and hash-indexed in
+[the report screenshot index](../report/screenshot-index.json). Their one-line
+captions, owner, filename timestamp and missing/partial E01-E25 coverage are in
+[the evidence checklist](../report/evidence-checklist.md). The separate captioned
+PDF is output/pdf/fieldnote-evidence-appendix.pdf.
+
+The earlier partner entries cite e4.png, allcheckspassed.png, e21.png and
+training_evidence(colab).png, but those images are absent in this checkout.
+Do not count their names as supplied evidence. Model/data manifests are present;
+they do not establish full training, independent human checks or evaluated quality.
+No screenshot of a live comparison, drift dashboard or actual restored rollback
+was supplied. Historical replay captures are labelled accordingly.
+
+Current main26a430e was human-pulled; subsequent local offline suite157PASS,
+25.73s,1dependency warning. Report source/audits in docs/report/; PDFs under
+output/pdf/. Partial human history excerpt:report-history-excerpt.txt.
+No exact-main deployment or formal review is inferred from the main merge.

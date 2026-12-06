@@ -218,6 +218,12 @@ human-run; resource advice is provisional and never auto-applied. Expected
 future E06-E11/E24 must be captured at the real actions. Partner artifacts, live
 nightly reports and baselines are deliberately absent until genuine handoff.
 
+## Member 2 Saved Evidence Artifacts (2026-12-06)
+
+- `docs/evidence/e4.png` & `docs/evidence/allcheckspassed.png`: GitHub Actions PR checks (`Required CI Gate`, `Python Lint & Types`, `Python Unit & Contract Tests`, `UI Tests & Build`, `Kubernetes Manifest Validate`, `Docker Build Matrix` 17 images + Trivy, `Behavior & Retrieval Baseline Gate`).
+- `docs/evidence/e21.png` & `docs/evidence/phase-02-retrieval-sample.json`: 20-query worksheet retrieval evaluation on 15-card sample snapshot (`158be44db886`; Keyword Recall@5=0.80 / nDCG@5=0.7815, Dense Recall@5=0.75 / nDCG@5=0.5948, Hybrid Recall@5=0.75 / nDCG@5=0.7500).
+- `docs/evidence/training_evidence(colab).png`, `data/finetune/manifest.json`, & `artifacts/model-manifest.json`: Colab T4 QLoRA training on `Qwen/Qwen2.5-1.5B-Instruct` (356 train / 124 held-out rows), exported GGUF SHA-256 `ddf87f150e3f4f9cb1582719f5c1ee15fc9c7529a7fbfb4de6e9ecda3de38686`.
+
 ## Phase5 observed delivery and Phase6 baseline (2026-12-06)
 
 phase-05-delivery.json, phase-05-authenticated-smoke.json and
@@ -252,3 +258,30 @@ outbox metrics, real ingestion/training or full acceptance evidence.
 -207 offline backend tests passed in21.00s, one dependency deprecation warning.
 - Controlled rollback smoke/release artifacts remain PENDING_ACTUAL_JENKINS_RUN.
   No screenshot file is claimed to have been copied into the repository.
+
+## Current report evidence audit - 2026-12-06
+
+The user added21original screenshots under SCD Project Pics Member 1/.
+All were visually reviewed, left unchanged and hash-indexed in
+[the report screenshot index](../report/screenshot-index.json). Their one-line
+captions, owner, filename timestamp and missing/partial E01-E25 coverage are in
+[the evidence checklist](../report/evidence-checklist.md). The separate captioned
+PDF is output/pdf/fieldnote-evidence-appendix.pdf.
+
+The earlier partner entries cite e4.png, allcheckspassed.png, e21.png and
+training_evidence(colab).png, but those images are absent in this checkout.
+Do not count their names as supplied evidence. Model/data manifests are present;
+they do not establish full training, independent human checks or evaluated quality.
+No screenshot of a live comparison, drift dashboard or actual restored rollback
+was supplied. Historical replay captures are labelled accordingly.
+
+Current main26a430e was human-pulled; subsequent local offline suite157PASS,
+25.73s,1dependency warning. Report source/audits in docs/report/; PDFs under
+output/pdf/. Partial human history excerpt:report-history-excerpt.txt.
+No exact-main deployment or formal review is inferred from the main merge.
+
+## Documentation merge resolution - 2026-12-06
+
+Preserved both the Member 1 integration batch records and the newer report
+audit from dev. Human merge completion and combined-source validation remain
+pending. Conflict resolution does not establish a new test or deployment pass.

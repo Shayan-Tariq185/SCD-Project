@@ -482,3 +482,25 @@ artifact readiness, source-fetch budgeting, full service/job packaging and real
 acceptance are implemented and verified. Mahrukh is still preparing real corpus,
 human-reviewed datasets, training/export and evaluation; no new artifact arrival
 has been reported. Keep Phase6 IN_PROGRESS and final main release unapproved.
+
+## Report package after main pull - 2026-12-06
+
+User fast-forwarded local main to26a430e (PR27 dev-to-main per supplied history).
+This supersedes the older statement that main remains at its seed. No successful
+runtime release of that exact main SHA is supplied. The current source passes
+157offline tests,25.73s,one dependency warning. Prior member-branch207tests are a
+different snapshot; do not silently apply that result to main.
+
+Ten-page report,24-page screenshot appendix (21original images),three compact
+ADRs,AI-use summary and one-page unsigned contribution sheet prepared under
+output/pdf/ with sources in docs/report/. Names/rolls and25hours each supplied
+by user; contribution examples reconciled to47unique supplied history entries.
+Both signatures, formal review evidence and mandatory missing runtime/model/
+calibration results remain human tasks. See context.md and report checklist.
+No Git, infrastructure or provider commands run by assistant.
+
+## Documentation merge resolution - 2026-12-06
+
+Preserved both the Member 1 integration batch records and the newer report
+audit from dev. Human merge completion and combined-source validation remain
+pending. Conflict resolution does not establish a new test or deployment pass.

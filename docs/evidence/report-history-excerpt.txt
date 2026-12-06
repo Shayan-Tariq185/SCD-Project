@@ -1,0 +1,50 @@
+Human-supplied git log --all excerpt, 2026-12-06. Pager repetitions removed; no commands run by assistant.
+This is a partial all-refs excerpt, not proof of branch reachability or partner approval.
+
+26a430e | 2026-12-06 | Mahrukh Masroor | Merge pull request #27 from Shayan-Tariq185/dev
+8fef0bf | 2026-12-06 | Mahrukh Masroor | Merge pull request #26 from Shayan-Tariq185/member-2
+bff6460 | 2026-12-06 | mahrukh-m | Merge remote-tracking branch 'refs/remotes/origin/dev' into member-2
+69e976b | 2026-12-06 | Mahrukh Masroor | docs(report): add integrated final report and update evidence manifest
+7d49994 | 2026-12-06 | Shayan-Tariq185 | Merge remote-tracking branch 'origin/dev' into member-1
+04339cb | 2026-12-06 | Shayan-Tariq185 | docs(phase6): reconcile continuation context and progress notes
+8500d59 | 2026-12-06 | Mahrukh Masroor | Merge pull request #24 from Shayan-Tariq185/member-2
+4e2c593 | 2026-12-06 | Mahrukh Masroor | docs(model): record fine-tuned GGUF manifest and SHA-256
+0ddb647 | 2026-12-06 | Mahrukh Masroor | fix(finetune): force float16 load and disable AMP scaler for T4 QLoRA
+325f1b4 | 2026-12-06 | Mahrukh Masroor | fix(finetune): support max_length in newer trl SFTConfig
+7553efe | 2026-12-06 | Mahrukh Masroor | fix(checks): align worksheet recall baseline, mypy annotations, and finetune dataset
+5de3c1a | 2026-12-06 | Mahrukh Masroor | feat(retrieval): add 10 retrieval queries and 20-query worksheet evaluation
+70c76bf | 2026-12-06 | Shayan-Tariq185 | feat(integration): wire discovery debate and controlled rollback
+549b260 | 2026-12-06 | Shayan-Tariq185 | feat(integration): connect critic screening and workflow trace accounting
+8e8b994 | 2026-12-06 | Shayan-Tariq185 | feat(integration): enforce model call budgets and preserve handoff
+13250ee | 2026-12-06 | Shayan-Tariq185 | feat(budgets): add atomic per-call authorization and receipts
+1cee418 | 2026-12-06 | Muhammad Shayan Tariq | Merge pull request #23 from Shayan-Tariq185/member-1
+8e05c96 | 2026-12-06 | Shayan-Tariq185 | fix(integration): bridge workflow requests and trace acknowledgements
+cc3c07a | 2026-12-06 | Shayan-Tariq185 | Merge remote-tracking branch 'origin/dev' into member-1
+831c6e3 | 2026-12-06 | Shayan-Tariq185 | docs(phase5): record successful Jenkins deployment and smoke evidence
+46e19ac | 2026-12-06 | Mahrukh Masroor | Merge pull request #22 from Shayan-Tariq185/member-2
+65ee815 | 2026-12-06 | Mahrukh Masroor | Merge branch 'member-2' of https://github.com/Shayan-Tariq185/SCD-Project into member-2
+b11b50e | 2026-12-06 | Mahrukh Masroor | fix(ci): resolve trivy-action tag and jsdom EventSource mock
+4eaff59 | 2026-12-06 | mahrukh-m | Merge remote-tracking branch 'refs/remotes/origin/dev' into member-2
+aae21b4 | 2026-12-06 | Muhammad Shayan Tariq | Merge pull request #21 from Shayan-Tariq185/member-1
+c87ecf8 | 2026-12-06 | Shayan-Tariq185 | fix(ci): permit release receipt cleanup and report failure stages
+b1000ea | 2026-12-06 | Muhammad Shayan Tariq | Merge pull request #20 from Shayan-Tariq185/member-1
+a3ba728 | 2026-12-06 | Shayan-Tariq185 | fix(ci): use namespace-qualified UI service for smoke tests
+8771c3d | 2026-12-06 | Muhammad Shayan Tariq | Merge pull request #19 from Shayan-Tariq185/member-1
+19b4d60 | 2026-12-06 | Shayan-Tariq185 | fix(k8s): add Redis startup probe
+a184046 | 2026-12-06 | Muhammad Shayan Tariq | Merge pull request #18 from Shayan-Tariq185/member-1
+3829e67 | 2026-12-06 | Shayan-Tariq185 | fix(deploy): use relative Kustomize resource paths
+2095f9e | 2026-12-06 | Muhammad Shayan Tariq | Merge pull request #17 from Shayan-Tariq185/member-1
+035665d | 2026-12-06 | Shayan-Tariq185 | fix(images): use patched Alpine Python runtimes
+8813286 | 2026-12-06 | Muhammad Shayan Tariq | Merge pull request #16 from Shayan-Tariq185/member-1
+d259f50 | 2026-12-06 | Shayan-Tariq185 | fix(images): refresh Python service bases and system packages
+3bea7c4 | 2026-12-06 | Muhammad Shayan Tariq | Merge pull request #15 from Shayan-Tariq185/member-1
+4a936a0 | 2026-12-06 | Shayan-Tariq185 | fix(ui): require patched BusyBox and OpenSSL packages
+4a10ffc | 2026-12-06 | Muhammad Shayan Tariq | Merge pull request #14 from Shayan-Tariq185/member-1
+591c627 | 2026-12-06 | Shayan-Tariq185 | fix(images): update UI runtime and clean registry credentials
+052aba9 | 2026-12-06 | Muhammad Shayan Tariq | Merge pull request #13 from Shayan-Tariq185/member-1
+8a174a1 | 2026-12-06 | Shayan-Tariq185 | fix(jenkins): read branch from SCM checkout result
+917d860 | 2026-12-06 | Muhammad Shayan Tariq | Merge pull request #12 from Shayan-Tariq185/member-1
+1976dc5 | 2026-12-06 | Shayan-Tariq185 | fix(jenkins): prevent duplicate Docker daemon listeners
+3f89dff | 2026-12-06 | Shayan-Tariq185 | feat(platform): add Jenkins setup and delivery gates
+8805294 | 2026-12-06 | Mahrukh Masroor | feat(phase6-7): add CI behavior gate, netcheck, audit scripts, report sections, and demo cheatsheet
+c243241 | 2026-12-06 | Mahrukh Masroor | feat(phase5): implement M9 parallel validators, M13 AgenticOps, and evaluation job suites

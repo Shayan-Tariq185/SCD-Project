@@ -194,3 +194,31 @@ rollback demonstration. Human ran Linux checker:113 files PASS. Offline pytest:
 quality or actual recovery. No assistant Git, infrastructure, provider, training
 or persistent migration operations; no real rollback or live acceptance claimed.
 Updated context.md and handoff/demo/runbook notes for continuation.
+
+## 2026-12-06 - Report and captioned evidence package
+
+User requested the integrated report after human-pulling main26a430e and adding
+21 Member 1 screenshots. AI inspected teacher PDF requirements, current source,
+partner draft, actual JSON receipts, data/config/model manifests and every image.
+AI ran157 offline tests (25.73s, one installed dependency deprecation warning).
+The different member branch's207-test result was not attributed to current main.
+
+AI produced a10-page core PDF, separate24-page captioned evidence appendix,
+three short design records, AI-use summary and unsigned contribution declaration.
+Human supplied both roll numbers,25-hour estimates and a partial all-refs history;
+47 unique entries were extracted after removing pager repetition. AI reconciled
+contribution examples to that history without claiming formal reviews or hours
+measured from commits. Actual human signatures remain blank.
+
+Unsupported claims were corrected: sample retrieval contains11indexed cards,
+hashed features are not learned embeddings, export manifest is not training proof,
+model comparison/calibration are unmeasured, replay is not live acceptance and
+Jenkins pre-delivery failure is not rollback. Missing partner screenshot filenames
+are explicitly identified. AI did not run Git, infrastructure, downloads, models,
+training or persistent migrations and did not fabricate evidence or signatures.
+
+## Documentation merge resolution - 2026-12-06
+
+Preserved both the Member 1 integration batch records and the newer report
+audit from dev. Human merge completion and combined-source validation remain
+pending. Conflict resolution does not establish a new test or deployment pass.

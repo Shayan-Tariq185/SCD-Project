@@ -1,5 +1,19 @@
 # Project continuation context - merged report and integration
 
+## Current synchronized source checkpoint - 2026-12-06
+
+Human output confirms report and Member 1 integration merged into dev and the
+local/member-1 branch fast-forwarded and pushed to 2f8c41f. The human query
+origin/dev..member-1 returned no commits. Merge conflicts are resolved and that
+merge is complete; the older merge-pending record below is historical.
+Assistant checked this combined working source offline: pytest 208 passed,
+1 existing FastAPI/Starlette client deprecation warning in 39.47s; Ruff passed
+for contracts, scd_shared, services, eval, tests and the two CI Python scripts.
+No current-source Docker typecheck, deployment or live acceptance was run here.
+The Word backup remains untracked. This context update is a local documentation
+edit after synchronization. Do not equate passing offline checks with completion
+of missing corpus/model/calibration/runtime requirements.
+
 ## Active merge checkpoint - 2026-12-06
 
 The human reports the report branch merged into dev. Supplied output identifies
@@ -1000,3 +1014,41 @@ Suggested message when switching assistants:
 > verify current edits before deployment and keep context.md updated. Do not
 > claim the corpus, trained model, human labels or final release are complete
 > without actual evidence. Explain next steps in simple English.
+
+## Combined-source human type check confirmed
+
+Human supplied the actual Docker build/run output: Linux mypy PASS on 114 source
+files. Checker manifest-list hash and source scope are recorded in
+docs/evidence/combined-source-typecheck.json. Combined offline suite remains
+208 PASS and Ruff PASS. This is not application deployment or live acceptance.
+Next: commit these documentation receipts through the human workflow, then run
+the existing Jenkins dev job in validation-only mode on the integrated dev SHA
+before considering application delivery. Model artifact/data/evaluation gaps
+remain unresolved; no final-main promotion is inferred.
+
+## Final report refresh with supplied Member 2 evidence - 2026-12-06
+
+User supplied four missing screenshots and the actual GGUF, requested completed
+report and restored signing sheet, and explicitly requested no more testing.
+Copied unchanged screenshots into docs/evidence/member-2/. Static GGUF SHA-256
+matches ddf87f150e3f4f9cb1582719f5c1ee15fc9c7529a7fbfb4de6e9ecda3de38686;
+size 1,646,572,704 bytes; GGUF v3, 338 tensors, file_type 7. Model remains in
+Downloads, not in Git or report ZIP. The screenshot records full training:
+356 examples, 90 steps, 2 epochs, 426.9 seconds, train_loss 1.2826738251580132,
+smoke=false. This supersedes earlier missing-file/training-screenshot statements;
+held-out comparison, signed checks/calibration and full live acceptance remain
+unmeasured. Actions captures show 19 failing/4 passing then 23 passing checks,
+without an exact visible commit SHA. Retrieval screenshot confirms saved sample.
+Regenerated 10-page core PDF, 28-page appendix (25 images), 5-page construction
+records, one-page unsigned signing sheet and editable DOCX. PDF pages rendered
+and visually reviewed. No application tests, inference or deployment ran during
+this report refresh. Latest DOCX visual pagination is not independently reviewed.
+User must personally sign with teammate and publish final docs via human Git.
+
+## Added merge-conflict capture - 2026-12-06
+
+Included unchanged docs/evidence/Screenshot 2026-12-06 213400.png as S26.
+It shows four documentation conflicts and resolution staging, not the PR UI.
+Human later output confirms merge commit 4904bc1 and synchronization at 2f8c41f.
+Appendix now has 26 screenshots / 29 pages; report remains 10 pages.
+Report ZIP refreshed; no new project tests or deployment. Publishing is human-run.

@@ -222,3 +222,30 @@ training or persistent migrations and did not fabricate evidence or signatures.
 Preserved both the Member 1 integration batch records and the newer report
 audit from dev. Human merge completion and combined-source validation remain
 pending. Conflict resolution does not establish a new test or deployment pass.
+
+## Final report refresh with supplied Member 2 evidence - 2026-12-06
+
+User supplied four missing screenshots and the actual GGUF, requested completed
+report and restored signing sheet, and explicitly requested no more testing.
+Copied unchanged screenshots into docs/evidence/member-2/. Static GGUF SHA-256
+matches ddf87f150e3f4f9cb1582719f5c1ee15fc9c7529a7fbfb4de6e9ecda3de38686;
+size 1,646,572,704 bytes; GGUF v3, 338 tensors, file_type 7. Model remains in
+Downloads, not in Git or report ZIP. The screenshot records full training:
+356 examples, 90 steps, 2 epochs, 426.9 seconds, train_loss 1.2826738251580132,
+smoke=false. This supersedes earlier missing-file/training-screenshot statements;
+held-out comparison, signed checks/calibration and full live acceptance remain
+unmeasured. Actions captures show 19 failing/4 passing then 23 passing checks,
+without an exact visible commit SHA. Retrieval screenshot confirms saved sample.
+Regenerated 10-page core PDF, 28-page appendix (25 images), 5-page construction
+records, one-page unsigned signing sheet and editable DOCX. PDF pages rendered
+and visually reviewed. No application tests, inference or deployment ran during
+this report refresh. Latest DOCX visual pagination is not independently reviewed.
+User must personally sign with teammate and publish final docs via human Git.
+
+## Added merge-conflict capture - 2026-12-06
+
+Included unchanged docs/evidence/Screenshot 2026-12-06 213400.png as S26.
+It shows four documentation conflicts and resolution staging, not the PR UI.
+Human later output confirms merge commit 4904bc1 and synchronization at 2f8c41f.
+Appendix now has 26 screenshots / 29 pages; report remains 10 pages.
+Report ZIP refreshed; no new project tests or deployment. Publishing is human-run.

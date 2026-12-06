@@ -1,0 +1,8 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "main",
+  "gguf_path": "artifacts/scorer-q4_k_m.gguf",
+  "gguf_sha256": "ddf87f150e3f4f9cb1582719f5c1ee15fc9c7529a7fbfb4de6e9ecda3de38686",
+  "license": "Apache-2.0",
+  "exported_at": "2026-12-06T11:46:31.997309+00:00"
+}

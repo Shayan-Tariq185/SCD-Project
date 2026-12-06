@@ -1,4 +1,4 @@
-FROM python:3.12.14-slim-bookworm AS build
+FROM python:3.12.16-slim-trixie AS build
 WORKDIR /app
 COPY requirements-runtime.lock ./
 RUN pip install --no-cache-dir --prefix=/install -r requirements-runtime.lock
@@ -11,7 +11,10 @@ COPY services/gateway/ services/gateway/
 RUN pip wheel --no-deps --no-build-isolation --wheel-dir /wheels .
 RUN pip install --no-deps --prefix=/install /wheels/*.whl
 
-FROM python:3.12.14-slim-bookworm
+FROM python:3.12.16-slim-trixie
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --create-home app
 WORKDIR /app
 COPY --from=build /install /usr/local

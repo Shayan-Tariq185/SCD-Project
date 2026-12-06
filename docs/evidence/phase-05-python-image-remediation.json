@@ -1,0 +1,23 @@
+{
+  "phase": 5,
+  "date": "2026-12-06",
+  "source": "Human-downloaded gateway Trivy JSON",
+  "findings": {
+    "HIGH": 93,
+    "CRITICAL": 5
+  },
+  "python_dependency_findings": 0,
+  "old_base": "python:3.12.14-slim-bookworm",
+  "new_base": "python:3.12.16-slim-trixie",
+  "services": [
+    "gateway",
+    "profile",
+    "verdict",
+    "orchestrator",
+    "ideation"
+  ],
+  "change": "Same Python 3.12 line, newer Debian release, apt-get upgrade of installed runtime packages during build; matching build and runtime stages",
+  "upstream": "https://github.com/docker-library/official-images/blob/master/library/python",
+  "rescan": "PENDING_HUMAN_JENKINS_BUILD",
+  "gate": "HIGH_CRITICAL_EXIT_1_UNCHANGED"
+}

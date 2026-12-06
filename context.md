@@ -12,8 +12,8 @@ optimistic assumptions. Never put passwords, API keys, cookies or tokens here.
 ## Latest checkpoint: discovery and controlled rollback, 2026-12-06
 
 The human reported the critic/trace batch saved and pushed; its commit SHA and
-subsequent dev merge have not been supplied. The next discovery/rollback batch
-is implemented locally and still needs human commit/push/PR steps.
+subsequent dev merge have not been supplied. The discovery/rollback batch was then reported committed and pushed by the human.
+Its exact commit SHA and dev PR merge are unconfirmed; deployment is still pending.
 
 Verification:207 backend tests passed in21.00s (one installed FastAPI/Starlette
 HTTP client deprecation warning); final-source Ruff passed. Human Linux mypy
@@ -83,13 +83,20 @@ Most recent work:
 4. M9/M10/M5 provider wiring passed **177 offline tests**, Ruff and human Linux
    mypy on **112 source files**. The user subsequently reported commit/push done;
    the new SHA and dev merge have not been supplied. context.md was included.
-5. Current local batch connects the critic and trace metrics/history. It passes
-   **188 backend tests in 33.37s**, Ruff, **19 UI tests** and UI TypeScript checking.
-   Final human Linux checking has also passed **113 source files**. This newer batch
-   is **not committed, deployed or tested with real model/provider outputs**.
-6. The user requested independent work while Mahrukh finishes actual artifacts.
-   Critic and trace glue are that independent work; training and evaluations remain
-   genuine dependencies. context.md is being maintained after each checkpoint.
+5. Critic/trace batch connected M12 workflow screening, candidate-scoped abstentions,
+   and M13 receipt replay/metrics: **188 backend tests in 33.37s**, Ruff,
+   **19 UI tests in 4.31s**, UI TypeScript checking, and human Linux mypy on
+   **113 source files** passed. Human subsequently reported commit/push done on
+   `member-1`; exact SHA and `dev` merge unconfirmed.
+6. Discovery/debate and controlled rollback batch passed **207 backend tests in 21.00s**,
+   final-source Ruff, and human Linux mypy on **113 source files**
+   (`scd/typecheck:discovery-rollback`). Human reported commit/push done on
+   `member-1`; exact SHA and `dev` PR merge remain unconfirmed, and deployment is pending.
+7. `context.md` and Phase 6 progress/handoff/demo notes were reconciled locally after
+   that push (uncommitted doc updates).
+8. The user requested independent work while Mahrukh finishes actual artifacts.
+   Training, real corpus/labels and evaluations remain genuine dependencies.
+   `context.md` is being maintained after each checkpoint.
 
 ## 2. Correct workspace and operating rules
 
@@ -232,8 +239,9 @@ Known checkpoints (historical, not necessarily current HEAD):
 | M2 source merged | dev46e19ac; member-1 integration mergecc3c07a |
 | First bridge source | 8e05c96, PR23, merged and synced at1cee418 |
 | Atomic call-ledger source | Human reported commit/push done; new SHA not supplied |
-| Provider wiring/context.md | Human reported committed/pushed after mypy112; SHA/dev merge unreported |
-| Current critic/trace batch | New local edits; checks passed; commit/deployment pending |
+| Provider wiring & `context.md` | Human reported committed/pushed after mypy112; SHA/dev merge unreported |
+| Critic/trace batch | Human reported committed/pushed after 188 tests/mypy113; SHA/dev merge unreported |
+| Discovery & controlled rollback batch | 207 tests/Ruff/mypy113 passed; human reported committed/pushed; SHA/dev merge unreported; local doc reconciliation pending |
 
 Do not run Git to fill the unknowns yourself. Ask for targeted human `git status`
 and branch/SHA output when needed; never infer a merge from an open PR screenshot.
@@ -525,7 +533,7 @@ generateContent docs during implementation:
 These docs do not prove this user's quota, billing setting or API success.
 
 
-### D. Current independent critic/trace batch - local, not yet deployed
+### D. Independent critic/trace batch - human-reported pushed, not yet merged/deployed
 
 - contracts/workflows.py adds WorkflowCriticReply and candidate-scoped RejectedScore.
 - M12 /workflow/critic now uses the scoped parent claim and one-step receipt.
@@ -556,20 +564,42 @@ These docs do not prove this user's quota, billing setting or API success.
   agentops store/main; contracts/workflows.py + generated schema; UI Workflows.tsx;
   tests/unit/test_critic_workflow.py and test_workflow_trace_metrics.py; updated docs.
 
+### E. Discovery/debate & controlled rollback batch - human-reported pushed, SHA/merge unconfirmed
+
+- Discovery debate bridge: `services/orchestrator/src/engine.py` passes full
+  run/owner/profile/version/input/candidates context to M8; `services/ideation/src/main.py`
+  implements `/workflow/{ideator,gap_analyst,skeptic}` calling M5 `/llm` and M12 `/check`,
+  validates actual hosted `model_id` and known gap/evidence/proposal IDs, and settles
+  observed usage even on invalid model JSON before M8 fails without blind retry or
+  invented proposals. `services/tools/src/main.py` matches `task` against the reserved
+  debate role. Covered by 9 offline tests in `tests/unit/test_live_debate_bridge.py`
+  using mocked provider responses.
+- Controlled rollback: `Jenkinsfile` adds default-false `ROLLBACK_DEMO`, restricted by
+  `scd_shared/delivery.py` and `scripts/platform_delivery.py` to non-nightly,
+  non-validation-only `dev` `owned-replay` deliveries with a verified prior release
+  and a distinct full SHA/image set. Covered by 10 offline tests in
+  `tests/unit/test_controlled_rollback.py` using a fake executor.
+- Actual checks: **207 backend tests in 21.00s** (1 existing Starlette deprecation warning),
+  Ruff PASS, human Linux mypy **113 source files** PASS (`scd/typecheck:discovery-rollback`,
+  receipt `docs/evidence/phase-06-discovery-rollback-typecheck.json`). UI source was
+  unchanged in this batch (prior 19 UI tests / TypeScript pass remain scoped to batch D).
+- Not yet proven: actual `dev` PR merge, Jenkins Groovy parsing/execution, real hosted
+  model debate calls, or live cluster rollback/recovery.
+
 ## 11. Still-open integration work: do not lose these gaps
 
 Read `docs/handoffs/integration-remaining-work.md` and current source before acting.
 
-1. Finish verifying batchC, update notes/check records, get human final Linux
-   checker output has now passed112files; next is targeted commit/push/PR into dev. No deployment yet.
+1. Confirm exact `member-1` commit SHAs, commit the local doc reconciliation updates,
+   merge the checked batches into `dev` via PR, and validate the updated `Jenkinsfile`
+   with `VALIDATION_ONLY=true` and `ROLLBACK_DEMO=false` before any rollback exercise.
 2. M9 `/capabilities` still needs genuine artifact/snapshot/rubric/prompt provenance
    and actual model readiness. M3 LiveProvider rejects missing or non-fine-tuned
    capabilities. **Do not invent fine_tuned=true to get around this gate.**
-3. Critic adapter and candidate-scoped abstentions are now implemented locally
-   (batchD). Finish Linux/commit/deployment checks; real quality acceptance remains open.
-4. M5 `/workflow/ideator`, gap_analyst and skeptic adapters still missing. M8's
-   live route forwards there. Debate context also needs correct run/owner scope;
-   M3 currently passes a different debate envelope from the common scoring context.
+3. Critic adapter, candidate-scoped abstentions (batch D) and the M3/M8/M5/M12 debate
+   bridge (batch E) are implemented and unit-tested locally with mocked providers.
+   Deployment, live hosted/model calls, semantic accuracy and real quality acceptance
+   remain open.
 5. M5 source-fetch path has separate gaps: reservation currently unused there,
    buffering-before-size-check and declared but unenforced host throttling.
    Provisioning ingestion is not an excuse for unbudgeted runtime external calls.
@@ -596,6 +626,7 @@ Already observed offline checkpoints:
 | New provider wiring full suite |177 tests passed in66.09s, one existing Starlette warning |
 | Provider wiring Linux typecheck |Human confirmed PASS on112source files |
 | Current critic/trace batch |188backend tests33.37s; Ruff;19UI tests4.31s; UI TypeScriptPASS; human Linux mypy113PASS |
+| Discovery/rollback batch | 207 backend tests 21.00s; Ruff PASS; human Linux mypy 113 PASS (`scd/typecheck:discovery-rollback`); UI unchanged |
 
 One existing warning is Starlette/httpx TestClient deprecation, not an invented
 missing dependency fix request. Do not install packages merely to suppress it.
@@ -615,9 +646,11 @@ docker run --rm --network none --read-only --tmpfs /tmp scd/typecheck:integratio
 ```
 
 The **last supplied output** is `Success: no issues found in 113 source files`
-for batchD, including critic workflow screening and the previous provider wiring.
-Ask for the final line, not a whole repeated install log. Don't disable Windows
-Application Control and don't run Docker on the user's behalf.
+for `scd/typecheck:discovery-rollback` (receipt
+`docs/evidence/phase-06-discovery-rollback-typecheck.json`), covering the discovery/debate
+and controlled rollback batch (207 backend tests). Ask for the final line, not a whole
+repeated install log. Don't disable Windows Application Control and don't run Docker on
+the user's behalf.
 
 Tests do not prove deployed HTTP, actual loaded model, live provider usage,
 real source counts, human judgement or phase completion. Save separate receipts.

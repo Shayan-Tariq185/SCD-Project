@@ -1,4 +1,9 @@
-> Latest Phase5 checkpoint2026-12-06: explicitly authorized; platform/Jenkins
+> Current Phase 6 checkpoint (2026-12-06): IN_PROGRESS; see Section "Current Phase6
+> integration checkpoint" below for latest offline checks (207 backend tests, 19 UI
+> tests, Ruff, human Linux mypy 113). Earlier Phase 4 and Phase 5 headers below are
+> historical and preserved for provenance.
+
+> Historical Phase5 checkpoint 2026-12-06: explicitly authorized; platform/Jenkins
 > preparation IN_PROGRESS. Actual instance, build, registry, resource, policy,
 > nightly and full partner acceptance remain pending. No Phase6 approval.
 

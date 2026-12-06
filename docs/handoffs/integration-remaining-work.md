@@ -37,9 +37,11 @@ Do not treat pushed scripts, successful fixtures, or planned report text as resu
 ## Code and deployment integration: Member 1 coordinating with Member 2
 
 - Orchestrator LiveProvider expects /capabilities and /workflow/{operation}.
-  KB search, analyst gaps, validator agents and critic now have local adapters.
-  Capabilities and M5 debate adapters remain open; real deployment/model
-  verification remains pending. Do not switch live mode merely because routes exist.
+  KB search, analyst gaps, validator agents, critic, and the M8/M5/M12 debate
+  adapters (`/workflow/{ideator,gap_analyst,skeptic}` -> M5 `/llm` and M12 `/check`)
+  now have local implementations tested offline with mocked responses.
+  M9 `/capabilities`, actual hosted/model execution, and real deployment verification
+  remain open. Do not switch live mode merely because routes exist.
 - M13 /workflow/traces now acknowledges the same trace_id and atomically
   deduplicates retries. History/replay/metrics read its receipts as well as JSONL;
   same-run child annotations are excluded from duplicate budget accounting.
@@ -110,8 +112,9 @@ both humans' readiness approval; submission is human-run.
 ## Latest checkpoint: discovery and controlled rollback, 2026-12-06
 
 The human reported the critic/trace batch saved and pushed; its commit SHA and
-subsequent dev merge have not been supplied. The next discovery/rollback batch
-is implemented locally and still needs human commit/push/PR steps.
+subsequent dev merge have not been supplied. The discovery/rollback batch was
+subsequently reported committed and pushed on `member-1`; exact SHA, `dev` PR
+merge, and local doc reconciliation updates remain pending before Jenkins validation.
 
 Verification:207 backend tests passed in21.00s (one installed FastAPI/Starlette
 HTTP client deprecation warning); final-source Ruff passed. Human Linux mypy

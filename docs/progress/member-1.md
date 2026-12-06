@@ -12,9 +12,13 @@ per-call budget ledger passes162offline tests, Ruff and human Linux mypy109.
 New local M5/M10/M9 provider wiring passes177offline tests/Ruff and human Linux
 mypy112. Commit/PR and live verification are pending. Full live deployment
 is not ready. Read ../../context.md for the detailed continuation handoff.
-Latest independent critic/trace snapshot:188backend tests/Ruff,19UI tests,
-UI TypeScript and human Linux mypy113 passed. Commit/PR/deployment pending;
-critic semantic accuracy and complete live trace delivery remain unverified.
+Latest independent critic/trace snapshot: 188 backend tests/Ruff, 19 UI tests,
+UI TypeScript and human Linux mypy 113 passed; human reported committed/pushed.
+Latest discovery/debate and controlled rollback snapshot: 207 backend tests/Ruff
+and human Linux mypy 113 passed (`scd/typecheck:discovery-rollback`, receipt
+`docs/evidence/phase-06-discovery-rollback-typecheck.json`); UI unchanged. Human
+reported commit/push on `member-1`; exact SHA, `dev` PR merge and Jenkins
+`VALIDATION_ONLY=true` / `ROLLBACK_DEMO=false` run are pending.
 Real corpus/dataset/training/export/evaluation remain in progress with Member 2.
 Main protected, dev intentionally unprotected; final main release not approved.
 Ten query strings unchanged; screenshots remain separately local.
@@ -35,7 +39,7 @@ Earlier entries below are historical and retain their then-current statements.
 | 3 | APPROVED_WITH_GAPS | M11/calibration tools;88tests, mypy49, Compose/K8s synthetic engine checks; PR9 merged |
 | 4 | LOCAL_CHECKS_PASSED_AWAITING_RUNTIME_AND_LIVE_INTEGRATION | M3/M8 and UI;107backend/19UI tests, lint, build, human mypy56; Compose/K8s migration/rollout/HTTP/restart replay and Compose browser passed; K8s browser also passed; independent SSE/policy tests and real partner integration remain pending |
 | 5 | OWNED_REPLAY_DELIVERY_PASSED_FULL_SYSTEM_PENDING | Actual Jenkins scans/publication/deployment/authenticated replay/SSE passed; full partner delivery, nightly and controlled rollback proof pending |
-| 6 | IN_PROGRESS | Protocol adapters and call-budget ledger tested offline; real assets, provider wiring, full deployment and genuine joint evaluation/calibration pending |
+| 6 | IN_PROGRESS | Bridge/ledger/provider/critic/trace/discovery/rollback batches tested offline (207 backend, 19 UI, mypy 113); `member-1` SHA/`dev` merge/Jenkins validation pending; real corpus, training, capabilities, full packaging and joint evaluation pending |
 | 7 | NOT_STARTED | Final report/demo/release |
 
 Current references: [Phase4 checklist](member-1-phase-04-checklist.md),
@@ -439,7 +443,8 @@ calibration remains joint Phase6 work. No Phase4 approval or implementation.
 
 The human reported the critic/trace batch saved and pushed; its commit SHA and
 subsequent dev merge have not been supplied. The next discovery/rollback batch
-is implemented locally and still needs human commit/push/PR steps.
+was also reported committed and pushed by the human, with exact commit SHA and
+`dev` PR merge unconfirmed and `context.md` / doc reconciliation edits still local.
 
 Verification:207 backend tests passed in21.00s (one installed FastAPI/Starlette
 HTTP client deprecation warning); final-source Ruff passed. Human Linux mypy

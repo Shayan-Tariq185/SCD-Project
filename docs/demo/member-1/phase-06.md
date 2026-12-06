@@ -82,12 +82,21 @@ depends on namespace: Jenkins uses ui.idea-validator.svc, not ui in cicd.
 
 ## 5. Checks actually run and next human checks
 
-Latest critic/trace snapshot:188backend tests in33.37s (one existing Starlette
-warning), Ruff,19UI tests in4.31s, UI TypeScript and human Linux mypy113 passed.
+Latest discovery/rollback snapshot: 207 backend tests in 21.00s (one existing
+Starlette warning), Ruff PASS, and human Linux mypy 113 PASS
+(`scd/typecheck:discovery-rollback`, receipt
+`docs/evidence/phase-06-discovery-rollback-typecheck.json`). UI source did not change
+in this batch; prior 19 UI tests in 4.31s and UI TypeScript check remain scoped to
+the critic/trace batch. Human reported committing and pushing on `member-1`; exact
+SHA, `dev` PR merge, Jenkins `VALIDATION_ONLY=true` validation, live hosted calls,
+and actual controlled rollback recovery remain pending.
+
+Prior critic/trace snapshot: 188 backend tests in 33.37s (one existing Starlette
+warning), Ruff, 19 UI tests in 4.31s, UI TypeScript and human Linux mypy 113 passed.
 Eleven new tests cover critic/abstention boundaries, explicit challenge citations,
 poisoned evidence, receipt replay/history, duplicate accounting, unknown metrics,
-unsafe run IDs and corrupt persisted receipt identity. This batch is not yet
-committed/deployed; it does not establish real model or critic accuracy.
+unsafe run IDs and corrupt persisted receipt identity. It does not establish real
+model or critic accuracy.
 
 Latest provider-wiring checks:177tests passed in66.09s, one existing Starlette
 warning; Ruff passed. The40focused tests include the real service HTTP route

@@ -86,7 +86,7 @@
     "linux_typecheck": "PASS",
     "linux_source_files": 113,
     "linux_evidence": "docs/evidence/phase-06-discovery-rollback-typecheck.json",
-    "commit_and_deployment": "PENDING",
+    "commit_and_deployment": "Human reported commit/push done; exact SHA and dev PR merge unconfirmed; deployment pending",
     "scope": "Mock provider/citation checks, ephemeral workflow state and fake delivery executor; no live model, cluster mutation or actual rollback proof"
   }
 }

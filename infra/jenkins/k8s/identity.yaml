@@ -38,6 +38,12 @@
   },
   "rules": [
     {
+      "apiGroups": [""],
+      "resources": ["configmaps"],
+      "resourceNames": ["scd-release-images"],
+      "verbs": ["delete"]
+    },
+    {
       "apiGroups": [
         ""
       ],

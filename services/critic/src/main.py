@@ -5,9 +5,11 @@ import os
 from pydantic import Field
 
 from contracts.models import Evidence, Nonempty, WireModel
+from scd_shared.partner_protocol import WorkflowDispatch, execute_reserved
 from scd_shared.readiness import check_http
 from scd_shared.runtime import make_app
 from services.critic.src.verifier import ClaimItem, ObjectionItem, verify_claim, verify_objections
+from services.critic.src.workflow import critique_context
 
 
 class CriticCheckRequest(WireModel):
@@ -43,3 +45,11 @@ async def check_claims(payload: CriticCheckRequest) -> dict[str, object]:
         "results": results,
         "accepted_objections": accepted_objections,
     }
+
+
+@app.post("/workflow/critic")
+async def workflow_critic(payload: WorkflowDispatch) -> dict:
+    async def execute():
+        return critique_context(payload.context).model_dump(mode="json")
+
+    return await execute_reserved(payload, "critic", execute)

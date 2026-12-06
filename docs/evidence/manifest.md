@@ -237,3 +237,10 @@ the human's PR23 merge/sync at1cee418, the call-budget ledger batch passed162tes
 in31.97s and Ruff. Human Linux mypy109passed; sanitized result metadata is saved
 in phase-06-budget-typecheck.json. These are synthetic offline
 concurrency/HTTP/restart checks, not observed M5/M10/M9 live spending enforcement.
+
+Latest provider-wiring human typecheck: phase-06-provider-typecheck.json records
+112source files passed; earlier109file record remains historical. The subsequent
+critic/trace source passes188backend tests/Ruff,19UI tests, UI TypeScript and
+human Linux mypy113; sanitized human result: phase-06-critic-trace-typecheck.json.
+These are source/contract checks, not deployed critic quality, complete live
+outbox metrics, real ingestion/training or full acceptance evidence.

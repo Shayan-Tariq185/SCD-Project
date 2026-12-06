@@ -60,5 +60,20 @@
     "linux_source_files": 112,
     "linux_evidence": "docs/evidence/phase-06-provider-typecheck.json"
   },
-  "continuation_handoff": "context.md"
+  "continuation_handoff": "context.md",
+  "critic_trace_batch_checks": {
+    "offline_tests": 188,
+    "seconds": 33.37,
+    "warnings": 1,
+    "ruff": "PASS",
+    "new_focused_tests": 11,
+    "ui_tests": 19,
+    "ui_test_seconds": 4.31,
+    "ui_typescript": "PASS",
+    "linux_typecheck": "PASS",
+    "commit_and_deployment": "PENDING",
+    "scope": "Synthetic critic contracts, candidate-specific abstentions, receipt accounting/replay in temporary storage; no semantic truth or live quality claim",
+    "linux_source_files": 113,
+    "linux_evidence": "docs/evidence/phase-06-critic-trace-typecheck.json"
+  }
 }

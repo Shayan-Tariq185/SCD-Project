@@ -4,7 +4,17 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, SecretStr, model_validator
 
-from .models import Abstention, DimensionScore, Evidence, Profile, Usage, WireModel
+from .models import (
+    Abstention,
+    Dimension,
+    DimensionScore,
+    Evidence,
+    Nonempty,
+    Profile,
+    Usage,
+    WireModel,
+)
+from .verdict import ChallengeAssessment
 
 Agent = Literal["demand", "competition", "feasibility", "risk"]
 Mode = Literal["live", "replay"]
@@ -144,3 +154,14 @@ class ReservationCall(ReservationCredential):
 class ReservationCallSettlement(ReservationCredential):
     call_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9_-]{1,64}$")]
     actual: Usage
+
+
+class RejectedScore(WireModel):
+    candidate_id: Nonempty
+    dimension: Dimension
+    reason: Nonempty
+
+
+class WorkflowCriticReply(ChallengeAssessment):
+    rejected_scores: Annotated[list[RejectedScore], Field(max_length=100)] = Field(default_factory=list)
+    feedback: Nonempty | None = None

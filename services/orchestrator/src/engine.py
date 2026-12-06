@@ -1,6 +1,7 @@
 """Checkpointed M3 coordinator; operational summaries only, no hidden reasoning trace."""
 
 import asyncio
+import copy
 import time
 from uuid import uuid4
 
@@ -9,9 +10,17 @@ from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from contracts.models import Abstention, DimensionScore, Profile
+from contracts.models import Abstention, DimensionScore, Profile, Versions
 from contracts.verdict import ChallengeAssessment, EngineVerdict, VerdictRequest
-from contracts.workflows import AgentReply, Gap, IdeationInput, SearchReply, WorkflowStart, usage
+from contracts.workflows import (
+    AgentReply,
+    Gap,
+    IdeationInput,
+    SearchReply,
+    WorkflowCriticReply,
+    WorkflowStart,
+    usage,
+)
 from services.ideation.src.debate import debate
 from services.profile.src.accounts_repository import (
     AccountProfile,
@@ -352,7 +361,13 @@ class Coordinator:
                 )
                 if result is None:
                     return
-                challenge = ChallengeAssessment.model_validate(result["critic"])
+                critique = WorkflowCriticReply.model_validate(result["critic"])
+                if critique.assessment_id != run_id:
+                    raise ValueError("Critic returned another assessment's result")
+                screened = self.screen_scores(run, critique)
+                challenge = ChallengeAssessment(
+                    assessment_id=run_id, objections=critique.objections
+                )
                 previous = run["artifacts"].get("source_challenge", {}).get("objections", [])
                 challenge = ChallengeAssessment.model_validate(
                     {
@@ -361,7 +376,11 @@ class Coordinator:
                     }
                 )
                 run = self.store.checkpoint(
-                    run_id, worker, "DECIDING", {"challenge": challenge.model_dump()}
+                    run_id, worker, "DECIDING", {
+                        "challenge": challenge.model_dump(), "scored": screened,
+                        "critic_rejections": [item.model_dump() for item in critique.rejected_scores],
+                        "critic_feedback": critique.feedback,
+                    }
                 )
             if run["state"] == "DECIDING":
                 settings = await self.config_call()
@@ -399,6 +418,37 @@ class Coordinator:
                 )
         finally:
             self.store.release_lease(run_id, worker)
+
+    @staticmethod
+    def screen_scores(run, critique):
+        """Replace only explicitly rejected candidate/dimensions with visible abstentions."""
+        scored = copy.deepcopy(run["artifacts"]["scored"])
+        targets = {(item["candidate"]["id"], score["dimension"])
+                   for item in scored for reply in item["replies"] for score in reply["scores"]}
+        caps = run["artifacts"]["capabilities"]
+        versions = Versions(
+            **run["artifacts"]["decision_versions"], rubric=caps["rubric"], prompt=caps["prompt"],
+            model=caps["model"], evidence_snapshot=caps["snapshot"],
+            profile=str(run["profile"]["version"]), idea=str(run["idea"]["version"]),
+        )
+        for rejection in critique.rejected_scores:
+            if (rejection.candidate_id, rejection.dimension) not in targets:
+                raise ValueError("Critic rejected an unknown candidate or dimension")
+            for item in scored:
+                if item["candidate"]["id"] != rejection.candidate_id:
+                    continue
+                for reply in item["replies"]:
+                    reply["scores"] = [
+                        Abstention(
+                            dimension=rejection.dimension, status="ABSTAINED", reason=rejection.reason,
+                            missing=["supported_score_reason"], evidence_ids=[], versions=versions,
+                        ).model_dump(mode="json")
+                        if score["dimension"] == rejection.dimension else score
+                        for score in reply["scores"]
+                    ]
+                    if rejection.dimension == "feasibility" and reply["agent"] == "feasibility":
+                        reply["estimated_effort_hours"] = None
+        return scored
 
     @staticmethod
     def check_reply(reply, agent, capabilities, evidence):

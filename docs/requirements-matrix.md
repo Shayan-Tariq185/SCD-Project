@@ -122,3 +122,18 @@ Calibration CLI exists with provenance/split guards and synthetic tests; real
 before/after human matrices and holdout are still pending joint work. Full U2?U10
 live journeys remain Phase4/6; no model results/accuracy or final UI claimed.
 Existing ten search queries unchanged. No Phase4 transition approval.
+
+## Current Phase6 integration checkpoint (2026-12-06)
+
+This supersedes earlier implementation-not-started notes while retaining their
+historical evidence. Current phase is IN_PROGRESS; full acceptance is unverified.
+
+| Requirement area | Current implementation/check | Remaining actual acceptance |
+|---|---|---|
+| M3/M5/M9/M10 resource bounds | Scoped per-attempt claim/receipt chain; native retries and hosted count/generation accounted;177offline tests and human mypy112 at that checkpoint | Real model/provider artifacts, complete deployment and measured cap/failure checks |
+| M12 / unsupported scores and challenges | Workflow adapter, poisoned-evidence block, candidate-scoped abstentions, explicit cited challenge screening; heuristic limitation visible | Semantic/held-out critic quality and live workflow evidence |
+| M13 / trace and accounting | Workflow receipts readable in history/replay/metrics; idempotent retry, same-run double-count avoidance, unknown metrics retained | Actual complete outbox delivery, persisted live replay and representative measurements |
+| Latest critic/trace source |188backend tests/Ruff,19UI tests, UI TypeScript and human mypy113 passed | Commit/PR/deployment and real integrated acceptance |
+
+No synthetic record or source check satisfies the real corpus, training, human
+labels, calibration matrices, full U1-U10 or final release requirement.

@@ -36,25 +36,27 @@ Do not treat pushed scripts, successful fixtures, or planned report text as resu
 
 ## Code and deployment integration: Member 1 coordinating with Member 2
 
-- Orchestrator LiveProvider expects POST /capabilities on validators and POST
-  /workflow/{operation} on kb, analyst, validators, critic and tools. Merged services
-  currently provide /search, /analyze, /validate, /check and /llm instead. Implement
-  and contract-test the bridge before switching WORKFLOW_MODE to live.
-- M13 must acknowledge /workflow/traces with the same trace_id and deduplicate
-  retries. Existing /trace accepts another schema.
-- M5 accepts a reservation field but currently never claims or settles it. Wire
-  authoritative claim-before-spend and actual usage before enabling live hosted
-  traffic. Do not route around the coordinator's approval/budget gate.
+- Orchestrator LiveProvider expects /capabilities and /workflow/{operation}.
+  KB search, analyst gaps, validator agents and critic now have local adapters.
+  Capabilities and M5 debate adapters remain open; real deployment/model
+  verification remains pending. Do not switch live mode merely because routes exist.
+- M13 /workflow/traces now acknowledges the same trace_id and atomically
+  deduplicates retries. History/replay/metrics read its receipts as well as JSONL;
+  same-run child annotations are excluded from duplicate budget accounting.
+- M5 hosted inference now requires scoped per-call authorization and actual usage
+  receipts. Source-fetch budgeting still needs integration. Do not route around
+  the coordinator's approval/budget gate.
   The orchestrator now provides authorize-call and settle-call endpoints inside
   an already claimed operation. Authorization is atomic across concurrent attempts;
   duplicate authorization returns authorized=false. Uncertain calls retain their
   allowance. Final operation usage must equal settled call totals plus one operation
   step. Call receipts remain in private reservation storage after output publication.
   New local M5/M10/M9 wiring now uses these endpoints and passes offline route-chain
-  tests. It is not yet committed/deployed or tested with a real model/provider.
+  tests and human Linux mypy112; user reported commit/push done. It is not yet
+  deployed or tested with a real model/provider.
   The capability/artifact and full-deployment gates must remain closed until verified.
-- M9 currently estimates effort as 75% of the user's available hours. This is not
-  evidence of project effort and must not determine a real feasibility verdict.
+- M9's old 75%-of-capacity effort estimate was removed. Missing finite model effort
+  stays unknown. Critic-rejected feasibility also clears its effort estimate.
 - Scorer Dockerfile lacks the llama_cpp dependency; readiness only checks file
   presence. Validate artifact integrity and actual model load, not a file existing.
 - Add shared rubrics/job/service dependencies to partner images; several modules
@@ -77,8 +79,18 @@ configured model and HOSTED_FREE_TIER_CONFIRMED=true (human-confirmed free quota
 billing disabled), separately authorizes counting/generation and requires actual
 usage metadata. Missing receipts/timeouts retain allowances. Token-count API
 requests count against request caps; generated-model token usage is accounted
-from provider counters. Real inference, full serving, critic/debate adapters,
-capabilities, fetch budgeting and trace-metrics integration remain pending.
+from provider counters. Real inference/full serving, debate adapters, capabilities,
+fetch budgeting and measured trace delivery completeness remain pending.
+
+Latest independent critic/trace batch:188backend tests in33.37s, Ruff,19UI tests,
+UI TypeScript checking and human Linux mypy113 all passed. It remains local,
+uncommitted and undeployed. The deterministic critic uses citation validity and
+text overlap, not semantic entailment. Rejected candidate/dimensions become
+explicit abstentions. Challenge penalties require explicit dimension/citations
+and the current screening criteria; real false-accept/reject quality is unmeasured.
+AgentOps metrics describe recorded receipts only, distinguish live/replay token
+totals, keep missing observations unknown and do not assert completed verdict
+counts or complete outbox delivery. See context.md for detailed source status.
 
 Integration batch checkpoint: /workflow/search and /workflow/gaps are now added
 with scoped claim/settle checks; M13 /workflow/traces now atomically deduplicates

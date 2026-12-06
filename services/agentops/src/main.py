@@ -18,6 +18,7 @@ from services.agentops.src.store import (
     load_run_traces,
     record_workflow_event,
     replay_run_traces,
+    safe_run_id,
 )
 
 
@@ -68,7 +69,10 @@ async def workflow_trace(payload: WorkflowTraceEnvelope) -> dict:
 
 @app.post("/trace")
 async def record_trace(payload: Trace) -> dict[str, object]:
-    saved = append_trace(payload)
+    try:
+        saved = append_trace(payload)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from None
     return {
         "fixture": False,
         "status": "RECORDED",
@@ -79,8 +83,10 @@ async def record_trace(payload: Trace) -> dict[str, object]:
 
 @app.get("/runs/{run_id}/trace")
 async def get_run_trace(run_id: str) -> dict[str, object]:
-    if not run_id.strip():
-        raise HTTPException(422, "run_id must not be empty")
+    try:
+        safe_run_id(run_id)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from None
     steps = load_run_traces(run_id)
     return {
         "fixture": False,
@@ -93,6 +99,10 @@ async def get_run_trace(run_id: str) -> dict[str, object]:
 
 @app.post("/replay")
 async def replay_run(payload: ReplayRequest) -> dict[str, object]:
+    try:
+        safe_run_id(payload.run_id)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from None
     return replay_run_traces(payload.run_id)
 
 

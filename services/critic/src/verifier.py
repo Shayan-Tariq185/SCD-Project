@@ -71,6 +71,14 @@ def verify_claim(
         matched_quotes.append(cleaned_quote)
 
     combined_evidence = " ".join(matched_quotes)
+    if blocked_in_ev:
+        return {
+            "claim_id": claim.claim_id,
+            "supported": False,
+            "reason": "Cited evidence contains model-directed instructions",
+            "blocked_injection": True,
+            "valid_evidence_ids": [],
+        }
     if claim.quoted_text:
         if claim.quoted_text.strip().lower() not in combined_evidence.lower():
             return {

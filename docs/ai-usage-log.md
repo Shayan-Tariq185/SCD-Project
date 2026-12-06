@@ -170,3 +170,17 @@ The user requested an extensive context.md for switching AI assistants; created
 it at the authoritative repository root with facts, command boundaries, current
 edits, partner tasks, missing artifacts, evidence distinctions and next actions.
 No credentials, fabricated human results, Git/infra operations or live acceptance.
+
+## 2026-12-06 - Independent critic and workflow trace integration
+
+User asked to finish work independent of Mahrukh's real artifact preparation.
+Assistant connected M12 workflow screening and explicit cited challenges, added
+candidate-scoped rejected-score abstentions in M3, blocked poisoned evidence and
+exposed explanatory feedback in UI. Screening remains a lexical/citation heuristic,
+not semantic truth. AgentOps now reads workflow receipt files in history/replay/
+metrics, avoids double accounting with child annotations, keeps unknown metrics
+unknown, separates live/replay tokens and validates persisted/run identities.
+Actual offline checks:188backend tests33.37s, Ruff,19UI tests4.31s, UI TypeScript.
+Human Linux check passed113files. context.md, demo, handoff and requirements notes
+updated. No Git, infrastructure, ingestion/training or provider calls run by the
+assistant; no live metric, review, signature, accuracy or approval fabricated.

@@ -23,6 +23,25 @@ calibration accuracy or signed human labels are claimed.
 
 ## 3. Files and function walkthroughs
 
+Latest independent work connects /workflow/critic. critique_context reads each
+candidate's scored reasons and cited evidence, then applies deterministic
+citation/text-overlap screening. It returns candidate/dimension rejections;
+M3 screen_scores replaces those scores with visible abstentions, clears rejected
+feasibility effort and rejects unknown targets or another assessment's ID.
+An explicit challenge uses `competition: objection text [evidence-id]`; missing
+structure or unknown citations cannot silently become a supported penalty.
+The UI explains the input and displays the screen's limitation. Matching words
+are not proof of semantic truth; real quality evaluation is still required.
+
+AgentOps workflow_receipts now loads immutable outbox files into trace history
+and read-only replay. aggregate_metrics prefers operation usage receipts over
+same-run child annotations, preventing duplicate spending. It reports unknown
+measurements as null, separates live/replay tokens and explicitly warns that
+recorded receipts do not prove complete outbox delivery or completed verdicts.
+No fictional token input/output split, chronological order or latency is created.
+Unsafe trace IDs and corrupt receipt identity are rejected. Tests use temporary
+storage and synthetic records; the live persistence check is still pending.
+
 scd_shared/partner_protocol.py validates operation/run/owner scope and a fixed
 settlement destination. execute_reserved asks the authoritative orchestrator to
 claim before executing, and settles only on success. An uncertain failure retains
@@ -62,6 +81,13 @@ ingestion CronJob before a full rollout can be accepted. A Service DNS name also
 depends on namespace: Jenkins uses ui.idea-validator.svc, not ui in cicd.
 
 ## 5. Checks actually run and next human checks
+
+Latest critic/trace snapshot:188backend tests in33.37s (one existing Starlette
+warning), Ruff,19UI tests in4.31s, UI TypeScript and human Linux mypy113 passed.
+Eleven new tests cover critic/abstention boundaries, explicit challenge citations,
+poisoned evidence, receipt replay/history, duplicate accounting, unknown metrics,
+unsafe run IDs and corrupt persisted receipt identity. This batch is not yet
+committed/deployed; it does not establish real model or critic accuracy.
 
 Latest provider-wiring checks:177tests passed in66.09s, one existing Starlette
 warning; Ruff passed. The40focused tests include the real service HTTP route
@@ -114,6 +140,12 @@ latency is a smoke observation, not a load benchmark or a model comparison.
   spent it; a blind refund permits exceeding the user's cap.
 - Why not report fixtures as evaluation? Their scores are invented for mechanics,
   so they cannot measure performance on real unseen cases.
+- Why abstain after a rejected explanation? A number without a supported reason
+  must not look like a verified score. The rejection remains visible.
+- Why not add child traces to operation token totals? They may describe the same
+  calls; doing so charges twice. The receipt totals are the accounting authority.
+- Why are some metrics null? No observation exists for those measurements; zero
+  would falsely claim that the system measured none of the event in question.
 - Why use separate tuning and holdout cases? Tuning on the final test cases leaks
   information and makes reported performance optimistic.
 

@@ -37,13 +37,16 @@ Most recent work:
 3. We gave targeted add/check/commit/push commands for that ledger. The user said
    **done**. Treat commit/push as human-reported; its new SHA was not supplied.
    **Do not assume this second batch has also been merged into dev.**
-4. We are now wiring M9 validators, M10 scorer and M5 hosted fallback into that
-   ledger. This newer source is **not yet committed or deployed**. Its focused
-   checks pass: **40 tests, 5.82s**, with one existing Starlette warning. Ruff passes.
-   The full suite now passes **177 tests in 66.09s**, with one existing warning.
-   The human Linux checker now also passes **112 source files** for this newer source.
-5. During that work, the user requested this file. Preserve the active integration
-   task; creating context.md does not cancel or approve the final release.
+4. M9/M10/M5 provider wiring passed **177 offline tests**, Ruff and human Linux
+   mypy on **112 source files**. The user subsequently reported commit/push done;
+   the new SHA and dev merge have not been supplied. context.md was included.
+5. Current local batch connects the critic and trace metrics/history. It passes
+   **188 backend tests in 33.37s**, Ruff, **19 UI tests** and UI TypeScript checking.
+   Final human Linux checking has also passed **113 source files**. This newer batch
+   is **not committed, deployed or tested with real model/provider outputs**.
+6. The user requested independent work while Mahrukh finishes actual artifacts.
+   Critic and trace glue are that independent work; training and evaluations remain
+   genuine dependencies. context.md is being maintained after each checkpoint.
 
 ## 2. Correct workspace and operating rules
 
@@ -186,7 +189,8 @@ Known checkpoints (historical, not necessarily current HEAD):
 | M2 source merged | dev46e19ac; member-1 integration mergecc3c07a |
 | First bridge source | 8e05c96, PR23, merged and synced at1cee418 |
 | Atomic call-ledger source | Human reported commit/push done; new SHA not supplied |
-| Current provider wiring/context.md | New local edits; not yet committed/deployed |
+| Provider wiring/context.md | Human reported committed/pushed after mypy112; SHA/dev merge unreported |
+| Current critic/trace batch | New local edits; checks passed; commit/deployment pending |
 
 Do not run Git to fill the unknowns yourself. Ask for targeted human `git status`
 and branch/SHA output when needed; never infer a merge from an open PR screenshot.
@@ -436,7 +440,7 @@ Known source limitations that a new assistant must not overlook:
 - Actual162tests/31.97s/Ruff; human Linux mypy109passed. Sanitized receipt:
   `docs/evidence/phase-06-budget-typecheck.json`.
 
-### C. Current provider wiring - checks passed, local edits awaiting commit
+### C. Provider wiring - checked; human reported commit/push done
 
 - New `scd_shared/spending.py`: fixed-destination authorizer/receipt session,
   exact usage accumulation and SpendingError. A lost/unknown receipt stops retries.
@@ -477,6 +481,38 @@ generateContent docs during implementation:
 `https://aistudio.google.com/api-reference/generate-content`.
 These docs do not prove this user's quota, billing setting or API success.
 
+
+### D. Current independent critic/trace batch - local, not yet deployed
+
+- contracts/workflows.py adds WorkflowCriticReply and candidate-scoped RejectedScore.
+- M12 /workflow/critic now uses the scoped parent claim and one-step receipt.
+  It screens score reasons/citations and explicit challenges with the existing
+  lexical verifier. Evidence containing model-directed instructions is rejected.
+- M3 converts rejected candidate/dimensions to visible abstentions and clears
+  rejected feasibility effort. Unknown candidate/dimension rejections and another
+  run's assessment ID are refused. Rejection metadata and feedback are retained.
+- User challenges need a dimension prefix and bracketed evidence IDs, e.g.
+  competition: reason [evidence-id]. Unknown IDs cannot produce supported penalties;
+  missing structure produces feedback rather than guessed dimensions/citations.
+- This verifier checks citation validity and word overlap, NOT semantic truth.
+  Its false accepts/rejects need real held-out evaluation. Do not call it a trained
+  critic or claim that matching words prove a statement. UI displays the limitation.
+- AgentOps history/replay/metrics now read the atomic workflow-event files as well
+  as legacy JSONL. Same-run operation receipts take accounting precedence over child
+  annotations so their spend is not counted twice. Live/replay receipt tokens are
+  separated. Replay only reads recorded data; it does not invoke tools/providers.
+- Unknown cost/quality measurements remain unknown. Per-verdict cost is null for
+  workflow receipts because these events do not prove completed verdict counts.
+  Metrics explicitly state that partial outbox delivery is possible and that
+  latency/cache/fallback/injection observations come from legacy annotations only.
+- Unsafe run IDs cannot escape the trace directory. Corrupt receipt identity fails
+  rather than silently reporting zero. Tests use synthetic records and temporary DB/files.
+- Actual checks:188backend tests/33.37s, RuffPASS,19UI tests/4.31s, UI TypeScript
+  checkingPASS and human Linux mypy113PASS. Eleven new critic/trace tests passed.
+- Files: services/critic/src/workflow.py and main/verifier; orchestrator engine;
+  agentops store/main; contracts/workflows.py + generated schema; UI Workflows.tsx;
+  tests/unit/test_critic_workflow.py and test_workflow_trace_metrics.py; updated docs.
+
 ## 11. Still-open integration work: do not lose these gaps
 
 Read `docs/handoffs/integration-remaining-work.md` and current source before acting.
@@ -486,16 +522,16 @@ Read `docs/handoffs/integration-remaining-work.md` and current source before act
 2. M9 `/capabilities` still needs genuine artifact/snapshot/rubric/prompt provenance
    and actual model readiness. M3 LiveProvider rejects missing or non-fine-tuned
    capabilities. **Do not invent fine_tuned=true to get around this gate.**
-3. Critic `/workflow/critic` adapter is still missing; existing `/check` uses a
-   different schema. Include supported, evidence-backed objections/challenges.
+3. Critic adapter and candidate-scoped abstentions are now implemented locally
+   (batchD). Finish Linux/commit/deployment checks; real quality acceptance remains open.
 4. M5 `/workflow/ideator`, gap_analyst and skeptic adapters still missing. M8's
    live route forwards there. Debate context also needs correct run/owner scope;
    M3 currently passes a different debate envelope from the common scoring context.
 5. M5 source-fetch path has separate gaps: reservation currently unused there,
    buffering-before-size-check and declared but unenforced host throttling.
    Provisioning ingestion is not an excuse for unbudgeted runtime external calls.
-6. M13 aggregate metrics/replay read old JSONL traces, but first-batch workflow
-   outbox uses workflow-events files. Connect them without duplicate counts.
+6. M13 now reads both formats without duplicate spending (batchD). Verify actual
+   outbox delivery completeness, persisted replay and measured quality data live.
 7. Real artifact integrity/load checks, packaging/pinned llama.cpp binding,
    complete partner images and full K8s/job/import/schedule configuration.
 8. Full predeployment handoff/config/report inputs and actual CI checks. Preserve
@@ -515,7 +551,8 @@ Already observed offline checkpoints:
 | Atomic per-call ledger |162tests31.97s, Ruff, human Linux mypy109 |
 | New provider wiring focused |40tests5.82s, Ruff; real routes/fake providers only |
 | New provider wiring full suite |177 tests passed in66.09s, one existing Starlette warning |
-| New provider wiring Linux typecheck |Human confirmed PASS on112source files |
+| Provider wiring Linux typecheck |Human confirmed PASS on112source files |
+| Current critic/trace batch |188backend tests33.37s; Ruff;19UI tests4.31s; UI TypeScriptPASS; human Linux mypy113PASS |
 
 One existing warning is Starlette/httpx TestClient deprecation, not an invented
 missing dependency fix request. Do not install packages merely to suppress it.
@@ -534,8 +571,8 @@ docker build -f infra/typecheck/Dockerfile -t scd/typecheck:integration .
 docker run --rm --network none --read-only --tmpfs /tmp scd/typecheck:integration
 ```
 
-The **last supplied output** is `Success: no issues found in 112 source files`
-for batchC, including spending.py / reserved_inference.py / hosted.py.
+The **last supplied output** is `Success: no issues found in 113 source files`
+for batchD, including critic workflow screening and the previous provider wiring.
 Ask for the final line, not a whole repeated install log. Don't disable Windows
 Application Control and don't run Docker on the user's behalf.
 
@@ -617,32 +654,26 @@ for her laptop setup to implement independent Member1 fixes.
 
 ## 16. Immediate next assistant actions
 
-Latest user steering: Mahrukh is still completing her part; Member1 asked what
-can be finished independently. We requested the final provider-wiring Linux
-checker result; the human supplied a PASS on112source files. Do not change more backend source during
-that check and then misattribute its result to a later snapshot. Reviewed the
-existing rollback/runbook and AgentOps/critic interfaces read-only. Independent
-next priorities after saving this batch are critic/debate/trace integration,
-reviewed controlled rollback tooling and owned runtime resource evidence, then
-report/demo material with missing real metrics visibly pending. Corpus, training,
-joint labels and real model comparison remain genuine dependencies. No new
-runtime command, artifact arrival or partner completion was reported.
+Latest user steering: finish independent work while Mahrukh prepares real data
+and training. The provider-wiring batch was reported committed/pushed after the
+human mypy112 pass. The next critic/trace batch is implemented and checked offline;
+its human Linux checker now also passes113source files. No app deployment or new partner artifact
+arrival has been reported. Do not mix its result with the previous112file snapshot.
 
-1. Provider-wiring full offline suite has now passed177tests in66.09s; progress,
-   demo and AI-use records reflect it. The updated human Linux checker is still
-   now confirmed PASS on112source files. Save/commit/push the tested batch next.
-2. Review the new source for consistency and security. Any remaining fix is still
-   inside authorized integration. Run meaningful bounded offline tests only.
-3. Ask the human for the final updated Linux checker, after source is final;
-   last109pass belongs to older code. Record genuine output before committing.
-4. Ask for human branch/status output and give targeted staging/commit/push
-   commands including context.md and new provider files. Don't stage private.env,
-   model weights or unrelated partner work. Confirm the dev PR/merge separately.
-5. Continue open protocol/deployment work while Mahrukh prepares actual assets.
-   Request the genuine artifact paths/manifests when she reports progress, not
-   an assertion that only screenshots remain. Do not invent completion.
-6. Keep this file current after each meaningful checkpoint, preserving concise
-   historical references and clearly identifying current uncommitted work.
+1. BatchD Linux mypy113PASS is now recorded with188backend tests,19UI tests,
+   Ruff and UI types. Save the current critic/trace source and docs next.
+2. Then obtain human branch/status output as needed and give targeted staging,
+   commit/push and dev PR steps. A commit/push is not a reported dev merge.
+3. Continue M5 debate adapters and run/owner context, missing capabilities/artifact
+   readiness, source-fetch budgeting and packaging/full deployment integration.
+4. Prepare reviewed controlled rollback tooling and owned runtime resource evidence
+   while data/training are still pending. Do not invent a bad image, delete working
+   data or label a failed rollback as passed. Final full network tests need M5 deployed.
+5. Prepare report/demo material with real-metric placeholders visible. Ask for
+   genuine artifact paths/manifests when Mahrukh reports progress; no repeated
+   laptop troubleshooting or assumption that only screenshots remain.
+6. Keep context.md current after every meaningful checkpoint. No final main release
+   approval or submission has been given.
 
 Suggested message when switching assistants:
 

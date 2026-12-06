@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-06",
+  "source_main": "26a430e (human fast-forward output)",
+  "offline_test_run": {
+    "command": ".venv/Scripts/python.exe -m pytest -q",
+    "passed": 157,
+    "warnings": 1,
+    "seconds": 25.73,
+    "scope": "Current pulled source; offline only"
+  },
+  "pdfs": {
+    "fieldnote-construction-records.pdf": {
+      "pages": 5,
+      "bytes": 11086,
+      "sha256": "f24d34b2deeb720f83109c0ad9eb5f3b110533aa1c4d67c122086b54af4994a7",
+      "all_pages_have_text": true
+    },
+    "fieldnote-contributions-to-sign.pdf": {
+      "pages": 1,
+      "bytes": 3684,
+      "sha256": "c9417b20f38f29fee5bfda759b32599f2388c96645987930d92f9bc2a3ef7ca7",
+      "all_pages_have_text": true
+    },
+    "fieldnote-evidence-appendix.pdf": {
+      "pages": 24,
+      "bytes": 1290698,
+      "sha256": "9c28c789772526756a3ce2e2f0cd36fa98961dee480894dfd229ad7b0c67dc5b",
+      "all_pages_have_text": true
+    },
+    "fieldnote-final-report.pdf": {
+      "pages": 10,
+      "bytes": 31202,
+      "sha256": "e1d80f2d80642e8d812723530f19e836e423050af4873f810ddfe3ca78c0cffe",
+      "all_pages_have_text": true
+    }
+  },
+  "visual_review": {
+    "status": "PASS",
+    "method": "Poppler render plus visual inspection of all 10 core pages, 24 appendix pages, 5 construction pages and standalone signature sheet",
+    "core_layout_fix": "Architecture flowable dimensions corrected; confusion-matrix headers shortened with legend",
+    "appendix_layout": "Landscape for wide terminal images, portrait for tall interface captures; original screenshot pixels unchanged",
+    "limitations": "Missing source screenshots/results are listed explicitly; small original captures retain their original resolution"
+  },
+  "source_scope_note": "Current pulled main offline157 tests; earlier207-test member snapshot not attributed to main.",
+  "human_inputs": {
+    "member1": "Shayan Tariq",
+    "roll1": "24I-3024",
+    "member2": "Mahrukh Masroor",
+    "roll2": "24I-0778",
+    "reported_hours_each": 25,
+    "source": "Member1 chat",
+    "signatures": "UNSIGNED",
+    "history_excerpt_unique_entries": 47
+  },
+  "original_screenshot_hashes_verified": 21
+}

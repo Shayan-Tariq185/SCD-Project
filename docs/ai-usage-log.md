@@ -184,3 +184,13 @@ Actual offline checks:188backend tests33.37s, Ruff,19UI tests4.31s, UI TypeScrip
 Human Linux check passed113files. context.md, demo, handoff and requirements notes
 updated. No Git, infrastructure, ingestion/training or provider calls run by the
 assistant; no live metric, review, signature, accuracy or approval fabricated.
+
+## 2026-12-06 - Discovery bridge and controlled rollback preparation
+
+Assistant implemented scoped typed M8/M5 debate calls, known-ID/model checks,
+critic screening, actual usage/trace provenance, and a default-off dev replay
+rollback demonstration. Human ran Linux checker:113 files PASS. Offline pytest:
+207 passed,1 warning,21.00s; Ruff passed. Synthetic tests do not prove semantic
+quality or actual recovery. No assistant Git, infrastructure, provider, training
+or persistent migration operations; no real rollback or live acceptance claimed.
+Updated context.md and handoff/demo/runbook notes for continuation.

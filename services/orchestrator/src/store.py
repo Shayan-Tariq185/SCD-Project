@@ -487,7 +487,10 @@ class Store:
                 "profile_version": run.payload["profile"]["version"],
                 "idea_version": run.payload["idea"]["version"],
                 "versions": run.payload["artifacts"].get("capabilities", {}),
-                "model_ids": sorted({s["model"] for s in output.get("scores", []) if "model" in s}),
+                "model_ids": sorted(
+                    {s["model"] for s in output.get("scores", []) if "model" in s}
+                    | ({output["model_id"]} if isinstance(output.get("model_id"), str) else set())
+                ),
             }
             db.add(
                 WorkflowTrace(

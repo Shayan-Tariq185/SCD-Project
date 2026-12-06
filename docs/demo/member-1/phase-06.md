@@ -164,3 +164,18 @@ Phase 6 remains IN_PROGRESS. Full acceptance is pending real artifacts, remainin
 protocol/budget/deployment integration and measured evaluations. Final report
 figures must follow actual results. The guide's mandatory missing requirements
 remain visible; no claim of submission readiness is made.
+
+## 10. Discovery and controlled recovery walkthrough
+
+Explain the difference between a syntactically valid model response and a usable
+proposal: the gap, citations, proposal identity and actual model version must
+match known inputs. Show mocked invalid-output tests; they verify mechanics,
+not real proposal quality. Explain that M12 overlap screening is a heuristic.
+
+Show tests for rollback preconditions, restored image identity and failure when
+restoration mismatches. For the actual Jenkins demonstration use the Phase5
+runbook. An intentionally red build counts as a recovery demonstration only if
+its delivery report says controlled_failure=true, failed_phase is
+controlled_postdeploy_gate and rollback is PASS, with both smoke artifacts and
+the restored release identity. Then show a separate green normal delivery.
+Actual execution is PENDING;207 backend tests and human Linux mypy113 passed.

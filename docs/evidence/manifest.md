@@ -244,3 +244,11 @@ critic/trace source passes188backend tests/Ruff,19UI tests, UI TypeScript and
 human Linux mypy113; sanitized human result: phase-06-critic-trace-typecheck.json.
 These are source/contract checks, not deployed critic quality, complete live
 outbox metrics, real ingestion/training or full acceptance evidence.
+
+### Phase6 discovery/rollback checker
+
+- phase-06-discovery-rollback-typecheck.json: actual human-pasted Docker/Linux
+  mypy result,113 source files PASS; source image manifest-list hash retained.
+-207 offline backend tests passed in21.00s, one dependency deprecation warning.
+- Controlled rollback smoke/release artifacts remain PENDING_ACTUAL_JENKINS_RUN.
+  No screenshot file is claimed to have been copied into the repository.

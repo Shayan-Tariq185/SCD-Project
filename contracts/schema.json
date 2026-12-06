@@ -483,6 +483,63 @@
       "title": "Credentials",
       "type": "object"
     },
+    "DebateObjection": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "proposal_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "supported": {
+          "title": "Supported",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "supported",
+        "evidence_ids",
+        "reason"
+      ],
+      "title": "DebateObjection",
+      "type": "object"
+    },
+    "DebateObjections": {
+      "additionalProperties": false,
+      "properties": {
+        "objections": {
+          "items": {
+            "$ref": "#/$defs/DebateObjection"
+          },
+          "maxItems": 10,
+          "title": "Objections",
+          "type": "array"
+        }
+      },
+      "required": [
+        "objections"
+      ],
+      "title": "DebateObjections",
+      "type": "object"
+    },
     "DimensionScore": {
       "additionalProperties": false,
       "properties": {
@@ -1787,6 +1844,24 @@
         "evidence_ids"
       ],
       "title": "Proposal",
+      "type": "object"
+    },
+    "ProposalBatch": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Proposal"
+          },
+          "maxItems": 3,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "ProposalBatch",
       "type": "object"
     },
     "RejectedScore": {

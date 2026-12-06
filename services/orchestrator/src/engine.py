@@ -132,6 +132,8 @@ class Coordinator:
                     allowances[op] = usage(
                         requests=4 * dimensions, tokens=10240 * dimensions, steps=1
                     ).model_dump()
+                elif role in {"ideator", "gap_analyst", "skeptic"}:
+                    allowances[op] = usage(requests=2, tokens=8192, steps=1).model_dump()
         grants = self.store.reserve(run_id, allowances)
         if grants is None:
             return None
@@ -252,7 +254,7 @@ class Coordinator:
 
                     async def call(role, body):
                         operation = f"debate:{body['round']}:{role}"
-                        out = await self.batch(run_id, [operation], body)
+                        out = await self.batch(run_id, [operation], {**context, **body})
                         if out is None:
                             raise HTTPException(409, "Debate paused for approval")
                         return out[operation]

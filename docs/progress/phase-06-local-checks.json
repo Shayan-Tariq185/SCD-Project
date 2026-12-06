@@ -71,9 +71,22 @@
     "ui_test_seconds": 4.31,
     "ui_typescript": "PASS",
     "linux_typecheck": "PASS",
-    "commit_and_deployment": "PENDING",
+    "commit_and_deployment": "Human reported save/commit/push done; SHA and dev merge unconfirmed; deployment pending",
     "scope": "Synthetic critic contracts, candidate-specific abstentions, receipt accounting/replay in temporary storage; no semantic truth or live quality claim",
     "linux_source_files": 113,
     "linux_evidence": "docs/evidence/phase-06-critic-trace-typecheck.json"
+  },
+  "discovery_rollback_batch_checks": {
+    "offline_tests": 207,
+    "seconds": 21.0,
+    "warnings": 1,
+    "ruff": "PASS (final source checkpoint before full pytest)",
+    "new_discovery_tests": 9,
+    "new_controlled_rollback_tests": 10,
+    "linux_typecheck": "PASS",
+    "linux_source_files": 113,
+    "linux_evidence": "docs/evidence/phase-06-discovery-rollback-typecheck.json",
+    "commit_and_deployment": "PENDING",
+    "scope": "Mock provider/citation checks, ephemeral workflow state and fake delivery executor; no live model, cluster mutation or actual rollback proof"
   }
 }

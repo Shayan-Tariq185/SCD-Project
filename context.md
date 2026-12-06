@@ -9,6 +9,49 @@ verification, human command result, merge, artifact arrival or change of plan.
 Keep current facts above historical details. Do not replace missing results with
 optimistic assumptions. Never put passwords, API keys, cookies or tokens here.
 
+## Latest checkpoint: discovery and controlled rollback, 2026-12-06
+
+The human reported the critic/trace batch saved and pushed; its commit SHA and
+subsequent dev merge have not been supplied. The next discovery/rollback batch
+is implemented locally and still needs human commit/push/PR steps.
+
+Verification:207 backend tests passed in21.00s (one installed FastAPI/Starlette
+HTTP client deprecation warning); final-source Ruff passed. Human Linux mypy
+passed113 source files for scd/typecheck:discovery-rollback. Image manifest-list
+SHA256:432763d8106a89f78c0c36ae11ca4b229a8347e226cf520fae04ad703c68617b.
+Receipt:docs/evidence/phase-06-discovery-rollback-typecheck.json. Same file count
+as the prior batch does not identify the same source snapshot. No UI source was
+changed in this batch; prior19 UI tests and TypeScript pass remain scoped there.
+
+Discovery: M3 passes full run/owner/input/version context to bounded M8 debate.
+M8 uses typed proposal/objection schemas through M5 /llm, reserves count+generate
+calls, validates actual hosted model provenance and known gap/evidence/proposal
+IDs, and requires M12 citation screening for supported objections. Screening is
+lexical, not semantic truth. Known invalid output settles observed usage then
+fails without an invented proposal or blind retry. Unknown provider outcomes
+retain allowances. Trace receipts include the actual debate model ID. Live
+service policies, artifacts and real provider execution are still unverified.
+
+Controlled rollback: Jenkins ROLLBACK_DEMO defaults false and is restricted to a
+non-nightly, non-validation-only dev owned-replay delivery. It requires a verified
+compatible prior release and a genuinely different full SHA/image set. OCI source
+revision labels identify new images. After real smoke of the attempted release,
+the demo intentionally fails before the new verified receipt is committed,
+restores the old release, repeats authenticated smoke and checks image/receipt
+and explicit persistent-claim references. Successful recovery still leaves that
+build RED. A separate normal delivery with ROLLBACK_DEMO=false must return GREEN.
+No bad fake image, PVC deletion or database downgrade is used. This tooling is
+unit-tested only; actual Jenkins parsing, scans, deployment and recovery evidence
+are pending. It does not prove database backup/restore or volume UID identity.
+
+Next: human save this batch, integrate it into dev via PR, then validate the new
+Jenkinsfile before considering the opt-in replay rollback exercise described in
+docs/phase-5-runbook.md. Do not run full/live mode until capabilities, trained
+artifact readiness, source-fetch budgeting, full service/job packaging and real
+acceptance are implemented and verified. Mahrukh is still preparing real corpus,
+human-reviewed datasets, training/export and evaluation; no new artifact arrival
+has been reported. Keep Phase6 IN_PROGRESS and final main release unapproved.
+
 ## 1. Read this first: where we actually stand
 
 We are building **Fieldnote**, an evidence-based project idea generator and
@@ -654,26 +697,14 @@ for her laptop setup to implement independent Member1 fixes.
 
 ## 16. Immediate next assistant actions
 
-Latest user steering: finish independent work while Mahrukh prepares real data
-and training. The provider-wiring batch was reported committed/pushed after the
-human mypy112 pass. The next critic/trace batch is implemented and checked offline;
-its human Linux checker now also passes113source files. No app deployment or new partner artifact
-arrival has been reported. Do not mix its result with the previous112file snapshot.
-
-1. BatchD Linux mypy113PASS is now recorded with188backend tests,19UI tests,
-   Ruff and UI types. Save the current critic/trace source and docs next.
-2. Then obtain human branch/status output as needed and give targeted staging,
-   commit/push and dev PR steps. A commit/push is not a reported dev merge.
-3. Continue M5 debate adapters and run/owner context, missing capabilities/artifact
-   readiness, source-fetch budgeting and packaging/full deployment integration.
-4. Prepare reviewed controlled rollback tooling and owned runtime resource evidence
-   while data/training are still pending. Do not invent a bad image, delete working
-   data or label a failed rollback as passed. Final full network tests need M5 deployed.
-5. Prepare report/demo material with real-metric placeholders visible. Ask for
-   genuine artifact paths/manifests when Mahrukh reports progress; no repeated
-   laptop troubleshooting or assumption that only screenshots remain.
-6. Keep context.md current after every meaningful checkpoint. No final main release
-   approval or submission has been given.
+Use the latest discovery/rollback checkpoint near the top as the current state.
+Save the checked local batch using human-run Git, then request human branch/status
+output as needed. Prior commit/push reports do not prove a dev merge. Validate
+Jenkinsfile and run the optional controlled replay rollback only with its stated
+preconditions and human operations; record actual red recovery then green delivery.
+Continue capabilities/artifact readiness, source-fetch budgeting and full packaging
+while Mahrukh supplies genuine artifacts. Prepare report/demo placeholders honestly.
+Update this context after each result. No final main release approval exists.
 
 Suggested message when switching assistants:
 

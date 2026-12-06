@@ -450,6 +450,18 @@ def test_different_capacity_changes_gate_and_discover_has_citations(world):
     second = start(layer, customer="Students", key="other-key")
     asyncio.run(layer.drive(second["id"]))
     assert store.get(second["id"])["artifacts"]["results"][0]["decision"]["verdict"] == "NO-GO"
+    original_dispatch = layer.provider.dispatch
+    debate_contexts = []
+
+    async def capture_context(operation, context, grant):
+        if operation in {"ideator", "gap_analyst", "skeptic"}:
+            assert context["run_id"] == grant["run_id"]
+            assert context["profile"]["user_id"] == grant["owner_id"]
+            assert "input" in context and "versions" in context
+            debate_contexts.append(operation)
+        return await original_dispatch(operation, context, grant)
+
+    layer.provider.dispatch = capture_context
     discovered = asyncio.run(
         layer.start(
             "alice",
@@ -462,6 +474,7 @@ def test_different_capacity_changes_gate_and_discover_has_citations(world):
     final = store.get(discovered["id"])
     assert final["state"] == "COMPLETED", final
     assert final["artifacts"]["results"][0]["candidate"]["evidence_ids"]
+    assert debate_contexts == ["ideator", "gap_analyst", "skeptic"]
 
 
 def test_approval_resumes_once_and_duplicate_does_not_rerun(world):

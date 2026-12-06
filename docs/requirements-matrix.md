@@ -137,3 +137,11 @@ historical evidence. Current phase is IN_PROGRESS; full acceptance is unverified
 
 No synthetic record or source check satisfies the real corpus, training, human
 labels, calibration matrices, full U1-U10 or final release requirement.
+
+### Phase6 discovery and rollback checkpoint
+
+Typed bounded debate, cited proposal/objection checks and hosted usage provenance
+have offline tests. Opt-in dev replay rollback tooling checks verified previous
+release identity and restoration, and intentionally keeps the failed build red.
+207 backend tests and human Linux mypy113 pass. Actual live discovery, controlled
+rollback execution, full deployment and real evaluations remain pending.

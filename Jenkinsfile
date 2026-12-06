@@ -10,6 +10,7 @@ pipeline {
   parameters {
     booleanParam(name: 'VALIDATION_ONLY', defaultValue: true, description: 'No images pushed, deployment or nightly job')
     booleanParam(name: 'NEGATIVE_TEST', defaultValue: false, description: 'Fail the actual SHA gate before promotion; dev validation-only job')
+    booleanParam(name: 'ROLLBACK_DEMO', defaultValue: false, description: 'Dev owned-replay only: intentional post-smoke failure and verified recovery; build stays red')
     choice(name: 'MODE', choices: ['owned-replay', 'full'], description: 'Replay never counts as full/live acceptance')
   }
   environment {
@@ -28,6 +29,7 @@ pipeline {
             error('Only trusted dev/main SCM jobs run on the credentialed build agent')
           }
           env.SCD_DELIVERY_MODE = params.MODE
+          env.SCD_ROLLBACK_DEMO = params.ROLLBACK_DEMO ? 'true' : 'false'
           // SCM polling belongs only to dev. One timer, not duplicate UI schedules.
           properties([pipelineTriggers(env.SCD_BRANCH == 'dev' ? [pollSCM('H/5 * * * *'), cron('TZ=Asia/Karachi\nH 2 * * *')] : [])])
           env.SCD_NIGHTLY = currentBuild.getBuildCauses('hudson.triggers.TimerTrigger$TimerTriggerCause').isEmpty() ? 'false' : 'true'

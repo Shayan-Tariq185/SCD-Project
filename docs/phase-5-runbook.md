@@ -263,3 +263,36 @@ local folder as agreed. Record real source/image/plugin revisions, metrics,
 failure causes and Jenkins build IDs. Until the instance/builds/registry/rollout/
 rollback/nightly/policy/resources are observed, Phase5 remains IN_PROGRESS.
 Phase6 needs separate explicit approval after the Phase5 gate review.
+
+## Opt-in controlled replay rollback demonstration (Phase6 addition)
+
+This is human-run and still pending. First commit and merge the checked source
+into dev through the member PR. Keep the previous verified owned replay release
+and images available; preserve its storage and use compatible forward-only schema.
+
+1. In scd-dev, run Build with Parameters with VALIDATION_ONLY=true,
+   NEGATIVE_TEST=false, ROLLBACK_DEMO=false and MODE=owned-replay. Jenkins must load
+   the new Jenkinsfile before the new parameter appears. This validates source;
+   a Docker mypy result does not validate Groovy or the running Jenkins pipeline.
+2. Confirm the previous release is verified and passes authenticated smoke. The
+   next dev checkout must have a different full SHA and built image set. If this
+   exact SHA is already deployed, use the next genuine compatible source change;
+   do not forge a bad image, reset history or delete working data. The preflight
+   rejects a missing/unverified prior receipt or the same release before apply.
+3. Run delivery with VALIDATION_ONLY=false, NEGATIVE_TEST=false,
+   ROLLBACK_DEMO=true and MODE=owned-replay. Do not enable nightly or full mode.
+   Expect an intentional RED result after the attempted release passes smoke.
+4. Inspect archived delivery.json: controlled_failure must be true,
+   failed_phase must be controlled_postdeploy_gate, and rollback must be PASS.
+   Check the previous and attempted SHAs/images, rollback-attempted-smoke.json,
+   rollback-restored-smoke.json and rollback-restored-release.json. The restored
+   verified receipt/images and explicit persistent-claim references must match.
+   A red icon alone is not success evidence. If recovery fails, stop and diagnose;
+   do not blindly rerun, delete PVCs or downgrade the database.
+5. Run a separate normal delivery with ROLLBACK_DEMO=false and the other delivery
+   settings unchanged, and retain its GREEN result and authenticated smoke.
+
+The demonstration proves only what the observed artifacts support. It does not
+prove database content backup/restore, volume UID identity, real model quality or
+full/live acceptance. Actual Jenkins execution and source/image checks may still
+find failures; no successful recovery is claimed before seeing those results.

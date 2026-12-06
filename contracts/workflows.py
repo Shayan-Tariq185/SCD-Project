@@ -126,6 +126,21 @@ class Proposal(WireModel):
     evidence_ids: Annotated[list[str], Field(min_length=1, max_length=50)]
 
 
+class ProposalBatch(WireModel):
+    items: Annotated[list[Proposal], Field(max_length=3)]
+
+
+class DebateObjection(WireModel):
+    proposal_id: Nonempty
+    supported: bool
+    evidence_ids: Annotated[list[Nonempty], Field(max_length=50)]
+    reason: Annotated[str, Field(min_length=1, max_length=2000)]
+
+
+class DebateObjections(WireModel):
+    objections: Annotated[list[DebateObjection], Field(max_length=10)]
+
+
 class IdeationInput(WireModel):
     query: str
     profile: Profile

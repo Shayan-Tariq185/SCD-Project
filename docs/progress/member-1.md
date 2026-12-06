@@ -434,3 +434,46 @@ synthetic engine checks, not actual model/evidence accuracy. Owned Phase3 code,
 offline checks, Compose and K8s internal engine/config checks complete. Remaining
 phase task: issue/PR/merge, with agreed batch review pending; real human
 calibration remains joint Phase6 work. No Phase4 approval or implementation.
+
+## Latest checkpoint: discovery and controlled rollback, 2026-12-06
+
+The human reported the critic/trace batch saved and pushed; its commit SHA and
+subsequent dev merge have not been supplied. The next discovery/rollback batch
+is implemented locally and still needs human commit/push/PR steps.
+
+Verification:207 backend tests passed in21.00s (one installed FastAPI/Starlette
+HTTP client deprecation warning); final-source Ruff passed. Human Linux mypy
+passed113 source files for scd/typecheck:discovery-rollback. Image manifest-list
+SHA256:432763d8106a89f78c0c36ae11ca4b229a8347e226cf520fae04ad703c68617b.
+Receipt:docs/evidence/phase-06-discovery-rollback-typecheck.json. Same file count
+as the prior batch does not identify the same source snapshot. No UI source was
+changed in this batch; prior19 UI tests and TypeScript pass remain scoped there.
+
+Discovery: M3 passes full run/owner/input/version context to bounded M8 debate.
+M8 uses typed proposal/objection schemas through M5 /llm, reserves count+generate
+calls, validates actual hosted model provenance and known gap/evidence/proposal
+IDs, and requires M12 citation screening for supported objections. Screening is
+lexical, not semantic truth. Known invalid output settles observed usage then
+fails without an invented proposal or blind retry. Unknown provider outcomes
+retain allowances. Trace receipts include the actual debate model ID. Live
+service policies, artifacts and real provider execution are still unverified.
+
+Controlled rollback: Jenkins ROLLBACK_DEMO defaults false and is restricted to a
+non-nightly, non-validation-only dev owned-replay delivery. It requires a verified
+compatible prior release and a genuinely different full SHA/image set. OCI source
+revision labels identify new images. After real smoke of the attempted release,
+the demo intentionally fails before the new verified receipt is committed,
+restores the old release, repeats authenticated smoke and checks image/receipt
+and explicit persistent-claim references. Successful recovery still leaves that
+build RED. A separate normal delivery with ROLLBACK_DEMO=false must return GREEN.
+No bad fake image, PVC deletion or database downgrade is used. This tooling is
+unit-tested only; actual Jenkins parsing, scans, deployment and recovery evidence
+are pending. It does not prove database backup/restore or volume UID identity.
+
+Next: human save this batch, integrate it into dev via PR, then validate the new
+Jenkinsfile before considering the opt-in replay rollback exercise described in
+docs/phase-5-runbook.md. Do not run full/live mode until capabilities, trained
+artifact readiness, source-fetch budgeting, full service/job packaging and real
+acceptance are implemented and verified. Mahrukh is still preparing real corpus,
+human-reviewed datasets, training/export and evaluation; no new artifact arrival
+has been reported. Keep Phase6 IN_PROGRESS and final main release unapproved.

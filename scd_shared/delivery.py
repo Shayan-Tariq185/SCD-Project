@@ -70,7 +70,9 @@ def validate_release(items, namespace="idea-validator"):
                     container.get(probe)
                     for probe in ("readinessProbe", "livenessProbe", "startupProbe")
                 ):
-                    raise GateError("Service probes incomplete")
+                    raise GateError(
+                        f"Service probes incomplete: {kind}/{meta['name']} container {container['name']}"
+                    )
             job = spec["jobTemplate"]["spec"] if kind == "CronJob" else spec
             if kind in {"Job", "CronJob"} and (
                 not job.get("activeDeadlineSeconds") or "backoffLimit" not in job

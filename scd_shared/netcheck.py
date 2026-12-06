@@ -78,12 +78,12 @@ def main():
 
     if hasattr(signal, "SIGALRM"):
         signal.signal(signal.SIGALRM, expired)
-        signal.alarm(math.ceil(args.timeout) + 1)
+        signal.alarm(math.ceil(args.timeout) + 1)  # type: ignore[attr-defined]
     try:
         result = check(args.url, args.timeout)
     finally:
         if hasattr(signal, "SIGALRM"):
-            signal.alarm(0)
+            signal.alarm(0)  # type: ignore[attr-defined]
     print(json.dumps(result))
     raise SystemExit(0 if result["status"] == "REACHABLE" else 3)
 

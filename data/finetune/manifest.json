@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "total_rows": 480,
+  "train_rows": 356,
+  "validation_rows": 59,
+  "test_rows": 65,
+  "held_out_human_checked": 0,
+  "unique_ideas": 80,
+  "dimension_counts": {
+    "demand_pain": 80,
+    "competition": 80,
+    "differentiation": 80,
+    "feasibility": 80,
+    "risk": 80,
+    "learning": 80
+  },
+  "human_review_status": "PENDING_HUMAN_CHECKS_30_EACH",
+  "held_out_total_rows": 124
+}

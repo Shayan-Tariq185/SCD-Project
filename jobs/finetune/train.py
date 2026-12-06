@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import sys
 from pathlib import Path
@@ -32,7 +33,11 @@ def run_training(config_path: Path, *, smoke: bool = False) -> dict[str, Any]:
     bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16)
     tokenizer = AutoTokenizer.from_pretrained(cfg["base_model"], revision=cfg["base_revision"])
     model = AutoModelForCausalLM.from_pretrained(
-        cfg["base_model"], revision=cfg["base_revision"], quantization_config=bnb, device_map="auto"
+        cfg["base_model"],
+        revision=cfg["base_revision"],
+        quantization_config=bnb,
+        torch_dtype=torch.float16,
+        device_map="auto",
     )
     model = prepare_model_for_kbit_training(model)
     lora = LoraConfig(
@@ -48,24 +53,31 @@ def run_training(config_path: Path, *, smoke: bool = False) -> dict[str, Any]:
 
     out_dir = Path(cfg["output_dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
+    sft_kwargs: dict[str, Any] = {
+        "output_dir": str(out_dir),
+        "per_device_train_batch_size": int(cfg["micro_batch_size"]),
+        "gradient_accumulation_steps": int(cfg["gradient_accumulation_steps"]),
+        "num_train_epochs": 1 if smoke else int(cfg["epochs"]),
+        "max_steps": 2 if smoke else -1,
+        "learning_rate": float(cfg["learning_rate"]),
+        "seed": int(cfg["seed"]),
+        "logging_steps": 1 if smoke else 10,
+        "save_strategy": "epoch",
+        "fp16": False,
+        "bf16": False,
+    }
+    sft_params = inspect.signature(SFTConfig.__init__).parameters
+    if "max_length" in sft_params:
+        sft_kwargs["max_length"] = int(cfg["seq_len"])
+    elif "max_seq_length" in sft_params:
+        sft_kwargs["max_seq_length"] = int(cfg["seq_len"])
+
     trainer = SFTTrainer(
         model=model,
         processing_class=tokenizer,
         train_dataset=dataset,
         peft_config=lora,
-        args=SFTConfig(
-            output_dir=str(out_dir),
-            max_seq_length=int(cfg["seq_len"]),
-            per_device_train_batch_size=int(cfg["micro_batch_size"]),
-            gradient_accumulation_steps=int(cfg["gradient_accumulation_steps"]),
-            num_train_epochs=1 if smoke else int(cfg["epochs"]),
-            max_steps=2 if smoke else -1,
-            learning_rate=float(cfg["learning_rate"]),
-            seed=int(cfg["seed"]),
-            logging_steps=1 if smoke else 10,
-            save_strategy="epoch",
-            fp16=True,
-        ),
+        args=SFTConfig(**sft_kwargs),
     )
     result = trainer.train()
     trainer.save_model(str(out_dir))

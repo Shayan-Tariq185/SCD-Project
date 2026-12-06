@@ -1,0 +1,38 @@
+{
+  "scope": "sample_15_card_worksheet_eval",
+  "snapshot": {
+    "total_cards": 11,
+    "total_chunks": 30,
+    "added": 11,
+    "updated": 0,
+    "dropped_duplicates": 4,
+    "by_source": {
+      "github": 5,
+      "hackernews": 1,
+      "stackexchange": 5
+    },
+    "snapshot_version": "158be44db886d9ec748e9d52d04c4495ace922dcbc8a8a9aeb138a44166e5c60"
+  },
+  "query_count": 20,
+  "keyword": {
+    "mode": "keyword",
+    "k": 5,
+    "query_count": 20,
+    "recall_at_k": 0.8,
+    "ndcg_at_k": 0.7815
+  },
+  "dense": {
+    "mode": "dense",
+    "k": 5,
+    "query_count": 20,
+    "recall_at_k": 0.75,
+    "ndcg_at_k": 0.5948
+  },
+  "hybrid": {
+    "mode": "hybrid",
+    "k": 5,
+    "query_count": 20,
+    "recall_at_k": 0.75,
+    "ndcg_at_k": 0.75
+  }
+}

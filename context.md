@@ -209,3 +209,17 @@ report builder. Updated active download references and checks. The three other
 PDFs are unchanged; the contribution table remains. This is a user preference,
 not a claim that the teacher changed the signed-contribution requirement.
 Human Git staging/commit/push of this deletion remains unconfirmed.
+## Latest human branch and Word report checkpoint
+
+Human screenshot confirms current branch docs/final-report and only the two
+new demo guides untracked at that checkpoint. It also confirms four commits in
+origin/member-1 missing from origin/main: 13250ee, 8e8b994, 549b260, 70c76bf.
+Report/signature-removal changes were pushed by the human earlier; a report PR
+merge to main is not confirmed. Do not repeat the older claim that no push occurred.
+
+Created output/docx/fieldnote-final-report.docx with native Word paragraphs and
+tables, using docs/report/build_report_docx.py and the existing PDF content.
+Word repagination reports ten pages; visual export/review remains pending.
+No Git, installation, infrastructure or network operations were run by assistant.
+The human answered "idk" about the actual GGUF location. This artifact and raw
+training/evaluation evidence remain unavailable here; do not call the project complete.

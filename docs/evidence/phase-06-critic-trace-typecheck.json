@@ -1,0 +1,12 @@
+{
+  "phase": 6,
+  "date": "2026-12-06",
+  "executor": "Human-run Linux Docker checker",
+  "scope": "Critic/trace source snapshot; no deployment, semantic model accuracy or live provider run",
+  "image": "scd/typecheck:integration",
+  "image_manifest_list_sha256": "af0a3d8d5496b56ca3ce473000482a9e43be86014df9796a6acf14ceff65982f",
+  "result": "Success: no issues found in 113 source files",
+  "status": "PASS",
+  "source": "Human pasted actual build/run output in chat",
+  "live_inference_verified": false
+}

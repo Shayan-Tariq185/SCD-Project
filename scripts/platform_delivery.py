@@ -11,7 +11,15 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from scd_shared.delivery import RESTORABLE, DeliveryFailure, clean_resource, rollout
+from scd_shared.delivery import (
+    RESTORABLE,
+    DeliveryFailure,
+    clean_resource,
+    release_identity,
+    rollback_demo_guard,
+    rollout,
+    verify_restored_identity,
+)
 from scd_shared.platform import branch_gate, compare_nightly, full_gate, inventory, load
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,6 +126,11 @@ def render(plan, sha):
 
 
 class Kube:
+    def verify_restored(self, previous):
+        observed = json.loads(kubectl("get", "deployments,statefulsets,configmaps", "-o", "json"))["items"]
+        verify_restored_identity(previous, observed)
+        save("rollback-restored-release.json", observed)
+
     def snapshot(self):
         data = json.loads(
             kubectl(
@@ -231,6 +244,13 @@ def main():
     approval_file = os.getenv("SCD_RELEASE_APPROVAL_FILE")
     approval = load(Path(approval_file)) if approval_file else None
     role = branch_gate(os.environ["SCD_BRANCH"], sha, args.validation_only, approval)
+    rollback_demo_value = os.getenv("SCD_ROLLBACK_DEMO", "false")
+    if rollback_demo_value not in {"true", "false"}:
+        raise ValueError("SCD_ROLLBACK_DEMO must be true or false")
+    rollback_demo = rollback_demo_value == "true"
+    if rollback_demo:
+        rollback_demo_guard(os.environ["SCD_BRANCH"], args.mode, args.validation_only,
+                            os.getenv("SCD_NIGHTLY", "false") == "true")
     if os.environ["SCD_BRANCH"] == "main" and args.mode != "full":
         raise ValueError("Main cannot release replay mode")
     if args.action == "guard":
@@ -263,6 +283,10 @@ def main():
     if args.mode == "full":
         full_gate(load(ROOT / plan["config"]["full_gate_report"]), sha)
     if args.action == "images":
+        if rollback_demo:
+            old = release_identity(Kube().snapshot(), verified=True)
+            if old["commit"] == sha:
+                raise ValueError("Rollback demo needs a new dev SHA; current SHA is already deployed")
         manifest = {"commit": sha, "images": {}}
         for image in plan["images"]:
             name = (
@@ -274,7 +298,8 @@ def main():
                 + sha
             )
             command(
-                ["docker", "build", "-f", image["dockerfile"], "-t", name, "."],
+                ["docker", "build", "--label", "org.opencontainers.image.revision=" + sha,
+                 "-f", image["dockerfile"], "-t", name, "."],
                 capture=False,
                 timeout=1800,
             )
@@ -343,8 +368,15 @@ def main():
             receipt["data"]["manifest.json"] = json.dumps({**manifest, "verified": True})
             Kube().apply([receipt])
 
+        def deployment_smoke():
+            smoke()
+            if rollback_demo:
+                name = ("rollback-restored-smoke.json" if os.getenv("SCD_RECOVERY_MODE")
+                        else "rollback-attempted-smoke.json")
+                save(name, load(REPORTS / "authenticated-smoke.json"))
+
         try:
-            report = rollout(Kube(), items, smoke, commit_receipt)
+            report = rollout(Kube(), items, deployment_smoke, commit_receipt, rollback_demo=rollback_demo)
         except DeliveryFailure as error:
             save("delivery.json", {**error.report, "commit": sha, "mode": args.mode})
             raise

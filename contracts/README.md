@@ -35,3 +35,9 @@ exact four-agent/six-dimension mapping, capabilities, gaps/proposals and scoped
 reservation receipts. Protocol m1-workflow-v1 is proposed to the partner, awaiting
 acknowledgement. Existing draft routes remain compatible. See
 [Phase4 handoff](../docs/handoffs/member-1-phase-04.md).
+
+Phase6 adds ReservationCall and ReservationCallSettlement for internal
+authorize-call/settle-call routes. A claimed operation remains the parent budget;
+each attempt needs separate atomic authorization. Duplicate dispatch is denied,
+uncertain calls stay held and final usage must match the durable call receipts.
+Provider adoption and human live verification remain pending.

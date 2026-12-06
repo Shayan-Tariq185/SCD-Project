@@ -9,7 +9,7 @@ type Result = {candidate: {title: string}; request: {scores: {dimension: string;
 type Workflow = {id: string; version: number; state: string; mode: 'replay' | 'live'; notice: string;
   spent: Record<string, number>; reserved: Record<string, number>; caps: Record<string, number>;
   question?: {id: string; text: string}; approval?: {id: string; proposed_caps: Record<string, number>; expires_at: number};
-  artifacts: {results?: Result[]; failure?: string}};
+  artifacts: {results?: Result[]; failure?: string; critic_feedback?: string | null}};
 export function validWorkflow(value: unknown): value is Workflow {
   if (!value || typeof value !== 'object') return false;
   const run = value as Workflow;
@@ -126,6 +126,7 @@ export default function Workflows({profile, kind, title = '', description = ''}:
         {(['approved','declined'] as const).map(decision => <button key={decision} disabled={busy} onClick={() => void perform(() => mutate('approval', {approval_id: run.approval?.id, decision}))}>{decision === 'approved' ? 'Approve extra resources' : 'Decline and cancel'}</button>)}</section>}
       {!terminal(run) && <button className="secondary" disabled={busy} onClick={() => void perform(() => mutate('cancel', {}))}>Cancel workflow</button>}
       {run.artifacts.failure && <p role="alert">{run.artifacts.failure}</p>}
+      {typeof run.artifacts.critic_feedback === 'string' && <p>{run.artifacts.critic_feedback}</p>}
       {run.artifacts.results?.map((result, i) => <section key={i} aria-label="Workflow decision">
         <h3>{result.candidate.title}: {result.decision.verdict} · {result.decision.score ?? 'unscored'}</h3>
         <p>{result.decision.reason} · Stability: {result.decision.stability} · Confidence: {result.decision.confidence}</p>
@@ -134,7 +135,7 @@ export default function Workflows({profile, kind, title = '', description = ''}:
         <details><summary>Quoted evidence</summary>{result.request.evidence.map(evidence => <blockquote key={evidence.evidence_id}>{evidence.quote}<br/><a href={evidence.url} target="_blank" rel="noreferrer">{evidence.source} · {evidence.evidence_id}</a></blockquote>)}</details>
       </section>)}
       {run.state === 'COMPLETED' && <section><label>Supported objection or concrete revised scope<textarea value={revision} minLength={5} maxLength={2000} onChange={e => setRevision(e.target.value)}/></label>
-        <p>Scope changes are rescored. Suggested scores are never applied directly.</p>
+          <p>Scope changes are rescored. Suggested scores are never applied directly. For a cited challenge, use a dimension prefix and an evidence ID, for example: competition: your objection [evidence ID].</p>
         {(['challenge','whatif'] as const).map(action => <button className="secondary" key={action} disabled={busy || revision.length < 5} onClick={() => void perform(() => mutate(action, {source_run_id: run.id, text: revision}))}>{action === 'challenge' ? 'Challenge decision' : 'Apply revised scope and rescore'}</button>)}</section>}
       {run.state === 'COMPLETED' && <section><label>Compare with another completed run<select value={comparison?.id ?? ''} onChange={e => {
         const id = e.target.value;

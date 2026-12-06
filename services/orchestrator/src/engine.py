@@ -1,6 +1,7 @@
 """Checkpointed M3 coordinator; operational summaries only, no hidden reasoning trace."""
 
 import asyncio
+import copy
 import time
 from uuid import uuid4
 
@@ -9,9 +10,17 @@ from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from contracts.models import Abstention, DimensionScore, Profile
+from contracts.models import Abstention, DimensionScore, Profile, Versions
 from contracts.verdict import ChallengeAssessment, EngineVerdict, VerdictRequest
-from contracts.workflows import AgentReply, Gap, IdeationInput, SearchReply, WorkflowStart, usage
+from contracts.workflows import (
+    AgentReply,
+    Gap,
+    IdeationInput,
+    SearchReply,
+    WorkflowCriticReply,
+    WorkflowStart,
+    usage,
+)
 from services.ideation.src.debate import debate
 from services.profile.src.accounts_repository import (
     AccountProfile,
@@ -20,6 +29,7 @@ from services.profile.src.accounts_repository import (
     VerdictReference,
 )
 
+from .providers import LIVE_DISPATCH_SECONDS
 from .store import TERMINAL, Store, digest
 
 AGENTS = ("demand", "competition", "feasibility", "risk")
@@ -99,7 +109,8 @@ class Coordinator:
             # Live M5 must claim this capability BEFORE spending, then settle actual usage.
             credential = {key: value for key, value in grant.items() if key != "state"}
             result = await asyncio.wait_for(
-                self.provider.dispatch(name.split(":")[-1], context, credential), 35
+                self.provider.dispatch(name.split(":")[-1], context, credential),
+                LIVE_DISPATCH_SECONDS if self.provider.mode == "live" else 35,
             )
             if self.provider.mode == "replay":
                 self.store.receipt(grant, result["actual"], result["output"])
@@ -110,7 +121,20 @@ class Coordinator:
             raise
 
     async def batch(self, run_id, operations, context):
-        grants = self.store.reserve(run_id, {op: ALLOWANCE for op in operations})
+        allowances = {op: ALLOWANCE for op in operations}
+        if self.provider.mode == "live":
+            for op in operations:
+                role = op.rsplit(":", 1)[-1]
+                if role in AGENTS:
+                    dimensions = 2 if role in {"competition", "feasibility"} else 1
+                    # Per dimension: native attempt + JSON retry + hosted count + generation.
+                    # Held capacity is returned only after actual per-call receipts.
+                    allowances[op] = usage(
+                        requests=4 * dimensions, tokens=10240 * dimensions, steps=1
+                    ).model_dump()
+                elif role in {"ideator", "gap_analyst", "skeptic"}:
+                    allowances[op] = usage(requests=2, tokens=8192, steps=1).model_dump()
+        grants = self.store.reserve(run_id, allowances)
         if grants is None:
             return None
         results = await asyncio.gather(
@@ -230,7 +254,7 @@ class Coordinator:
 
                     async def call(role, body):
                         operation = f"debate:{body['round']}:{role}"
-                        out = await self.batch(run_id, [operation], body)
+                        out = await self.batch(run_id, [operation], {**context, **body})
                         if out is None:
                             raise HTTPException(409, "Debate paused for approval")
                         return out[operation]
@@ -339,7 +363,13 @@ class Coordinator:
                 )
                 if result is None:
                     return
-                challenge = ChallengeAssessment.model_validate(result["critic"])
+                critique = WorkflowCriticReply.model_validate(result["critic"])
+                if critique.assessment_id != run_id:
+                    raise ValueError("Critic returned another assessment's result")
+                screened = self.screen_scores(run, critique)
+                challenge = ChallengeAssessment(
+                    assessment_id=run_id, objections=critique.objections
+                )
                 previous = run["artifacts"].get("source_challenge", {}).get("objections", [])
                 challenge = ChallengeAssessment.model_validate(
                     {
@@ -348,7 +378,11 @@ class Coordinator:
                     }
                 )
                 run = self.store.checkpoint(
-                    run_id, worker, "DECIDING", {"challenge": challenge.model_dump()}
+                    run_id, worker, "DECIDING", {
+                        "challenge": challenge.model_dump(), "scored": screened,
+                        "critic_rejections": [item.model_dump() for item in critique.rejected_scores],
+                        "critic_feedback": critique.feedback,
+                    }
                 )
             if run["state"] == "DECIDING":
                 settings = await self.config_call()
@@ -386,6 +420,37 @@ class Coordinator:
                 )
         finally:
             self.store.release_lease(run_id, worker)
+
+    @staticmethod
+    def screen_scores(run, critique):
+        """Replace only explicitly rejected candidate/dimensions with visible abstentions."""
+        scored = copy.deepcopy(run["artifacts"]["scored"])
+        targets = {(item["candidate"]["id"], score["dimension"])
+                   for item in scored for reply in item["replies"] for score in reply["scores"]}
+        caps = run["artifacts"]["capabilities"]
+        versions = Versions(
+            **run["artifacts"]["decision_versions"], rubric=caps["rubric"], prompt=caps["prompt"],
+            model=caps["model"], evidence_snapshot=caps["snapshot"],
+            profile=str(run["profile"]["version"]), idea=str(run["idea"]["version"]),
+        )
+        for rejection in critique.rejected_scores:
+            if (rejection.candidate_id, rejection.dimension) not in targets:
+                raise ValueError("Critic rejected an unknown candidate or dimension")
+            for item in scored:
+                if item["candidate"]["id"] != rejection.candidate_id:
+                    continue
+                for reply in item["replies"]:
+                    reply["scores"] = [
+                        Abstention(
+                            dimension=rejection.dimension, status="ABSTAINED", reason=rejection.reason,
+                            missing=["supported_score_reason"], evidence_ids=[], versions=versions,
+                        ).model_dump(mode="json")
+                        if score["dimension"] == rejection.dimension else score
+                        for score in reply["scores"]
+                    ]
+                    if rejection.dimension == "feasibility" and reply["agent"] == "feasibility":
+                        reply["estimated_effort_hours"] = None
+        return scored
 
     @staticmethod
     def check_reply(reply, agent, capabilities, evidence):

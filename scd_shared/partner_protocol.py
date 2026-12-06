@@ -23,16 +23,25 @@ class WorkflowDispatch(WireModel):
 
 
 async def receipt(action: str, body: dict) -> dict:
-    async with httpx.AsyncClient(timeout=10, trust_env=False, follow_redirects=False) as client:
-        response = await client.post(SETTLEMENT_BASE + "/" + action, json=body)
-        response.raise_for_status()
-        return dict(response.json())
+    try:
+        async with httpx.AsyncClient(timeout=10, trust_env=False, follow_redirects=False) as client:
+            response = await client.post(SETTLEMENT_BASE + "/" + action, json=body)
+            response.raise_for_status()
+            return dict(response.json())
+    except httpx.HTTPStatusError as exc:
+        status = exc.response.status_code
+        raise HTTPException(
+            status if status in {403, 409} else 503, "Authoritative budget receipt rejected"
+        ) from exc
+    except (httpx.HTTPError, ValueError) as exc:
+        raise HTTPException(503, "Authoritative budget receipt unavailable") from exc
 
 
 async def execute_reserved(
     payload: WorkflowDispatch,
     operation: str,
     execute: Callable[[], Awaitable[dict]],
+    actual_usage: Callable[[], Usage] | None = None,
 ) -> dict:
     credential = payload.reservation.model_dump(mode="json")
     credential["token"] = payload.reservation.token.get_secret_value()
@@ -52,6 +61,8 @@ async def execute_reserved(
     if actual.steps > allowance.steps:
         raise HTTPException(409, "No step allowance for operation")
     output = await execute()
+    if actual_usage is not None:
+        actual = Usage.model_validate(actual_usage())
     settled = await receipt("settle", {**credential, "actual": actual.model_dump(mode="json")})
     if settled.get("state") != "SETTLED":
         raise HTTPException(503, "Authoritative usage settlement not acknowledged")

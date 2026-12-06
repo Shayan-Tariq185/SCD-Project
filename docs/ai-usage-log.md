@@ -142,6 +142,59 @@ These are offline interface/mechanics checks, not real trained-model acceptance.
 Human reviewer identities/hours and missing results remain unfilled. Assistant
 has not run Git, Docker, downloads, real ingestion/training/hosted calls or migrations.
 
+## 2026-12-06 - Phase 6 call budget ledger
+
+After the human merged PR23 and synchronized member-1/dev at1cee418, assistant
+added internal per-attempt authorization/settlement contracts and durable private
+call bookkeeping in the existing reservation JSON. No persistent migration is
+needed. Concurrent attempts share the parent allowance; duplicate dispatch,
+forged capabilities, expired grants and understated final receipts are rejected.
+Uncertain calls retain their allowance; actual overages stop further dispatch.
+Generated schema and demo/handoff/progress notes were updated. Assistant ran only
+bounded offline checks:162tests in31.97s, one existing warning, RuffPASS. Human
+Linux typecheck passed109source files, confirmed by the supplied console output.
+M5/M10/M9 provider integration is still open;
+no hosted inference, real training, live budget acceptance or approval fabricated.
+
+## 2026-12-06 - Budgeted provider wiring and persistent AI handoff
+
+Assistant wired M9 workflow agent routes to budgeted M10 native inference and M5
+hosted fallback. Added per-attempt receipt helpers, required live service grants,
+configured/free-tier model guard, separately authorized token counting/generation,
+strict actual usage/provenance and uncertain-outcome handling. Live-only allowances
+and bounded timeouts were updated; replay behavior remains explicit. Consulted
+official Gemini token-count/generation API documentation; no provider calls ran.
+Offline checks:177tests in66.09s, RuffPASS; human Linux mypy112PASS confirmed
+by actual console output. This source has not been committed/deployed yet.
+The user requested an extensive context.md for switching AI assistants; created
+it at the authoritative repository root with facts, command boundaries, current
+edits, partner tasks, missing artifacts, evidence distinctions and next actions.
+No credentials, fabricated human results, Git/infra operations or live acceptance.
+
+## 2026-12-06 - Independent critic and workflow trace integration
+
+User asked to finish work independent of Mahrukh's real artifact preparation.
+Assistant connected M12 workflow screening and explicit cited challenges, added
+candidate-scoped rejected-score abstentions in M3, blocked poisoned evidence and
+exposed explanatory feedback in UI. Screening remains a lexical/citation heuristic,
+not semantic truth. AgentOps now reads workflow receipt files in history/replay/
+metrics, avoids double accounting with child annotations, keeps unknown metrics
+unknown, separates live/replay tokens and validates persisted/run identities.
+Actual offline checks:188backend tests33.37s, Ruff,19UI tests4.31s, UI TypeScript.
+Human Linux check passed113files. context.md, demo, handoff and requirements notes
+updated. No Git, infrastructure, ingestion/training or provider calls run by the
+assistant; no live metric, review, signature, accuracy or approval fabricated.
+
+## 2026-12-06 - Discovery bridge and controlled rollback preparation
+
+Assistant implemented scoped typed M8/M5 debate calls, known-ID/model checks,
+critic screening, actual usage/trace provenance, and a default-off dev replay
+rollback demonstration. Human ran Linux checker:113 files PASS. Offline pytest:
+207 passed,1 warning,21.00s; Ruff passed. Synthetic tests do not prove semantic
+quality or actual recovery. No assistant Git, infrastructure, provider, training
+or persistent migration operations; no real rollback or live acceptance claimed.
+Updated context.md and handoff/demo/runbook notes for continuation.
+
 ## 2026-12-06 - Report and captioned evidence package
 
 User requested the integrated report after human-pulling main26a430e and adding
@@ -163,3 +216,9 @@ model comparison/calibration are unmeasured, replay is not live acceptance and
 Jenkins pre-delivery failure is not rollback. Missing partner screenshot filenames
 are explicitly identified. AI did not run Git, infrastructure, downloads, models,
 training or persistent migrations and did not fabricate evidence or signatures.
+
+## Documentation merge resolution - 2026-12-06
+
+Preserved both the Member 1 integration batch records and the newer report
+audit from dev. Human merge completion and combined-source validation remain
+pending. Conflict resolution does not establish a new test or deployment pass.

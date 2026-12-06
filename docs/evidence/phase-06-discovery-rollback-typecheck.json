@@ -1,0 +1,13 @@
+{
+  "phase": 6,
+  "date": "2026-12-06",
+  "executor": "Human-run Linux Docker checker",
+  "scope": "Discovery/debate and controlled rollback source; no application deployment, live inference or actual rollback demonstration",
+  "image": "scd/typecheck:discovery-rollback",
+  "image_manifest_list_sha256": "432763d8106a89f78c0c36ae11ca4b229a8347e226cf520fae04ad703c68617b",
+  "result": "Success: no issues found in 113 source files",
+  "status": "PASS",
+  "source": "Human pasted actual build/run output in chat",
+  "live_inference_verified": false,
+  "actual_rollback_verified": false
+}

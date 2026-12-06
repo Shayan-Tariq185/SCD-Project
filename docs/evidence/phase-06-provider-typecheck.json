@@ -1,0 +1,12 @@
+{
+  "phase": 6,
+  "date": "2026-12-06",
+  "executor": "Human-run Linux Docker checker",
+  "scope": "Provider-wiring batch M5/M9/M10 and shared receipt code; no deployment or live model run",
+  "image": "scd/typecheck:integration",
+  "image_manifest_list_sha256": "812629a503ee0a2ee346669a2649d41b64de7071ce150907952438bb5aa3c80a",
+  "result": "Success: no issues found in 112 source files",
+  "status": "PASS",
+  "source": "Human pasted actual build/run output in chat",
+  "live_inference_verified": false
+}

@@ -238,6 +238,27 @@ progress/phase-06-local-checks.json records merged-source offline tests and huma
 Linux typecheck108. New bridge tests use synthetic HTTP inputs and fake authoritative
 receipts only. Real corpus/model/training/evaluation artifacts remain pending.
 
+Phase6 first bridge batch:156offline tests and human Linux mypy109 passed. After
+the human's PR23 merge/sync at1cee418, the call-budget ledger batch passed162tests
+in31.97s and Ruff. Human Linux mypy109passed; sanitized result metadata is saved
+in phase-06-budget-typecheck.json. These are synthetic offline
+concurrency/HTTP/restart checks, not observed M5/M10/M9 live spending enforcement.
+
+Latest provider-wiring human typecheck: phase-06-provider-typecheck.json records
+112source files passed; earlier109file record remains historical. The subsequent
+critic/trace source passes188backend tests/Ruff,19UI tests, UI TypeScript and
+human Linux mypy113; sanitized human result: phase-06-critic-trace-typecheck.json.
+These are source/contract checks, not deployed critic quality, complete live
+outbox metrics, real ingestion/training or full acceptance evidence.
+
+### Phase6 discovery/rollback checker
+
+- phase-06-discovery-rollback-typecheck.json: actual human-pasted Docker/Linux
+  mypy result,113 source files PASS; source image manifest-list hash retained.
+-207 offline backend tests passed in21.00s, one dependency deprecation warning.
+- Controlled rollback smoke/release artifacts remain PENDING_ACTUAL_JENKINS_RUN.
+  No screenshot file is claimed to have been copied into the repository.
+
 ## Current report evidence audit - 2026-12-06
 
 The user added21original screenshots under SCD Project Pics Member 1/.
@@ -258,3 +279,9 @@ Current main26a430e was human-pulled; subsequent local offline suite157PASS,
 25.73s,1dependency warning. Report source/audits in docs/report/; PDFs under
 output/pdf/. Partial human history excerpt:report-history-excerpt.txt.
 No exact-main deployment or formal review is inferred from the main merge.
+
+## Documentation merge resolution - 2026-12-06
+
+Preserved both the Member 1 integration batch records and the newer report
+audit from dev. Human merge completion and combined-source validation remain
+pending. Conflict resolution does not establish a new test or deployment pass.

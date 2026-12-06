@@ -11,6 +11,7 @@ import httpx
 
 from contracts.models import Abstention, Dimension, DimensionScore, Evidence, Versions
 from rubrics import load_rubric
+from scd_shared.spending import SpendingError
 
 InferenceFn = Callable[[str], Awaitable[str]]
 _CPU_QUEUE_LOCK = asyncio.Semaphore(1)
@@ -86,6 +87,10 @@ def parse_and_validate_score(
     score = DimensionScore.model_validate(payload)
     if score.dimension != dimension:
         raise ValueError(f"Expected dimension {dimension}, got {score.dimension}")
+    if (score.model, score.rubric_version, score.prompt_version) != (
+        model_id, rubric_version, prompt_version
+    ):
+        raise ValueError("Model output cannot override actual model/rubric/prompt provenance")
     unknown = [eid for eid in score.evidence_ids if eid not in valid_evidence_ids]
     if unknown:
         raise ValueError(f"Cited unknown evidence_ids: {', '.join(unknown)}")
@@ -167,6 +172,9 @@ async def score_with_retry_and_fallback(
                 "fallback_used": False,
                 "model": model_id,
             }
+        except SpendingError:
+            # A request may already have spent resources. Never retry/refund an unknown outcome.
+            raise
         except Exception:
             if attempt == 0:
                 retried = True
@@ -191,6 +199,8 @@ async def score_with_retry_and_fallback(
             "fallback_used": True,
             "model": hosted_model,
         }
+    except SpendingError:
+        raise
     except Exception:
         abstention = Abstention(
             dimension=dimension,

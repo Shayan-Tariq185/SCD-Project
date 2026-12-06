@@ -11,6 +11,8 @@ from pydantic import Field, HttpUrl
 from contracts.models import Nonempty, WireModel
 from contracts.workflows import ReservationCredential, usage
 from scd_shared.runtime import make_app
+from scd_shared.spending import SpendingError
+from services.tools.src.hosted import generate_budgeted
 from services.tools.src.security import (
     ALLOWED_FETCH_DOMAINS,
     MAX_PAYLOAD_BYTES,
@@ -48,6 +50,7 @@ async def ready() -> dict[str, bool]:
     return {
         "allowlist_loaded": bool(ALLOWED_FETCH_DOMAINS),
         "hosted_key_configured": bool(os.getenv("HOSTED_API_KEY")),
+        "free_quota_confirmed": os.getenv("HOSTED_FREE_TIER_CONFIRMED", "false").lower() == "true",
     }
 
 
@@ -145,42 +148,18 @@ async def call_hosted_llm(payload: LlmRequest) -> dict[str, object]:
             "usage": usage(requests=0, tokens=0, steps=1).model_dump(mode="json"),
         }
 
-    api_key = os.getenv("HOSTED_API_KEY", "")
-    if not api_key:
-        raise HTTPException(503, "HOSTED_API_KEY not configured in M5")
-
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent"
+    if payload.reservation is None:
+        raise HTTPException(403, "A claimed workflow reservation is required")
+    role = payload.reservation.operation_id.rsplit(":", 1)[-1]
+    if payload.task == "score_fallback":
+        permitted = role in {"demand", "competition", "feasibility", "risk"}
+    else:
+        permitted = payload.task == role and role in {"ideator", "gap_analyst", "skeptic"}
+    if not permitted:
+        raise HTTPException(403, "Hosted task does not match the reserved operation")
     try:
-        async with httpx.AsyncClient(
-            timeout=httpx.Timeout(connect=5.0, read=25.0, write=5.0, pool=5.0),
-            follow_redirects=False,
-            trust_env=False,
-        ) as client:
-            resp = await client.post(
-                endpoint,
-                headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-                json={
-                    "contents": [{"parts": [{"text": payload.prompt}]}],
-                    "generationConfig": {"maxOutputTokens": payload.max_tokens},
-                },
-            )
-    except httpx.TimeoutException as exc:
-        raise HTTPException(504, "Hosted model request timed out") from exc
-    except httpx.HTTPError as exc:
-        raise HTTPException(503, "Hosted model unavailable") from exc
-
-    if resp.status_code == 429:
-        raise HTTPException(429, "Hosted free-tier quota reached")
-    if resp.status_code >= 400:
-        raise HTTPException(502, f"Hosted model error status {resp.status_code}")
-
-    data = resp.json()
-    usage_meta = data.get("usageMetadata", {})
-    total_tokens = int(usage_meta.get("totalTokenCount", 0))
-    return {
-        "fixture": False,
-        "status": "OK",
-        "model_id": model_id,
-        "output": data,
-        "usage": usage(requests=1, tokens=total_tokens, steps=1).model_dump(mode="json"),
-    }
+        return await generate_budgeted(
+            payload.prompt, payload.model_id, payload.max_tokens, payload.reservation
+        )
+    except SpendingError as exc:
+        raise HTTPException(503, "Hosted budget/usage unresolved; operation requires inspection") from exc

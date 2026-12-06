@@ -483,6 +483,63 @@
       "title": "Credentials",
       "type": "object"
     },
+    "DebateObjection": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "proposal_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "supported": {
+          "title": "Supported",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "supported",
+        "evidence_ids",
+        "reason"
+      ],
+      "title": "DebateObjection",
+      "type": "object"
+    },
+    "DebateObjections": {
+      "additionalProperties": false,
+      "properties": {
+        "objections": {
+          "items": {
+            "$ref": "#/$defs/DebateObjection"
+          },
+          "maxItems": 10,
+          "title": "Objections",
+          "type": "array"
+        }
+      },
+      "required": [
+        "objections"
+      ],
+      "title": "DebateObjections",
+      "type": "object"
+    },
     "DimensionScore": {
       "additionalProperties": false,
       "properties": {
@@ -1789,6 +1846,60 @@
       "title": "Proposal",
       "type": "object"
     },
+    "ProposalBatch": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Proposal"
+          },
+          "maxItems": 3,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "ProposalBatch",
+      "type": "object"
+    },
+    "RejectedScore": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "dimension": {
+          "enum": [
+            "demand_pain",
+            "competition",
+            "differentiation",
+            "feasibility",
+            "risk",
+            "learning"
+          ],
+          "title": "Dimension",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "dimension",
+        "reason"
+      ],
+      "title": "RejectedScore",
+      "type": "object"
+    },
     "Reservation": {
       "additionalProperties": false,
       "properties": {
@@ -1876,6 +1987,98 @@
         "idempotency_key"
       ],
       "title": "Reservation",
+      "type": "object"
+    },
+    "ReservationCall": {
+      "additionalProperties": false,
+      "properties": {
+        "allowance": {
+          "$ref": "#/$defs/Usage"
+        },
+        "call_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Call Id",
+          "type": "string"
+        },
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "reservation_id": {
+          "title": "Reservation Id",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "token": {
+          "format": "password",
+          "title": "Token",
+          "type": "string",
+          "writeOnly": true
+        }
+      },
+      "required": [
+        "run_id",
+        "owner_id",
+        "operation_id",
+        "reservation_id",
+        "token",
+        "call_id",
+        "allowance"
+      ],
+      "title": "ReservationCall",
+      "type": "object"
+    },
+    "ReservationCallSettlement": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "$ref": "#/$defs/Usage"
+        },
+        "call_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Call Id",
+          "type": "string"
+        },
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "reservation_id": {
+          "title": "Reservation Id",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "token": {
+          "format": "password",
+          "title": "Token",
+          "type": "string",
+          "writeOnly": true
+        }
+      },
+      "required": [
+        "run_id",
+        "owner_id",
+        "operation_id",
+        "reservation_id",
+        "token",
+        "call_id",
+        "actual"
+      ],
+      "title": "ReservationCallSettlement",
       "type": "object"
     },
     "ReservationCredential": {
@@ -3204,6 +3407,53 @@
         "expected_version"
       ],
       "title": "WorkflowCancel",
+      "type": "object"
+    },
+    "WorkflowCriticReply": {
+      "additionalProperties": false,
+      "properties": {
+        "assessment_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Assessment Id",
+          "type": "string"
+        },
+        "feedback": {
+          "anyOf": [
+            {
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feedback"
+        },
+        "objections": {
+          "items": {
+            "$ref": "#/$defs/Objection"
+          },
+          "maxItems": 100,
+          "title": "Objections",
+          "type": "array"
+        },
+        "rejected_scores": {
+          "items": {
+            "$ref": "#/$defs/RejectedScore"
+          },
+          "maxItems": 100,
+          "title": "Rejected Scores",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assessment_id",
+        "objections"
+      ],
+      "title": "WorkflowCriticReply",
       "type": "object"
     },
     "WorkflowRevision": {

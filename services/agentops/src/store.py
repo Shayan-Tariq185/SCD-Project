@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from contracts.models import Trace
+from contracts.models import Trace, Usage
 
 SECRET_KEYS = frozenset(
     {"api_key", "authorization", "x-goog-api-key", "password", "token", "secret", "hosted_api_key"}
@@ -21,6 +21,35 @@ SECRET_STR_RE = re.compile(
 
 def get_trace_dir() -> Path:
     return Path(os.getenv("TRACE_DIR", "/traces"))
+
+
+def safe_run_id(run_id: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", run_id):
+        raise ValueError("Invalid trace run ID")
+    return run_id
+
+
+def workflow_receipts(root: Path, run_id: str | None = None) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for path in sorted((root / "workflow-events").glob("*.json")):
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        event = saved["event"]
+        identity = saved["trace_id"]
+        safe_run_id(event["run_id"])
+        if (not identity.startswith(event["run_id"] + ":op:")
+                or path.stem != hashlib.sha256(identity.encode()).hexdigest()):
+            raise ValueError("Invalid persisted workflow receipt identity")
+        actual = Usage.model_validate(event["actual"])
+        if run_id is None or event["run_id"] == run_id:
+            rows.append({
+                "run_id": event["run_id"], "step_id": identity,
+                "kind": "workflow_receipt", "agent": event["operation_id"].rsplit(":", 1)[-1],
+                "operation_id": event["operation_id"], "mode": event["mode"],
+                "actual": actual.model_dump(mode="json"), "versions": event["versions"],
+                "model_ids": event["model_ids"], "retry": event["retry"],
+                "usage_source": "authoritative_operation_receipt",
+            })
+    return sorted(rows, key=lambda row: (row["run_id"], row["operation_id"], row["step_id"]))
 
 
 def redact_secrets(obj: Any) -> Any:
@@ -68,6 +97,7 @@ def record_workflow_event(trace_id: str, event: dict[str, Any]) -> bool:
 
 
 def append_trace(trace: Trace, *, trace_dir: Path | None = None) -> dict[str, Any]:
+    safe_run_id(trace.run_id)
     root = trace_dir or get_trace_dir()
     root.mkdir(parents=True, exist_ok=True)
     dumped = redact_secrets(trace.model_dump(mode="json"))
@@ -78,15 +108,15 @@ def append_trace(trace: Trace, *, trace_dir: Path | None = None) -> dict[str, An
 
 
 def load_run_traces(run_id: str, *, trace_dir: Path | None = None) -> list[dict[str, Any]]:
+    safe_run_id(run_id)
     root = trace_dir or get_trace_dir()
     path = root / f"{run_id}.jsonl"
-    if not path.is_file():
-        return []
     rows: list[dict[str, Any]] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            rows.append(json.loads(line))
-    return rows
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rows.append(json.loads(line))
+    return rows + workflow_receipts(root, run_id)
 
 
 def replay_run_traces(run_id: str, *, trace_dir: Path | None = None) -> dict[str, Any]:
@@ -100,6 +130,8 @@ def replay_run_traces(run_id: str, *, trace_dir: Path | None = None) -> dict[str
         "run_id": run_id,
         "step_count": len(replayed_steps),
         "steps": replayed_steps,
+        "recorded_only": True,
+        "ordering": "Legacy file order, then workflow receipts sorted by operation ID; not execution chronology",
     }
 
 
@@ -124,10 +156,19 @@ def aggregate_metrics(*, trace_dir: Path | None = None) -> dict[str, Any]:
             if line.strip():
                 all_steps.append(json.loads(line))
 
-    n_runs = len(run_files)
-    n_steps = len(all_steps)
-    total_tokens = sum(int(s.get("tokens_in", 0)) + int(s.get("tokens_out", 0)) for s in all_steps)
-    total_cost = sum(float(s.get("cost_usd", 0.0)) for s in all_steps)
+    receipts = workflow_receipts(root)
+    workflow_runs = {row["run_id"] for row in receipts}
+    # Child model/tool annotations can describe the same spending as an operation
+    # receipt. Use the authoritative operation totals for those runs, not both.
+    legacy_only = [row for row in all_steps if row["run_id"] not in workflow_runs]
+    n_runs = len(workflow_runs | {row["run_id"] for row in all_steps})
+    n_steps = sum(row["actual"]["steps"] for row in receipts) + len(legacy_only)
+    total_tokens = (
+        sum(row["actual"]["tokens"] for row in receipts)
+        + sum(int(row["tokens_in"]) + int(row["tokens_out"]) for row in legacy_only)
+    )
+    costs = [row["actual"]["cost_usd"] for row in receipts] + [row["cost_usd"] for row in legacy_only]
+    total_cost = None if any(cost is None for cost in costs) else sum(costs)
     cache_hits = sum(1 for s in all_steps if s.get("cache_hit") is True)
     fallbacks = sum(
         1
@@ -149,11 +190,22 @@ def aggregate_metrics(*, trace_dir: Path | None = None) -> dict[str, Any]:
         "total_runs": n_runs,
         "total_steps": n_steps,
         "total_tokens": total_tokens,
-        "cost_per_verdict_usd": round(total_cost / max(n_runs, 1), 6),
-        "cache_hit_rate": round(cache_hits / max(n_steps, 1), 4) if n_steps else 0.0,
-        "fallback_count": fallbacks,
-        "blocked_injections": blocked,
+        # Legacy name retained; operation receipts do not prove completed verdicts.
+        "cost_per_verdict_usd": None if receipts or total_cost is None else round(total_cost / max(n_runs, 1), 6),
+        "cost_per_run_usd": None if total_cost is None else round(total_cost / max(n_runs, 1), 6),
+        "cache_hit_rate": round(cache_hits / len(all_steps), 4) if all_steps else None,
+        "fallback_count": fallbacks if all_steps else None,
+        "blocked_injections": blocked if all_steps else None,
         "avg_latency_by_agent_ms": avg_latency,
+        "workflow_receipt_count": len(receipts),
+        "legacy_annotation_count": len(all_steps),
+        "accounting_source": "Operation receipts take precedence over same-run legacy annotations",
+        "accounting_completeness": "Recorded receipts only; outbox delivery/completed verdicts are not proven by this endpoint",
+        "quality_metric_scope": "Cache/fallback/injection/latency observations are legacy annotations only",
+        "workflow_tokens_by_mode": {
+            mode: sum(row["actual"]["tokens"] for row in receipts if row["mode"] == mode)
+            for mode in ("live", "replay")
+        },
     }
 
 

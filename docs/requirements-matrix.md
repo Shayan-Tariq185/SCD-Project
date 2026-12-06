@@ -1,4 +1,9 @@
-> Latest Phase5 checkpoint2026-12-06: explicitly authorized; platform/Jenkins
+> Current Phase 6 checkpoint (2026-12-06): IN_PROGRESS; see Section "Current Phase6
+> integration checkpoint" below for latest offline checks (207 backend tests, 19 UI
+> tests, Ruff, human Linux mypy 113). Earlier Phase 4 and Phase 5 headers below are
+> historical and preserved for provenance.
+
+> Historical Phase5 checkpoint 2026-12-06: explicitly authorized; platform/Jenkins
 > preparation IN_PROGRESS. Actual instance, build, registry, resource, policy,
 > nightly and full partner acceptance remain pending. No Phase6 approval.
 
@@ -122,3 +127,26 @@ Calibration CLI exists with provenance/split guards and synthetic tests; real
 before/after human matrices and holdout are still pending joint work. Full U2?U10
 live journeys remain Phase4/6; no model results/accuracy or final UI claimed.
 Existing ten search queries unchanged. No Phase4 transition approval.
+
+## Current Phase6 integration checkpoint (2026-12-06)
+
+This supersedes earlier implementation-not-started notes while retaining their
+historical evidence. Current phase is IN_PROGRESS; full acceptance is unverified.
+
+| Requirement area | Current implementation/check | Remaining actual acceptance |
+|---|---|---|
+| M3/M5/M9/M10 resource bounds | Scoped per-attempt claim/receipt chain; native retries and hosted count/generation accounted;177offline tests and human mypy112 at that checkpoint | Real model/provider artifacts, complete deployment and measured cap/failure checks |
+| M12 / unsupported scores and challenges | Workflow adapter, poisoned-evidence block, candidate-scoped abstentions, explicit cited challenge screening; heuristic limitation visible | Semantic/held-out critic quality and live workflow evidence |
+| M13 / trace and accounting | Workflow receipts readable in history/replay/metrics; idempotent retry, same-run double-count avoidance, unknown metrics retained | Actual complete outbox delivery, persisted live replay and representative measurements |
+| Latest critic/trace source |188backend tests/Ruff,19UI tests, UI TypeScript and human mypy113 passed | Commit/PR/deployment and real integrated acceptance |
+
+No synthetic record or source check satisfies the real corpus, training, human
+labels, calibration matrices, full U1-U10 or final release requirement.
+
+### Phase6 discovery and rollback checkpoint
+
+Typed bounded debate, cited proposal/objection checks and hosted usage provenance
+have offline tests. Opt-in dev replay rollback tooling checks verified previous
+release identity and restoration, and intentionally keeps the failed build red.
+207 backend tests and human Linux mypy113 pass. Actual live discovery, controlled
+rollback execution, full deployment and real evaluations remain pending.

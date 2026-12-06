@@ -9,10 +9,12 @@ from contracts.models import Usage
 from contracts.workflows import PartnerCapabilities
 from services.verdict.src.examples import example_request
 
+LIVE_DISPATCH_SECONDS = 240
 
-async def json_post(url, body):
+
+async def json_post(url, body, timeout=30):
     # Fixed configured internal destinations; no caller-provided URLs or redirect following.
-    async with httpx.AsyncClient(timeout=30, trust_env=False, follow_redirects=False) as http:
+    async with httpx.AsyncClient(timeout=timeout, trust_env=False, follow_redirects=False) as http:
         async with http.stream("POST", url, json=body) as response:
             response.raise_for_status()
             data = bytearray()
@@ -132,6 +134,7 @@ class LiveProvider:
                 "reservation": grant,
                 "settlement_base": "http://orchestrator:8000/internal/reservations",
             },
+            timeout=LIVE_DISPATCH_SECONDS - 5,
         )
 
 

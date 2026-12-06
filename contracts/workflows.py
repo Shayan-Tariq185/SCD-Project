@@ -4,7 +4,17 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, SecretStr, model_validator
 
-from .models import Abstention, DimensionScore, Evidence, Profile, Usage, WireModel
+from .models import (
+    Abstention,
+    Dimension,
+    DimensionScore,
+    Evidence,
+    Nonempty,
+    Profile,
+    Usage,
+    WireModel,
+)
+from .verdict import ChallengeAssessment
 
 Agent = Literal["demand", "competition", "feasibility", "risk"]
 Mode = Literal["live", "replay"]
@@ -116,6 +126,21 @@ class Proposal(WireModel):
     evidence_ids: Annotated[list[str], Field(min_length=1, max_length=50)]
 
 
+class ProposalBatch(WireModel):
+    items: Annotated[list[Proposal], Field(max_length=3)]
+
+
+class DebateObjection(WireModel):
+    proposal_id: Nonempty
+    supported: bool
+    evidence_ids: Annotated[list[Nonempty], Field(max_length=50)]
+    reason: Annotated[str, Field(min_length=1, max_length=2000)]
+
+
+class DebateObjections(WireModel):
+    objections: Annotated[list[DebateObjection], Field(max_length=10)]
+
+
 class IdeationInput(WireModel):
     query: str
     profile: Profile
@@ -134,3 +159,24 @@ class ReservationCredential(WireModel):
 
 class ReservationSettlement(ReservationCredential):
     actual: Usage
+
+
+class ReservationCall(ReservationCredential):
+    call_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9_-]{1,64}$")]
+    allowance: Usage
+
+
+class ReservationCallSettlement(ReservationCredential):
+    call_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9_-]{1,64}$")]
+    actual: Usage
+
+
+class RejectedScore(WireModel):
+    candidate_id: Nonempty
+    dimension: Dimension
+    reason: Nonempty
+
+
+class WorkflowCriticReply(ChallengeAssessment):
+    rejected_scores: Annotated[list[RejectedScore], Field(max_length=100)] = Field(default_factory=list)
+    feedback: Nonempty | None = None
